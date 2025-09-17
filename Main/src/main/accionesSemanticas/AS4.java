@@ -2,7 +2,7 @@ package main.accionesSemanticas;
 
 public class AS4 extends AccionSemantica{
 
-    public String run(String entrada){
+    public String run(String entrada, int contadorLineas){
         if (entrada.endsWith("I")) {
             String numeroStr = entrada.substring(0, entrada.length() - 1); // saca la I
 

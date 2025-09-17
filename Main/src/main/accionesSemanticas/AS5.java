@@ -25,7 +25,7 @@ public class AS5 extends AccionSemantica{
         }
         return null;
     }
-    public String run(String entrada){
+    public String run(String entrada, int contadorLineas){
         //Transformar a float, verificar longitud, si la longitud es correcta:
         //entregar proximo simbolo al estado inicial
         //devolver token (float)

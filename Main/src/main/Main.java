@@ -1,12 +1,16 @@
 package main;
-import main.compilador.MatrizEstados;
-import main.compilador.TablaSimbolos;
-import main.compilador.AnalizadorLexico;
+
+
+import main.utilidades.CargadorMatrices;
 
 public class Main {
     public static void main(String[] args) {
         System.out.println("Hello, World!");
+        CargadorMatrices cargador = new CargadorMatrices();
+        cargador.cargarMatriz("Main/CSVs/matriz_estados.csv");
 
+
+/*
         // Cargar matriz de estados
         MatrizEstados matrizEstados = new MatrizEstados();
         matrizEstados.cargarDesdeCSV("ruta/a/tu/archivo.csv");
@@ -17,5 +21,7 @@ public class Main {
 
         // Crear analizador léxico
         AnalizadorLexico analizador = new AnalizadorLexico(matrizEstados, tablaSimbolos);
+
+ */
     }
 }

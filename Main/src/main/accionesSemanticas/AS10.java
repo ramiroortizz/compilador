@@ -1,5 +1,5 @@
 package main.accionesSemanticas;
-import main.compilador.AnalizadorLexico
+import main.compilador.AnalizadorLexico;
 
 public class AS10 extends AccionSemantica{
     public AS10(){}
@@ -8,7 +8,7 @@ public class AS10 extends AccionSemantica{
         String resultado = lexema;
 
         // 1. Verificar primer caracter
-        if (resultado.length() == 0 || !Character.isUpperCase(resultado.charAt(0))) {
+        /*if (resultado.length() == 0 || !Character.isUpperCase(resultado.charAt(0))) {
             AnalizadorLexico.listaWarnings.add(
                     "Línea " + contadorLineas +
                             ": Identificador '" + lexema + "' inválido. El primer caracter debe ser letra mayúscula."
@@ -44,6 +44,7 @@ public class AS10 extends AccionSemantica{
         }
 
         return resultado;
-    }
+    }*/
+return null;}
 }
-}
+

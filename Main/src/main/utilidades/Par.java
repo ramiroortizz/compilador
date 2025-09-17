@@ -1,11 +1,11 @@
 package main.utilidades;
 
 public class Par {
-    private Integer estado;
+    private String estado;
     private String valor_entrada;
 
     public Par(){}
-    public void setEstado(Integer estado){
+    public void setEstado(String estado){
         this.estado = estado;
     }
 
@@ -13,7 +13,7 @@ public class Par {
         this.valor_entrada = valor_entrada;
     }
 
-    public Integer getEstado(){
+    public String getEstado(){
         return estado;
     }
 
