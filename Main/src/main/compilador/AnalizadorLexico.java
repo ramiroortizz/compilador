@@ -1,4 +1,4 @@
-package compilador;
+package main.compilador;
 public class AnalizadorLexico {
     private MatrizEstados matrizEstados;
     private TablaSimbolos tablaSimbolos;

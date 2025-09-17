@@ -1,4 +1,8 @@
 package main;
+import main.compilador.MatrizEstados;
+import main.compilador.TablaSimbolos;
+import main.compilador.AnalizadorLexico;
+
 public class Main {
     public static void main(String[] args) {
         System.out.println("Hello, World!");
