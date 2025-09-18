@@ -1,8 +1,10 @@
 package main.accionesSemanticas;
 
+import main.compilador.Token;
+
 import java.util.ArrayList;
 
 public abstract class AccionSemantica {
 
-    public abstract String run(String entrada, int contadorLineas);
+    public abstract Token run(String entrada, int contadorLineas);
 }

@@ -1,9 +1,11 @@
 package main.accionesSemanticas;
 import main.compilador.AnalizadorLexico;
+import main.compilador.Token;
+
 public class AS15 extends AccionSemantica{
     public AS15(){};
-    public String run(String lexema, int contadorLineas) {
-        /*
+    public Token run(String lexema, int contadorLineas) {
+
         // 1. Verificar que esté todo en minúsculas
         if (!lexema.equals(lexema.toLowerCase())) {
             AnalizadorLexico.listaWarnings.add(
@@ -21,5 +23,5 @@ public class AS15 extends AccionSemantica{
             return as.run(lexema, contadorLineas);
         }}
 
-         */
+
 return null;}}

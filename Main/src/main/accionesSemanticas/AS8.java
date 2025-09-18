@@ -1,8 +1,10 @@
 package main.accionesSemanticas;
 
+import main.compilador.Token;
+
 public class AS8 extends AccionSemantica{
     public AS8(){};
-    public String run(String entrada, int contadorLineas){
+    public Token run(String entrada, int contadorLineas){
         contadorLineas++;
         return "";
     }

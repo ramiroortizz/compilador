@@ -1,5 +1,7 @@
 package main.accionesSemanticas;
 
+import main.compilador.Token;
+
 public class AS5 extends AccionSemantica{
     private Float verificarFloat(String entrada) {
         if (!entrada.contains(".")) {
@@ -25,7 +27,7 @@ public class AS5 extends AccionSemantica{
         }
         return null;
     }
-    public String run(String entrada, int contadorLineas){
+    public Token run(String entrada, int contadorLineas){
         //Transformar a float, verificar longitud, si la longitud es correcta:
         //entregar proximo simbolo al estado inicial
         //devolver token (float)

@@ -1,11 +1,13 @@
 package main.accionesSemanticas;
 
+import main.compilador.Token;
+
 import java.util.Arrays;
 import java.util.List;
 
 public class AS1 extends AccionSemantica {
-    private Character[] caracteres_permitidos = {'+','*','/','(',')','{','}','_',';'};
-    public String run(String entrada, int contadorLineas){
+    private Character[] caracteres_permitidos = {'+','*','/','(',')','{','}','_',';',','};
+    public Token run(String entrada, int contadorLineas){
 
         // Convertimos array a lista
         List<Character> lista = Arrays.asList(caracteres_permitidos);
@@ -14,9 +16,9 @@ public class AS1 extends AccionSemantica {
         char c = entrada.charAt(0);
 
         if (lista.contains(c)) {
-            return "[[ID_TOKEN]]"; //hay que cambiarlo xd
+            return new Token(1,0,String.valueOf(c));
         } else {
-            return "";
+            return null;
         }
     }
 }

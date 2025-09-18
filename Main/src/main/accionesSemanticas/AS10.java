@@ -1,10 +1,11 @@
 package main.accionesSemanticas;
 import main.compilador.AnalizadorLexico;
+import main.compilador.Token;
 
 public class AS10 extends AccionSemantica{
     public AS10(){}
 
-    public String run(String lexema, int contadorLineas) {
+    public Token run(String lexema, int contadorLineas) {
         String resultado = lexema;
 
         // 1. Verificar primer caracter
