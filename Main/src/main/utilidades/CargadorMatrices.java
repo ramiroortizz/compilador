@@ -8,13 +8,13 @@ import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class CargadorMatrices {
+public class CargadorMatrices<T> {
 
     public CargadorMatrices() {
     }
 
-    public Map<Par, String> cargarMatriz(String rutaCSV) {
-        Map<Par, String> tabla = new HashMap<>();
+    public Map<Par, T> cargarMatriz(String rutaCSV) {
+        Map<Par, T> tabla = new HashMap<>();
 
         List<String[]> filas = new ArrayList<>();
         Pattern regex = Pattern.compile("\"([^\"]*)\"");
