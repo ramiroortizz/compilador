@@ -3,6 +3,8 @@ package main.accionesSemanticas;
 import main.compilador.Token;
 
 public class AS5 extends AccionSemantica{
+    public AS5() {
+    }
     private Float verificarFloat(String entrada) {
         if (!entrada.contains(".")) {
             return null;
@@ -45,6 +47,6 @@ public class AS5 extends AccionSemantica{
         }
 
 
-        return "TOKEN";
+        return null;
     }
 }

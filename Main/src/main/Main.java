@@ -1,13 +1,28 @@
 package main;
 
-
+import java.nio.CharBuffer;
+import java.util.Map;
+import main.accionesSemanticas.*;
+import main.compilador.AnalizadorLexico;
 import main.utilidades.CargadorMatrices;
+import main.utilidades.Par;
+import main.compilador.Token;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello, World!");
+        
         CargadorMatrices cargador = new CargadorMatrices();
-        cargador.cargarMatriz("Main/CSVs/matriz_estados.csv");
+        Map<Par, String> matriz = cargador.cargarMatrizEstados("Main/CSVs/transicion.csv"); // ANDA
+        Map<Par, AccionSemantica> matrizAcciones = cargador.cargarMatrizAcciones("Main/CSVs/accionesSemanticas.csv"); // ANDA
+        
+        AnalizadorLexico analizador = new AnalizadorLexico(); // ANDA
+        CharBuffer entrada = CharBuffer.wrap("if then+ else- while1234 var_name = 1000 ; ( ) { } // comentario\n nuevaLinea");
+       /*  Token token;
+        do {
+            token = analizador.yylex(entrada);
+            System.out.println("Token: " + token);
+        } while (token.getToken() != Token.EOF);
+        analizador.yylex(entrada); */
 
 
 /*

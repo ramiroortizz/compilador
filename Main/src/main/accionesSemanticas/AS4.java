@@ -3,7 +3,9 @@ package main.accionesSemanticas;
 import main.compilador.Token;
 
 public class AS4 extends AccionSemantica{
-
+    public AS4() {
+    }
+    @Override
     public Token run(String entrada, int contadorLineas){
         if (entrada.endsWith("I")) {
             String numeroStr = entrada.substring(0, entrada.length() - 1); // saca la I
@@ -21,6 +23,6 @@ public class AS4 extends AccionSemantica{
         } else {
             System.out.println("Error: la constante entera debe terminar con 'I'.");
         }
-        return "";
+        return null;
     }
 }

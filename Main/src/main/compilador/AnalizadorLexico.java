@@ -2,25 +2,28 @@ package main.compilador;
 
 import java.nio.CharBuffer;
 import java.util.Map;
-import main.accionesSemanticas.AccionSemantica;
+import java.util.List;
 import main.utilidades.CargadorMatrices;
 import main.utilidades.Par;
+import main.compilador.Token;
+import main.accionesSemanticas.*;
 
 public class AnalizadorLexico {
     private Map<Par, Integer> matriz_transicion_estados;
     private Map<Par, AccionSemantica> matriz_accion_semantica;
-    private final String ruta_CSV_matriz_estados = "./CSVs/matriz_estados.csv";
-    private final String ruta_CSV_matriz_accion_semantica = "./CSVs/matriz_accion_semantica.csv";
+    private final String ruta_CSV_matriz_estados = "./CSVs/transicion.csv";
+    private final String ruta_CSV_matriz_accion_semantica = "./CSVs/accionesSemanticas.csv";
     private int contador_lineas;
     private StringBuffer bufferCadena;
     private CharBuffer entrada;
     public Token yylval;
+    public List<String> listaWarnings;
 
     public AnalizadorLexico() {
         CargadorMatrices cargadorMatrices = new CargadorMatrices();
-        matriz_transicion_estados = cargadorMatrices.cargarMatriz(ruta_CSV_matriz_estados);
+        matriz_transicion_estados = cargadorMatrices.cargarMatrizEstados(ruta_CSV_matriz_estados);
         this.contador_lineas = 1;
-        matriz_accion_semantica = cargadorMatrices.cargarMatriz(ruta_CSV_matriz_accion_semantica);
+        matriz_accion_semantica = cargadorMatrices.cargarMatrizAcciones(ruta_CSV_matriz_accion_semantica);
         this.bufferCadena = new StringBuffer();
     }
 

@@ -3,11 +3,12 @@ import main.compilador.AnalizadorLexico;
 import main.compilador.Token;
 
 public class AS15 extends AccionSemantica{
-    public AS15(){};
+    public AS15(){}
+    @Override
     public Token run(String lexema, int contadorLineas) {
 
         // 1. Verificar que esté todo en minúsculas
-        if (!lexema.equals(lexema.toLowerCase())) {
+      /*   if (!lexema.equals(lexema.toLowerCase())) {
             AnalizadorLexico.listaWarnings.add(
                     "Línea " + contadorLineas +
                             ": Palabra reservada '" + lexema + "' debe estar en minúsculas."
@@ -21,7 +22,8 @@ public class AS15 extends AccionSemantica{
             // 3. Si no es palabra reservada, procesar con ASLongitudStrings
             AccionSemantica as = new ASLongitudStrings();
             return as.run(lexema, contadorLineas);
-        }}
-
-
-return null;}}
+        }
+    } */
+        return null;
+    }
+}
