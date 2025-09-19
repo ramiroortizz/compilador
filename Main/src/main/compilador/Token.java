@@ -4,6 +4,41 @@ public class Token {
     private int token;
     private double valor;
     private String lexema;
+    
+    // Tokens especiales
+    public static final int EOF = -1;
+    public static final int IDENTIFICADOR = 256;
+    public static final int ENTERO_I = 257;
+    public static final int FLOAT_F = 258;
+    public static final int CADENA = 259;
+    public static final int FOR = 260;
+    public static final int FROM = 261;
+    public static final int TO = 262;
+    public static final int LAMBDA = 263;
+
+    // Operadores
+    public static final int MAS = '+';
+    public static final int MENOS = '-';
+    public static final int POR = '*';
+    public static final int DIV = '/';
+    public static final int ASIGN = '=';
+    public static final int ASIGN_DOBLE = 270; // :=
+    public static final int IGUAL = 271;       // ==
+    public static final int DISTINTO = 272;    // =!
+    public static final int MAYOR = '>';
+    public static final int MENOR = '<';
+    public static final int MAYOR_IGUAL = 273;
+    public static final int MENOR_IGUAL = 274;
+    public static final int FLECHA = 275;      // ->
+
+    // Palabras reservadas mínimas
+    public static final int IF = 280;
+    public static final int ELSE = 281;
+    public static final int ENDIF = 282;
+    public static final int PRINT = 283;
+    public static final int RETURN = 284;
+    public static final int INT = 285;
+    public static final int FLOAT = 286;
 
     public Token(int token, double valor, String lexema){
         this.token = token;

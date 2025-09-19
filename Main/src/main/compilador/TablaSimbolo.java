@@ -12,4 +12,17 @@ public class TablaSimbolo {
         tablaSimbolos.put(nose,token);
 
     }
+    public Token get(String lexema) {
+    return tablaSimbolos.get(lexema);
+}
+
+    public boolean contiene(String lexema) {
+        return tablaSimbolos.containsKey(lexema);
+    }
+
+    public void mostrarTabla() {
+        for (Map.Entry<String, Token> entry : tablaSimbolos.entrySet()) {
+            System.out.println(entry.getKey() + " -> " + entry.getValue().getToken());
+        }
+    }
 }
