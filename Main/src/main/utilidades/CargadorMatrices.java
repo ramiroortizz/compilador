@@ -26,52 +26,6 @@ public class CargadorMatrices<T> {
     public CargadorMatrices() {
     }
 
-    /* public Map<Par, T> cargarMatriz(String rutaCSV) {
-        Map<Par, T> tabla = new HashMap<>();
-
-        List<String[]> filas = new ArrayList<>();
-        Pattern regex = Pattern.compile("\"([^\"]*)\"");
-
-        try (BufferedReader br = new BufferedReader(new FileReader(rutaCSV))) {
-            String linea;
-            while ((linea = br.readLine()) != null) {
-                List<String> valores = new ArrayList<>();
-                Matcher m = regex.matcher(linea);
-                while (m.find()) {
-                    valores.add(m.group(1)); // lo de adentro de ""
-                }
-                filas.add(valores.toArray(new String[0]));
-            }
-        }
-        catch (java.io.IOException e){
-            System.out.println(e);
-        }
-
-        // La primera fila son los símbolos (columnas)
-        String[] columnas = filas.get(1);
-
-        // Recorremos desde la segunda fila
-        for (int i = 2; i < filas.size(); i++) {
-            String[] fila = filas.get(i);
-            String estado = fila[0]; // primera columna = estado
-
-            for (int j = 1; j < fila.length; j++) {
-                String simbolo = columnas[j];   // encabezado
-                String valor = fila[j];         // celda
-                Par nuevoPar = new Par();
-                nuevoPar.setEstado(estado);
-                nuevoPar.setValor_entrada(simbolo);
-                tabla.put(nuevoPar,valor);
-
-
-            }
-        }
-
-        // 🔎 Ejemplo: imprimir el mapa
-        tabla.forEach((k, v) -> System.out.println(k + " -> " + v));
-        return tabla;
-    } */
-
     public Map<Par, String> cargarMatrizEstados(String rutaCSV) {
         Map<Par, String> tabla = new HashMap<>();
         List<String[]> filas = new ArrayList<>();

@@ -2,13 +2,13 @@ package main.accionesSemanticas;
 
 import main.compilador.Token;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class AS5 extends AccionSemantica{
     public AS5() {
     }
     private Float verificarFloat(String entrada) {
-        if (!entrada.contains(".")) {
-            return null;
-        }
+
         String convertido = entrada.replace("F", "E"); //cambia los f por e
         try {
             float valor = Float.parseFloat(convertido);
@@ -29,24 +29,18 @@ public class AS5 extends AccionSemantica{
         }
         return null;
     }
-    public Token run(String entrada, int contadorLineas){
+    public Token run(char entrada, AtomicInteger contadorLineas, StringBuffer buffer){
         //Transformar a float, verificar longitud, si la longitud es correcta:
         //entregar proximo simbolo al estado inicial
         //devolver token (float)
-        if (!entrada.contains(".")){
-            //Si la entrada no tiene un . no es un float
-            System.out.println("Float invalido, no tiene .");
-        }
-        else {
-            Float valor = verificarFloat(entrada);
-            if (valor != null) {
-                System.out.println("Válido: " + entrada + " -> " + valor);
-            } else {
-                System.out.println("Inválido: " + entrada);
-            }
+        Float valor = verificarFloat(buffer.toString());
+        buffer.setLength(0);
+        buffer.append(entrada);
+        if (valor != null) {
+            return new Token(258,valor,null);
+        } else {
+            return new Token(258,-2,null);
         }
 
-
-        return null;
     }
 }
