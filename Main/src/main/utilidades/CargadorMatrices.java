@@ -26,8 +26,8 @@ public class CargadorMatrices<T> {
     public CargadorMatrices() {
     }
 
-    public Map<Par, String> cargarMatrizEstados(String rutaCSV) {
-        Map<Par, String> tabla = new HashMap<>();
+    public Map<Par, Integer> cargarMatrizEstados(String rutaCSV) {
+        Map<Par, Integer> tabla = new HashMap<>();
         List<String[]> filas = new ArrayList<>();
         Pattern regex = Pattern.compile("\"([^\"]*)\"");
 
@@ -42,7 +42,7 @@ public class CargadorMatrices<T> {
                 filas.add(valores.toArray(new String[0]));
             }
         } catch (Exception e) {
-            System.out.println(e);
+            System.out.println("No se encontro el archivo de matriz de estados");
         }
 
         String[] columnas = filas.get(1);
@@ -53,10 +53,11 @@ public class CargadorMatrices<T> {
             for (int j = 1; j < columnas.length; j++) {
                 String simbolo = columnas[j];
                 String valor = j < fila.length ? fila[j] : ""; // Si no hay valor, usa ""
+
                 Par nuevoPar = new Par();
                 nuevoPar.setEstado(estado);
                 nuevoPar.setValor_entrada(simbolo);
-                tabla.put(nuevoPar, valor);
+                tabla.put(nuevoPar, Integer.parseInt(valor));
             }
         }
         return tabla;

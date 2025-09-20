@@ -2,10 +2,12 @@ package main.accionesSemanticas;
 import main.compilador.AnalizadorLexico;
 import main.compilador.Token;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class AS15 extends AccionSemantica{
     public AS15(){}
     @Override
-    public Token run(String lexema, int contadorLineas) {
+    public Token run(char entrada, AtomicInteger contadorLineas, StringBuffer buffer) {
 
         // 1. Verificar que esté todo en minúsculas
       /*   if (!lexema.equals(lexema.toLowerCase())) {

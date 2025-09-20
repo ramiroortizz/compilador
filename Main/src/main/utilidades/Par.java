@@ -44,6 +44,6 @@ public class Par {
 
     @Override
     public String toString() {
-        return "(" + estado + ", " + valor_entrada + ")";
+        return "(" + estado + "," + valor_entrada + ")";
     }
 }

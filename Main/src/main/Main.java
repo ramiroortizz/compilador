@@ -5,12 +5,17 @@ import java.util.Map;
 import main.accionesSemanticas.*;
 import main.compilador.AnalizadorLexico;
 import main.utilidades.CargadorMatrices;
+import main.utilidades.LectorCodigoFuente;
 import main.utilidades.Par;
 import main.compilador.Token;
 
 public class Main {
     public static void main(String[] args) {
-        
+
+        AnalizadorLexico analizador = new AnalizadorLexico();
+        int salida = analizador.yylex();
+        System.out.println("Token: " + salida);
+        /*
         CargadorMatrices cargador = new CargadorMatrices();
         Map<Par, String> matriz = cargador.cargarMatrizEstados("Main/CSVs/transicion.csv"); // ANDA
         Map<Par, AccionSemantica> matrizAcciones = cargador.cargarMatrizAcciones("Main/CSVs/accionesSemanticas.csv"); // ANDA
