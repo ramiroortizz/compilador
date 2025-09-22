@@ -1,17 +1,14 @@
 package main.compilador;
 
-import java.io.IOException;
 import java.nio.CharBuffer;
-import java.util.Map;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
-
+import main.accionesSemanticas.*;
 import main.utilidades.CargadorMatrices;
 import main.utilidades.Error;
 import main.utilidades.LectorCodigoFuente;
 import main.utilidades.Par;
-import main.compilador.Token;
-import main.accionesSemanticas.*;
 
 public class AnalizadorLexico {
     private Map<Par, Integer> matriz_transicion_estados;
@@ -49,7 +46,7 @@ public class AnalizadorLexico {
                 "else",
                 "cr"};
         this.lectorCodigoFuente = new LectorCodigoFuente(ruta_codigo_fuente);
-        System.out.println(matriz_transicion_estados);
+        //System.out.println(matriz_transicion_estados);
 
     }
 

@@ -28,9 +28,9 @@ public class Token {
     public static final int DISTINTO = 272;    // =!
     public static final int MAYOR = '>';
     public static final int MENOR = '<';
-    public static final int MAYOR_IGUAL = 273;
-    public static final int MENOR_IGUAL = 274;
-    public static final int FLECHA = 275;      // ->
+    public static final int MAYOR_IGUAL = 273;  // >=
+    public static final int MENOR_IGUAL = 274;  // <=
+    public static final int FLECHA = 275;       // ->
 
     // Palabras reservadas mínimas
     public static final int IF = 280;

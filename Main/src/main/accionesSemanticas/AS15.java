@@ -1,8 +1,6 @@
 package main.accionesSemanticas;
-import main.compilador.AnalizadorLexico;
-import main.compilador.Token;
-
 import java.util.concurrent.atomic.AtomicInteger;
+import main.compilador.Token;
 
 public class AS15 extends AccionSemantica{
     public AS15(){}
