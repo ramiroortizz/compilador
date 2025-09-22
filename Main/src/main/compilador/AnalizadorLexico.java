@@ -62,6 +62,7 @@ public class AnalizadorLexico {
         while (lectorCodigoFuente.hasNext()) {
             if(!bufferCadena.isEmpty() && estado == 0){
                 c = bufferCadena.charAt(0);
+                bufferCadena.deleteCharAt(0);
             }
             else{
                 c = lectorCodigoFuente.nextChar();
@@ -73,15 +74,18 @@ public class AnalizadorLexico {
             System.out.println("El mapa me dice que vaya a: "+matriz_transicion_estados.get(clave));
             Integer nuevoEstado = matriz_transicion_estados.get(clave);
             AccionSemantica as = matriz_accion_semantica.get(clave); //No funca porque no encuentra el )
-
+            System.out.println("El buffer tiene: "+bufferCadena);
             if (nuevoEstado != 78) {   // No hubo error
                 estado = nuevoEstado;
-                System.out.println(estado);
                 Token t = as.run(c, contador_lineas, bufferCadena);
                 if (t != null && t.getValor() < 0 ){
                     Error.getError((int)t.getValor());
                 }
                 if (estado == 77){      // Es estado final
+                    if (c != ' ' && c != '\n' && c != '\t') {
+                        // Devolver el carácter a la entrada para que lo analice el próximo token
+                        System.out.println("El buffer tiene: "+bufferCadena);
+                    }
                     return t.getToken();
                 }
 
