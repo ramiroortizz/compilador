@@ -39,7 +39,7 @@ public class AS5 extends AccionSemantica{
         if (valor != null) {
             return new Token(258,valor,null);
         } else {
-            return new Token(258,-2,null);
+            return new Token(258,-18,null);
         }
 
     }

@@ -8,5 +8,5 @@ public abstract class AccionSemantica {
     public AccionSemantica() {
     }
 
-    public abstract Token run(String entrada, int contadorLineas);
+    public abstract Token run(char entrada, AtomicInteger contadorLineas, StringBuffer buffer);
 }

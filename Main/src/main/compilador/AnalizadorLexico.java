@@ -63,11 +63,11 @@ public class AnalizadorLexico {
         int estado = 0;
         char c;
         while (lectorCodigoFuente.hasNext()) {
-            if(bufferCadena.isEmpty()){
-                c = lectorCodigoFuente.nextChar();
+            if(!bufferCadena.isEmpty() && estado == 0){
+                c = bufferCadena.charAt(0);
             }
             else{
-                c = bufferCadena.charAt(0);
+                c = lectorCodigoFuente.nextChar();
             }
 
             Par clave = new Par(String.valueOf(estado), String.valueOf(c));
@@ -77,27 +77,34 @@ public class AnalizadorLexico {
             Integer nuevoEstado = matriz_transicion_estados.get(clave);
             AccionSemantica as = matriz_accion_semantica.get(clave); //No funca porque no encuentra el )
 
-            if (nuevoEstado != 78) {
+            if (nuevoEstado != 78) {   // No hubo error
                 estado = nuevoEstado;
                 System.out.println(estado);
-                System.out.println(as);
-                if (as != null) {
-                    Token t = as.run(c, contador_lineas, bufferCadena);
-                    if (t.getValor() < 0 ){
-                        Error.getError((int)t.getValor());
-                    }
-                    estado = 0;
-                    return t.getToken();
-
+                Token t = as.run(c, contador_lineas, bufferCadena);
+                if (t != null && t.getValor() < 0 ){
+                    Error.getError((int)t.getValor());
                 }
+                if (estado == 77){      // Es estado final
+                    return t.getToken();
+                }
+
             }else{
-                estado = 0;
                 System.out.println("Error léxico en línea " + contador_lineas +
                     ": carácter inesperado '" + c + "'");
-
             }
-
         }
-        return 0;
+
+        if (estado == 77){
+            return 0;
+        }
+        else{
+            if (estado == 2 || estado == 4 || estado == 5 || estado == 7 || estado == 9 || estado == 14 || estado == 16 ) {
+                Error.getError(-estado);
+                return 0;
+            }else{
+                return 1;           // PREGUNTAR COMO HACER SI MUERE UN NUMERO EN 1.5 Y NO VIENE CUALQUIER COSA
+            }
+        }
+
     }
 }

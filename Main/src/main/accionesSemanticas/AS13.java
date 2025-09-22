@@ -11,6 +11,8 @@ public class AS13 extends AccionSemantica {
     }
     @Override
     public Token run(char entrada, AtomicInteger contadorLineas, StringBuffer buffer){
-        return null;
+        buffer.setLength(0);
+        buffer.append(entrada);
+        return new Token('=', 0 , null);
     }
 }

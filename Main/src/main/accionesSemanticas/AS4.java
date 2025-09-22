@@ -17,7 +17,7 @@ public class AS4 extends AccionSemantica{
         if (valor >= -32768 && valor <= 32767) {
             return new Token(257,valor,null);
         }
-        return new Token(257,-1,null); //Tuvo un error de fuera de rango
+        return new Token(257,-17,null); //Tuvo un error de fuera de rango
 
     }
 }

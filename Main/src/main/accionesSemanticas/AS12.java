@@ -9,6 +9,9 @@ public class AS12 extends AccionSemantica {
     }
     @Override
     public Token run(char entrada, AtomicInteger contadorLineas, StringBuffer buffer){
-        return null;
+        Token t =  new Token (buffer.charAt(0),0,null);
+        buffer.setLength(0);
+        buffer.append(entrada);
+        return t;
     }
 }
