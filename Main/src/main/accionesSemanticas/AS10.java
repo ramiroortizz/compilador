@@ -1,5 +1,6 @@
 package main.accionesSemanticas;
 import main.compilador.AnalizadorLexico;
+import main.compilador.TablaSimbolo;
 import main.compilador.Token;
 
 import java.util.concurrent.atomic.AtomicInteger;
@@ -9,6 +10,10 @@ public class AS10 extends AccionSemantica{
 
     public Token run(char entrada, AtomicInteger contadorLineas, StringBuffer buffer) {
         String resultado = "lexema";
+        resultado = buffer.toString();
+        if (resultado.length() <= 20){
+            if (TablaSimbolo.tablaSimbolos.containsKey())
+        }
 
         // 1. Verificar primer caracter
         /*if (resultado.length() == 0 || !Character.isUpperCase(resultado.charAt(0))) {

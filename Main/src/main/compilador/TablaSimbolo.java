@@ -4,23 +4,23 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class TablaSimbolo {
-    private Map<String,Token> tablaSimbolos = new HashMap<>();
+    private static Map<String,Token> tablaSimbolos = new HashMap<>();
 
     public TablaSimbolo(){}
 
-    public void agregarSimbolo(String nose, Token token){
+    public static void agregarSimbolo(String nose, Token token){
         tablaSimbolos.put(nose,token);
 
     }
-    public Token get(String lexema) {
+    public static Token get(String lexema) {
     return tablaSimbolos.get(lexema);
 }
 
-    public boolean contiene(String lexema) {
+    public static boolean contiene(String lexema) {
         return tablaSimbolos.containsKey(lexema);
     }
 
-    public void mostrarTabla() {
+    public static void mostrarTabla() {
         for (Map.Entry<String, Token> entry : tablaSimbolos.entrySet()) {
             System.out.println(entry.getKey() + " -> " + entry.getValue().getToken());
         }

@@ -1,6 +1,8 @@
 package main.compilador;
 
 import java.nio.CharBuffer;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -21,7 +23,7 @@ public class AnalizadorLexico {
     private CharBuffer entrada;
     private Token yylval;
     private List<String> listaWarnings;
-    private String[] palabrasReservadas;
+    private static HashMap<String,int> palabrasReservadas;
     private LectorCodigoFuente lectorCodigoFuente;
 
     public AnalizadorLexico() {
@@ -31,20 +33,20 @@ public class AnalizadorLexico {
         this.contador_lineas.getAndSet(1);
         matriz_accion_semantica = cargadorMatrices.cargarMatrizAcciones(ruta_CSV_matriz_accion_semantica);
         this.bufferCadena = new StringBuffer();
-        this.palabrasReservadas = new String[]{
-                "if",
-                "int",
-                "from",
-                "to",
-                "lambda",
-                "trunc",
-                "var",
-                "endif",
-                "print",
-                "return",
-                "for",
-                "else",
-                "cr"};
+        this.palabrasReservadas = new HashMapt<String,int>();
+        this.palabrasReservadas.put("if",280);
+        this.palabrasReservadas.put("int",285);
+        this.palabrasReservadas.put("from",261);
+        this.palabrasReservadas.put("to",262);
+        this.palabrasReservadas.put("lambda",263);
+        this.palabrasReservadas.put("trunc",264);
+        this.palabrasReservadas.put("var",287);
+        this.palabrasReservadas.put("endif",282);
+        this.palabrasReservadas.put("print",283);
+        this.palabrasReservadas.put("return",284);
+        this.palabrasReservadas.put("for",260);
+        this.palabrasReservadas.put("else",281);
+        this.palabrasReservadas.put("cr",265);
         this.lectorCodigoFuente = new LectorCodigoFuente(ruta_codigo_fuente);
         //System.out.println(matriz_transicion_estados);
 
@@ -107,5 +109,12 @@ public class AnalizadorLexico {
             }
         }
 
+    }
+
+    public static int getTokenPalabra(String palabra){
+        if (palabrasReservadas.containsKey(palabra)){
+            return palabrasReservadas.get(palabra);
+        }
+        return 0;
     }
 }
