@@ -1,10 +1,7 @@
 package main.accionesSemanticas;
 
-import main.compilador.Token;
-
-import java.util.Arrays;
-import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
+import main.compilador.Token;
 
 public class AS13 extends AccionSemantica {
     public AS13() {

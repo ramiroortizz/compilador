@@ -15,6 +15,8 @@ public class Token {
     public static final int FROM = 261;
     public static final int TO = 262;
     public static final int LAMBDA = 263;
+    public static final int TRUNC = 264;
+    public static final int CR = 265;
     public static final int IGNORAR = 300; // \n, blanco o \t
 
     // Operadores
@@ -40,6 +42,7 @@ public class Token {
     public static final int RETURN = 284;
     public static final int INT = 285;
     public static final int FLOAT = 286;
+    public static final int VAR = 287;
 
     public Token(int token, double valor, String lexema){
         this.token = token;

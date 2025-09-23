@@ -7,9 +7,11 @@ public class Main {
         
         AnalizadorLexico analizador = new AnalizadorLexico();
         int salida = 1;
-        while (salida != 0) {
+        int cantidad = 10;
+        while (salida != 0 && cantidad > 0) {
             salida = analizador.yylex();
             System.out.println("Token: " + salida);
+            cantidad--;
         }
         /* int salida = analizador.yylex();
         System.out.println("Token: " + salida); */

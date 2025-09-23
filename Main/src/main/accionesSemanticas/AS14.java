@@ -36,7 +36,6 @@ public class AS14 extends AccionSemantica {
                 break;
         }
 
-        // 🔹 limpiar el buffer y devolver el caracter extra
         buffer.setLength(0);
         buffer.append(entrada);
 

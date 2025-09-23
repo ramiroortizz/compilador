@@ -1,8 +1,7 @@
 package main.utilidades;
 
 public class Error {
-    private static int nro;
-    private static String[] mensaje_error = {
+    private final static String[] mensaje_error = {
             "El identificador no se termino de leer",       //e1
             "No se termino de leer el numero",              //e2
             "No se termino de leer el numero flotante",     //e3
@@ -21,9 +20,9 @@ public class Error {
             "Falta cerrar la cadena multilinea",            //e16
             "Numero entero fuera de rango",                 //-17
             "Numero float fuera de rango",                  //-18
+            "Palabra reservada mal escrita",                //-19
     };
     public static void getError(int nro_error){
         System.out.println(mensaje_error[-(nro_error+1)]);
     }
-
 }

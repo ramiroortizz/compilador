@@ -21,7 +21,7 @@ import main.accionesSemanticas.AS8;
 import main.accionesSemanticas.AS9;
 import main.accionesSemanticas.AccionSemantica;
 
-public class CargadorMatrices<T> {
+public class CargadorMatrices {
 
     public CargadorMatrices() {
     }
