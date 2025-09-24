@@ -74,7 +74,7 @@ public Map<Par, AccionSemantica> cargarMatrizAcciones(String rutaCSV) {
             List<String> valores = new ArrayList<>();
             Matcher m = regex.matcher(linea);
             while (m.find()) {
-                valores.add(m.group(1).trim()); // limpia espacios
+                valores.add(m.group(1)); // limpia espacios
             }
             filas.add(valores.toArray(new String[0]));
         }
@@ -97,13 +97,17 @@ public Map<Par, AccionSemantica> cargarMatrizAcciones(String rutaCSV) {
             Par nuevoPar = new Par();
             nuevoPar.setEstado(estado);
             nuevoPar.setValor_entrada(simbolo);
-
-            // Si es '-' → null
+            /*
+            Si es '-' → null
+            En si es medio al pedo porque despues en el switch si no se encuentra ese caso da null como resultado
             if ("'-'".equals(valor)) {
+                System.out.println("con el par "+nuevoPar.toString()+"El valor es null");
                 tabla.put(nuevoPar, null);
                 continue;
             }
 
+             */
+            System.out.println("Para el par "+nuevoPar.toString()+" se cargo el valor "+valor);
             AccionSemantica accion = crearAccionSemantica(valor);
             tabla.put(nuevoPar, accion);
         }
@@ -113,24 +117,24 @@ public Map<Par, AccionSemantica> cargarMatrizAcciones(String rutaCSV) {
 }
 
 private AccionSemantica crearAccionSemantica(String valor) {
-    switch (valor) {
-        case "1": return new AS1();
-        case "2": return new AS2();
-        case "3": return new AS3();
-        case "4": return new AS4();
-        case "5": return new AS5();
-        case "6": return new AS6();
-        case "7": return new AS7();
-        case "8": return new AS8();
-        case "9": return new AS9();
-        case "10": return new AS10();
-        case "11": return new AS11();
-        case "12": return new AS12();
-        case "13": return new AS13();
-        case "14": return new AS14();
-        case "15": return new AS15();
-        default: return null;
-    }
+    return switch (valor) {
+        case "1" -> new AS1();
+        case "2" -> new AS2();
+        case "3" -> new AS3();
+        case "4" -> new AS4();
+        case "5" -> new AS5();
+        case "6" -> new AS6();
+        case "7" -> new AS7();
+        case "8" -> new AS8();
+        case "9" -> new AS9();
+        case "10" -> new AS10();
+        case "11" -> new AS11();
+        case "12" -> new AS12();
+        case "13" -> new AS13();
+        case "14" -> new AS14();
+        case "15" -> new AS15();
+        default -> null;
+    };
 }
 
 }

@@ -6,12 +6,11 @@ public class Main {
     public static void main(String[] args) {
         
         AnalizadorLexico analizador = new AnalizadorLexico();
-        int salida = 1;
-        int cantidad = 10;
-        while (salida != 0 && cantidad > 0) {
-            salida = analizador.yylex();
+        int salida;
+        int contador = 0;
+        while ((salida = analizador.yylex()) != 0) {
             System.out.println("Token: " + salida);
-            cantidad--;
+            contador++;
         }
         /* int salida = analizador.yylex();
         System.out.println("Token: " + salida); */

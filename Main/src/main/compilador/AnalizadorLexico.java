@@ -57,26 +57,41 @@ public class AnalizadorLexico {
         int estado = 0;
         char c;
         while (lectorCodigoFuente.hasNext()) {
+
+            // En caso de que la accion semantica haya dejado algo para el estado 0
             if(!bufferCadena.isEmpty() && estado == 0){
+                System.out.println("el buffer no esta limpio");
                 c = bufferCadena.charAt(0);
-                bufferCadena.deleteCharAt(0);
+                bufferCadena.setLength(0);
             }
             else{
                 c = lectorCodigoFuente.nextChar();
             }
 
+            //Se genera un par nuevo con el estado y el valor del caracter leido del codigo fuente
             Par clave = new Par(String.valueOf(estado), String.valueOf(c));
-            
+
+            //Se busca ese estado y valor en la tabla de simbolos y en la de acciones semanticas
             Integer nuevoEstado = matriz_transicion_estados.get(clave);
-            AccionSemantica as = matriz_accion_semantica.get(clave); 
+            AccionSemantica as = matriz_accion_semantica.get(clave);
+
             System.out.println(clave + " --> " + nuevoEstado + " " + as.getClass().getName());
-            if (nuevoEstado != 78) {        // Si no hubo error
+
+            //En caso de que el estado destino de la tabla de simbolos no sea el de error (78)
+            if (nuevoEstado != 78) {
+                //Se pasa al estado destino que figura en la tabla de transicion
                 estado = nuevoEstado;
+
+                //Se ejecuta la accion semantica que figura en la tabla de acciones semanticas
                 Token t = as.run(c, contador_lineas, bufferCadena);
+
+                //En el caso de que la accion semantica devuelva un token y el valor de este sea negativo (error) se muestra el error correspondiente
                 if (t != null && t.getValor() < 0 ){
                     Error.getError((int)t.getValor());
                 }
-                if (estado == 77){      // Es estado final
+
+                //Si el estado es Final (77) se devuelve el entero que corresponde al token encontrado
+                if (estado == 77){
                     /* if (c != ' ' && c != '\n' && c != '\t') {
                         // Devolver el carácter a la entrada para que lo analice el próximo token
                         
@@ -85,23 +100,18 @@ public class AnalizadorLexico {
                 }
 
             }else{
+                //El estado es de error (78)
                 System.out.println("Error léxico en línea " + contador_lineas +
                     ": carácter inesperado '" + c + "'");
             }
         }
 
-        if (estado == 77){
+        if (estado == 2 || estado == 4 || estado == 5 || estado == 7 || estado == 9 || estado == 14 || estado == 16 ) {
+            Error.getError(-estado);
             return 0;
+        }else{
+            return 0;           // PREGUNTAR COMO HACER SI MUERE UN NUMERO EN 1.5 Y NO VIENE CUALQUIER COSA
         }
-        else{
-            if (estado == 2 || estado == 4 || estado == 5 || estado == 7 || estado == 9 || estado == 14 || estado == 16 ) {
-                Error.getError(-estado);
-                return 0;
-            }else{
-                return 1;           // PREGUNTAR COMO HACER SI MUERE UN NUMERO EN 1.5 Y NO VIENE CUALQUIER COSA
-            }
-        }
-
     }
 
     public static int getTokenPalabra(String palabra){

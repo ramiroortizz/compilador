@@ -50,6 +50,7 @@ public class LectorCodigoFuente {
     public char nextChar() {
         char ch = (char) currentChar;
         advance();
+        System.out.println("Lei caracter: "+ch);
         return ch;
     }
 

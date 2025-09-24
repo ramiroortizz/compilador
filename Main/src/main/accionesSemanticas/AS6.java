@@ -11,7 +11,8 @@ public class AS6 extends AccionSemantica {
         if (entrada == '\n'){
             contadorLineas.addAndGet(1);
         }
+        buffer.setLength(0);
 
-        return new Token(300, 0, null);
+        return null;
     }
 }
