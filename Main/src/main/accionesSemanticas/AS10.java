@@ -12,8 +12,9 @@ public class AS10 extends AccionSemantica{
         buffer.setLength(0);
         buffer.append(entrada);
         if (resultado.length() > 20){
-            System.out.println("Warning: El identificador "+resultado+" es demasiado largo. Se trunca a 20 caracteres.");
+            String resultado2 = resultado;
             resultado = resultado.substring(0,20);
+            System.out.println("Warning: El identificador "+resultado2+" es demasiado largo. Se trunca a 20 caracteres."+resultado);
         }
         // Preguntar si esta en tabla de simbolos
         if (tablaSimbolo.contiene(resultado)){
