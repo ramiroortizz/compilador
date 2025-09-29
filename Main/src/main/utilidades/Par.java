@@ -3,11 +3,11 @@ import java.util.Objects;
 
 public class Par {
     private String estado;
-    private String valor_entrada;
+    private char valor_entrada;
 
     public Par() {}
 
-    public Par(String estado, String valor_entrada) {
+    public Par(String estado, char valor_entrada) {
         this.estado = estado;
         this.valor_entrada = valor_entrada;
     }
@@ -16,7 +16,7 @@ public class Par {
         this.estado = estado;
     }
 
-    public void setValor_entrada(String valor_entrada){
+    public void setValor_entrada(char valor_entrada){
         this.valor_entrada = valor_entrada;
     }
 
@@ -24,7 +24,7 @@ public class Par {
         return estado;
     }
 
-    public String getValor_entrada(){
+    public char getValor_entrada(){
         return valor_entrada;
     }
 

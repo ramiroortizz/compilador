@@ -9,7 +9,8 @@ public class AS7 extends AccionSemantica {
     @Override
     public Token run(char entrada, AtomicInteger contadorLineas, StringBuffer buffer){
         contadorLineas.addAndGet(1);
-
+        buffer.setLength(0);
         return null;
+
     }
 }

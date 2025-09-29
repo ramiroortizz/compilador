@@ -67,16 +67,16 @@ public class AnalizadorLexico {
             }
 
             //Se genera un par nuevo con el estado y el valor del caracter leido del codigo fuente
-            Par clave = new Par(String.valueOf(estado), String.valueOf(c));
-
+            Par clave = new Par(String.valueOf(estado), Character.valueOf(c));
             //Se busca ese estado y valor en la tabla de simbolos y en la de acciones semanticas
             Integer nuevoEstado = matriz_transicion_estados.get(clave);
             AccionSemantica as = matriz_accion_semantica.get(clave);
 
-            System.out.println(clave + " --> " + nuevoEstado + " " + as.getClass().getName());
+
 
             //En caso de que el estado destino de la tabla de simbolos no sea el de error (78)
             if (nuevoEstado != 78) {
+                System.out.println(clave + " --> " + nuevoEstado + " " + as.getClass().getName());
                 //Se pasa al estado destino que figura en la tabla de transicion
                 estado = nuevoEstado;
 
