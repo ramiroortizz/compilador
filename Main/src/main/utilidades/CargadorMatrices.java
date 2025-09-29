@@ -58,6 +58,7 @@ public class CargadorMatrices {
                 nuevoPar.setEstado(estado);
                 nuevoPar.setValor_entrada(simbolo);
                 tabla.put(nuevoPar, Integer.parseInt(valor));
+
             }
         }
         return tabla;
@@ -97,17 +98,6 @@ public Map<Par, AccionSemantica> cargarMatrizAcciones(String rutaCSV) {
             Par nuevoPar = new Par();
             nuevoPar.setEstado(estado);
             nuevoPar.setValor_entrada(simbolo);
-            /*
-            Si es '-' → null
-            En si es medio al pedo porque despues en el switch si no se encuentra ese caso da null como resultado
-            if ("'-'".equals(valor)) {
-                System.out.println("con el par "+nuevoPar.toString()+"El valor es null");
-                tabla.put(nuevoPar, null);
-                continue;
-            }
-
-             */
-            System.out.println("Para el par "+nuevoPar.toString()+" se cargo el valor "+valor);
             AccionSemantica accion = crearAccionSemantica(valor);
             tabla.put(nuevoPar, accion);
         }

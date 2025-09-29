@@ -1,1 +1,2 @@
-int PALABRA = 10I
+20I
+lambda
