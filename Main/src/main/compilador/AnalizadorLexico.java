@@ -10,15 +10,15 @@ import main.utilidades.LectorCodigoFuente;
 import main.utilidades.Par;
 
 public class AnalizadorLexico {
-    private Map<Par, Integer> matriz_transicion_estados;
-    private Map<Par, AccionSemantica> matriz_accion_semantica;
-    private final String ruta_CSV_matriz_estados = "./Main/CSVs/transicion.csv";
-    private final String ruta_CSV_matriz_accion_semantica = "./Main/CSVs/accionesSemanticas.csv";
-    private final String ruta_codigo_fuente = "./Main/CodigoFuente/CodigoFuente.txt";
-    private AtomicInteger contador_lineas;
-    private StringBuffer bufferCadena;
+    private static Map<Par, Integer> matriz_transicion_estados;
+    private static  Map<Par, AccionSemantica> matriz_accion_semantica;
+    private static final String ruta_CSV_matriz_estados = "./Main/CSVs/transicion.csv";
+    private static final String ruta_CSV_matriz_accion_semantica = "./Main/CSVs/accionesSemanticas.csv";
+    private static final String ruta_codigo_fuente = "./Main/CodigoFuente/CodigoFuente.txt";
+    private static AtomicInteger contador_lineas;
+    private static  StringBuffer bufferCadena;
     private static Map<String, Integer> palabrasReservadas = new HashMap<String,Integer>();
-    private LectorCodigoFuente lectorCodigoFuente;
+    private static LectorCodigoFuente lectorCodigoFuente;
 
     private static void instanciarPalabrasReservadas(){
         palabrasReservadas.put("float",286);
@@ -51,7 +51,7 @@ public class AnalizadorLexico {
         return contador_lineas;
     }
     //Aca en metodo de yylex, se le pasaba como parametro un buffer de caracteres "entrada", pero segun lo que entendi, el sintactico tiene que llamar a esta funcion y no le tiene que pasar una entrada, sino que lo tiene que llamar hasta que este le devuelva 0 (llego al final del archivo fuente)
-    public int yylex() {
+    public static int yylex() {
         int estado = 0;
         char c;
         while (lectorCodigoFuente.hasNext()) {
@@ -117,5 +117,8 @@ public class AnalizadorLexico {
             return palabrasReservadas.get(palabra);
         }
         return 0;
+    }
+    public static AtomicInteger getcontador_lineas(){
+        return contador_lineas;
     }
 }
