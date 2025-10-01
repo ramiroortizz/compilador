@@ -1,14 +1,14 @@
 package main;
 
 import main.compilador.AnalizadorLexico;
+import main.compilador.Parser;
 
 public class Main {
     public static void main(String[] args) {
-        
-        AnalizadorLexico analizador = new AnalizadorLexico();
-        int salida;
-        while ((salida = analizador.yylex()) != 0) {
-            System.out.println("Token: " + salida);
-        }
+        AnalizadorLexico lexer = new AnalizadorLexico();
+        Parser parser = new Parser(false);
+        parser.yyparse();
+
+
     }
 }

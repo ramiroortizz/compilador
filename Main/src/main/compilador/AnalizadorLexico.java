@@ -94,6 +94,7 @@ public class AnalizadorLexico {
                         // Devolver el carácter a la entrada para que lo analice el próximo token
                         
                     } */
+                    System.out.println(t.getToken());
                     return t.getToken();
                 }
 

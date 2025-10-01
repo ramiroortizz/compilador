@@ -16,6 +16,7 @@ bloque
 lista_sentencias
 	:
 	| lista_sentencias sentencia
+	| sentencia
 	;
 sentencia
 	: declaracion
@@ -25,7 +26,6 @@ sentencia
 	;
 declaracion
 	: INT lista_ids ';'
-	| INT lista_ids CR
 	;
 lista_ids
 	: IDENTIFICADOR
@@ -33,13 +33,10 @@ lista_ids
 	;
 asignacion
 	: IDENTIFICADOR ASIGN expresion ';'
-	| IDENTIFICADOR ASIGN expresion CR
 	;
 print_stmt
 	: PRINT '(' CADENA ')' ';'
 	| PRINT '(' expresion ')' ';'
-	| PRINT '(' CADENA ')' CR
-	| PRINT '(' expresion ')' CR
 	;
 
 error_stmt
