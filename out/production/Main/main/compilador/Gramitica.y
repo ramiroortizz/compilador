@@ -210,8 +210,13 @@ condicion
     ;
 
 operador
-    : IGUAL | DISTINTO | MAYOR_IGUAL | MENOR_IGUAL | MAYOR | MENOR
-    ;
+            : '>'
+            | '<'
+            | IGUAL
+            | DISTINTO
+            | MAYOR_IGUAL
+            | MENOR_IGUAL
+            ;
 
 /* ----------- BLOQUES ----------- */
 bloque
