@@ -16,7 +16,7 @@ package main.compilador;//### This file created by BYACC 1.8(/Java extension  1.
 
 
 
-//#line 2 "gramitica.y"
+//#line 2 "Gramitica.y"
 	import main.compilador.AnalizadorLexico;
 	import java.io.*;
 //#line 20 "Parser.java"
@@ -215,7 +215,7 @@ final static short yydefred[] = {                         0,
    65,   66,    0,    0,    0,   47,    0,   45,    0,   40,
    46,   49,   15,    0,    0,    0,    0,    0,    0,    0,
     0,    0,   11,    0,   29,    0,    0,   44,    0,    0,
-    0,    0,    0,    0,   56,   57,   60,   61,   58,   59,
+    0,    0,    0,    0,   56,   57,   58,   59,   60,   61,
     0,    0,   34,   35,   36,    0,    0,    0,    0,    0,
    17,    0,    0,    0,   51,    0,    0,    0,    0,   41,
    42,    0,    0,    0,   62,    0,   21,    0,   19,    0,
@@ -429,10 +429,10 @@ final static String yyrule[] = {
 "condicion : expresion operador expresion",
 "operador : IGUAL",
 "operador : DISTINTO",
-"operador : MAYOR",
-"operador : MENOR",
 "operador : MAYOR_IGUAL",
 "operador : MENOR_IGUAL",
+"operador : MAYOR",
+"operador : MENOR",
 "bloque : sentencia",
 "bloque : '{' lista_sentencias '}'",
 "constante : ENTERO_I",
@@ -440,7 +440,7 @@ final static String yyrule[] = {
 "constante : CADENA",
 };
 
-//#line 230 "gramitica.y"
+//#line 230 "Gramitica.y"
 
 //#line 374 "Parser.java"
 //###############################################################
@@ -597,55 +597,55 @@ boolean doaction;
       {
 //########## USER-SUPPLIED ACTIONS ##########
 case 9:
-//#line 69 "gramitica.y"
+//#line 69 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada");
     }
 break;
 case 27:
-//#line 116 "gramitica.y"
+//#line 116 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación simple detectada");
     }
 break;
 case 28:
-//#line 120 "gramitica.y"
+//#line 120 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación múltiple detectada");
     }
 break;
 case 31:
-//#line 132 "gramitica.y"
+//#line 132 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF-ELSE detectada");
     }
 break;
 case 32:
-//#line 136 "gramitica.y"
+//#line 136 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF detectada");
     }
 break;
 case 33:
-//#line 143 "gramitica.y"
+//#line 143 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia FOR detectada");
     }
 break;
 case 34:
-//#line 150 "gramitica.y"
+//#line 150 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de cadena detectada");
     }
 break;
 case 35:
-//#line 154 "gramitica.y"
+//#line 154 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de expresión detectada");
     }
 break;
 case 36:
-//#line 161 "gramitica.y"
+//#line 161 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia RETURN detectada");
     }
@@ -691,7 +691,7 @@ break;
   return 0;//yyaccept!!
 }
 
-  private void yyerror(String syntaxError) {
+  private void yyerror(String s) {
     System.err.println("Error sintáctico en línea " +
             AnalizadorLexico.getcontador_lineas().get());
   }
