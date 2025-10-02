@@ -11,10 +11,10 @@ public class AS15 extends AccionSemantica{
         Token t = null;
         int token = AnalizadorLexico.getTokenPalabra(palabraReservada);
         if (token != 0){
-            t = new Token (token,0,palabraReservada);
+            t = new Token (token,0,palabraReservada, contadorLineas.get());
         }
         else{
-            t = new Token (300,-19,palabraReservada);
+            t = new Token (300,-19,palabraReservada, contadorLineas.get());
         }
         buffer.setLength(0);
         buffer.append(entrada);

@@ -11,6 +11,6 @@ public class AS11 extends AccionSemantica {
         String lexema = buffer.toString();
         buffer.setLength(0);
         buffer.append(entrada);
-        return new Token('-', 0 , lexema);
+        return new Token('-', 0 , lexema, contadorLineas.get());
     }
 }

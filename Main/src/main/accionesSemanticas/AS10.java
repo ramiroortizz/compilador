@@ -21,7 +21,7 @@ public class AS10 extends AccionSemantica{
             return tablaSimbolo.get(resultado);
         }else{
             // Si no esta, agregarlo
-            Token token = new Token(Token.IDENTIFICADOR,0,resultado);
+            Token token = new Token(Token.IDENTIFICADOR,0,resultado, contadorLineas.get());
             tablaSimbolo.agregarSimbolo(resultado,token);
             return token;
         }

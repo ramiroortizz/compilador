@@ -4,6 +4,7 @@ public class Token {
     private int token;
     private double valor;
     private String lexema;
+    private int linea;
     
     // Tokens especiales
     public static final int EOF = -1;
@@ -44,13 +45,14 @@ public class Token {
     public static final int FLOAT = 286;
     public static final int VAR = 287;
 
-    public Token(int token, double valor, String lexema){
+    public Token(int token, double valor, String lexema, int linea){
         this.token = token;
         this.valor = valor;
         this.lexema = lexema;
+        this.linea = linea;
     }
     public Token getCopia(){
-        return new Token(token,valor,lexema);
+        return new Token(token,valor,lexema, linea);
     }
     public double getValor() {
         return valor;
@@ -75,41 +77,44 @@ public class Token {
     public void setLexema(String lexema) {
         this.lexema = lexema;
     }
+    public int getLinea() {
+        return linea;
+    }
     public String getNombreToken() {
-        switch (token) {
-            case IDENTIFICADOR: return "IDENTIFICADOR";
-            case ENTERO_I: return "ENTERO_I";
-            case FLOAT_F: return "FLOAT_F";
-            case CADENA: return "CADENA";
-            case FOR: return "FOR";
-            case FROM: return "FROM";
-            case TO: return "TO";
-            case LAMBDA: return "LAMBDA";
-            case TRUNC: return "TRUNC";
-            case CR: return "CR";
-            case MAS: return "MAS";
-            case MENOS: return "MENOS";
-            case POR: return "POR";
-            case DIV: return "DIV";
-            case ASIGN: return "ASIGN";
-            case ASIGN_DOBLE: return "ASIGN_DOBLE";
-            case IGUAL: return "IGUAL";
-            case DISTINTO: return "DISTINTO";
-            case MAYOR: return "MAYOR";
-            case MENOR: return "MENOR";
-            case MAYOR_IGUAL: return "MAYOR_IGUAL";
-            case MENOR_IGUAL: return "MENOR_IGUAL";
-            case FLECHA: return "FLECHA";
-            case IF: return "IF";
-            case ELSE: return "ELSE";
-            case ENDIF: return "ENDIF";
-            case PRINT: return "PRINT";
-            case RETURN: return "RETURN";
-            case INT: return "INT";
-            case FLOAT: return "FLOAT";
-            case VAR: return "VAR";
-            case EOF: return "EOF";
-            default: return "TOKEN_" + token;
-        }
+        return switch (token) {
+            case IDENTIFICADOR -> "IDENTIFICADOR";
+            case ENTERO_I -> "ENTERO_I";
+            case FLOAT_F -> "FLOAT_F";
+            case CADENA -> "CADENA";
+            case FOR -> "FOR";
+            case FROM -> "FROM";
+            case TO -> "TO";
+            case LAMBDA -> "LAMBDA";
+            case TRUNC -> "TRUNC";
+            case CR -> "CR";
+            case MAS -> "MAS";
+            case MENOS -> "MENOS";
+            case POR -> "POR";
+            case DIV -> "DIV";
+            case ASIGN -> "ASIGN";
+            case ASIGN_DOBLE -> "ASIGN_DOBLE";
+            case IGUAL -> "IGUAL";
+            case DISTINTO -> "DISTINTO";
+            case MAYOR -> "MAYOR";
+            case MENOR -> "MENOR";
+            case MAYOR_IGUAL -> "MAYOR_IGUAL";
+            case MENOR_IGUAL -> "MENOR_IGUAL";
+            case FLECHA -> "FLECHA";
+            case IF -> "IF";
+            case ELSE -> "ELSE";
+            case ENDIF -> "ENDIF";
+            case PRINT -> "PRINT";
+            case RETURN -> "RETURN";
+            case INT -> "INT";
+            case FLOAT -> "FLOAT";
+            case VAR -> "VAR";
+            case EOF -> "EOF";
+            default -> "TOKEN_" + token;
+        };
     }
 }

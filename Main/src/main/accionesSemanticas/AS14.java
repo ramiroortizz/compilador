@@ -15,22 +15,22 @@ public class AS14 extends AccionSemantica {
 
         switch (op) {
             case "<=":
-                t = new Token(274, contadorLineas.get(), "<=");
+                t = new Token(274, 0, "<=", contadorLineas.get());
                 break;
             case ">=":
-                t = new Token(273, contadorLineas.get(), ">=");
+                t = new Token(273, 0, ">=", contadorLineas.get());
                 break;
             case "==":
-                t = new Token(271, contadorLineas.get(), "==");
+                t = new Token(271, 0, "==", contadorLineas.get());
                 break;
             case "=!":
-                t = new Token(272, contadorLineas.get(), "=!");
+                t = new Token(272, 0, "=!", contadorLineas.get());
                 break;
             case ":=":
-                t = new Token(270, contadorLineas.get(), ":=");
+                t = new Token(270, 0, ":=", contadorLineas.get());
                 break;
             case "->":
-                t = new Token(275, contadorLineas.get(), "->");
+                t = new Token(275, 0, "->", contadorLineas.get());
                 break;
             default:
                 break;

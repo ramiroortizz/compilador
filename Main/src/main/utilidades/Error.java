@@ -20,7 +20,7 @@ public class Error {
             "Falta cerrar la cadena multilinea",            //e16
             "Numero entero fuera de rango",                 //-17
             "Numero float fuera de rango",                  //-18
-            "No se encuentra la palabra reservada",                //-19
+            "No se encuentra la palabra reservada",         //-19
     };
     public static void getError(int nro_error){
         System.out.println(mensaje_error[-(nro_error+1)]);

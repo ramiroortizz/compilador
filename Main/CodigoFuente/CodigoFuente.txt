@@ -1,7 +1,4 @@
-PROGRAMA
-{
-int CARLOS;
-int KIKE (int CABE){
-    RUSO = 45I;
-};
+PROG {
+   print(&Hola
+Mundo&);
 }

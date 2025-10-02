@@ -34,9 +34,9 @@ public class AS5 extends AccionSemantica{
         buffer.setLength(0);
         buffer.append(entrada);
         if (valor != null) {
-            return new Token(258,valor,numeroStr);
+            return new Token(258,valor,numeroStr, contadorLineas.get());
         } else {
-            return new Token(258,-18,numeroStr);
+            return new Token(258,-18,numeroStr, contadorLineas.get());
         }
     }
 }

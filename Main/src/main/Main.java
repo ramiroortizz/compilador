@@ -2,6 +2,7 @@ package main;
 
 import main.compilador.AnalizadorLexico;
 import main.compilador.Parser;
+import main.compilador.TablaSimbolo;
 
 public class Main {
     public static void main(String[] args) {
@@ -14,5 +15,7 @@ public class Main {
         } else {
             System.out.println("\nError de sintaxis detectado.");
         }
+        System.out.println("\nTABLA DE SIMBOLOS");
+        TablaSimbolo.getInstance().mostrarTabla();
     }
 }

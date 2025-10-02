@@ -45,6 +45,7 @@
 /* ----------- PROGRAMA ----------- */
 programa
     : IDENTIFICADOR '{' lista_sentencias '}'
+    | IDENTIFICADOR '{' '}'
     ;
 
 lista_sentencias
@@ -107,8 +108,14 @@ ejecutable
     ;
 
 asignacion
-    : IDENTIFICADOR ASIGN_DOBLE expresion
+    : IDENTIFICADOR ASIGN_DOBLE expresion 
+    {
+        System.out.println("Línea " + $1.getLinea() + ": Asignación simple detectada");
+    }
     | lista_variables '=' lista_constantes   /* Tema 18 */
+    {
+        System.out.println("Línea " + $2.getLinea() + ": Asignación múltiple detectada");
+    }
     ;
 
 lista_constantes
@@ -118,20 +125,38 @@ lista_constantes
 
 seleccion
     : IF '(' condicion ')' bloque ELSE bloque ENDIF
+    {
+        System.out.println("Línea " + $1.getLinea() + ": Sentencia IF-ELSE detectada");
+    }
     | IF '(' condicion ')' bloque ENDIF
+    {
+        System.out.println("Línea " + $1.getLinea() + ": Sentencia IF detectada");
+    }
     ;
 
 iteracion
     : FOR '(' IDENTIFICADOR FROM constante TO constante ')' bloque   /* Tema 15 */
+    {
+        System.out.println("Línea " + $1.getLinea() + ": Sentencia FOR detectada");
+    }
     ;
 
 impresion
     : PRINT '(' CADENA ')'                  /* Tema 8 */
+    {
+        System.out.println("Línea " + $1.getLinea() + ": Sentencia PRINT de cadena detectada");
+    }
     | PRINT '(' expresion ')'
+    {
+        System.out.println("Línea " + $1.getLinea() + ": Sentencia PRINT de expresión detectada");
+    }
     ;
 
 retorno
     : RETURN '(' expresion ')'
+    {
+        System.out.println("Línea " + $1.getLinea() + ": Sentencia RETURN detectada");
+    }
     ;
 
 /* ----------- EXPRESIONES ----------- */

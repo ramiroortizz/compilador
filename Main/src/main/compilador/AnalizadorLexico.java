@@ -58,7 +58,7 @@ public class AnalizadorLexico {
 
             // En caso de que la accion semantica haya dejado algo para el estado 0
             if(!bufferCadena.isEmpty() && estado == 0){
-                System.out.println("el buffer no esta limpio");
+                /* System.out.println("el buffer no esta limpio"); */
                 c = bufferCadena.charAt(0);
                 bufferCadena.setLength(0);
             }
@@ -76,7 +76,7 @@ public class AnalizadorLexico {
 
             //En caso de que el estado destino de la tabla de simbolos no sea el de error (78)
             if (nuevoEstado != 78) {
-                System.out.println(clave + " --> " + nuevoEstado + " " + as.getClass().getName());
+                /* System.out.println(clave + " --> " + nuevoEstado + " " + as.getClass().getName()); */
                 //Se pasa al estado destino que figura en la tabla de transicion
                 estado = nuevoEstado;
 
