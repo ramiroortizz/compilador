@@ -4,22 +4,8 @@ import java.io.FileReader;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import main.accionesSemanticas.AS1;
-import main.accionesSemanticas.AS10;
-import main.accionesSemanticas.AS11;
-import main.accionesSemanticas.AS12;
-import main.accionesSemanticas.AS13;
-import main.accionesSemanticas.AS14;
-import main.accionesSemanticas.AS15;
-import main.accionesSemanticas.AS2;
-import main.accionesSemanticas.AS3;
-import main.accionesSemanticas.AS4;
-import main.accionesSemanticas.AS5;
-import main.accionesSemanticas.AS6;
-import main.accionesSemanticas.AS7;
-import main.accionesSemanticas.AS8;
-import main.accionesSemanticas.AS9;
-import main.accionesSemanticas.AccionSemantica;
+
+import main.accionesSemanticas.*;
 
 public class CargadorMatrices {
 
@@ -149,6 +135,7 @@ public class CargadorMatrices {
             case "13" -> new AS13();
             case "14" -> new AS14();
             case "15" -> new AS15();
+            case "16" -> new AS16();
             default -> null;
         };
     }

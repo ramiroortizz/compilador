@@ -1,7 +1,3 @@
 PROG {
-    int X;
-    X := 10I;
-    if (X > 5I)
-        print(&Mayor que 5&);
-    endif;
+    int ALGO.ALGO;
 }

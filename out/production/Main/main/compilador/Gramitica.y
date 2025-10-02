@@ -39,6 +39,7 @@
 %left MAS MENOS          /* + y - asociativos a la izquierda */
 %left POR DIV            /* * y / asociativos a la izquierda */
 %nonassoc MAYOR MENOR MAYOR_IGUAL MENOR_IGUAL IGUAL DISTINTO   /* comparadores, no asociativos */
+%right UMINUS
 %%
 
 /* Reglas de la gramática comienzan aquí */
@@ -66,9 +67,6 @@ declarativa
 
 tipo
     : INT
-    {
-        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada");
-    }
     ;
 
 lista_variables
@@ -78,12 +76,18 @@ lista_variables
 
 var
     : IDENTIFICADOR
+     {
+            System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada");
+     }
     | prefijado
     | IDENTIFICADOR ASIGN_DOBLE expresion
     ;
 
 prefijado
     : IDENTIFICADOR '.' IDENTIFICADOR   /* Tema 23 */
+     {
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion Prefija detectada");
+     }
     ;
 
 /* ----------- FUNCIONES ----------- */
@@ -178,8 +182,7 @@ termino
 
 factor
     : IDENTIFICADOR
-    | MENOS constante           /* Por si es -25I */
-    | constante
+    | constante           /* Por si es -25I */
     | llamada_funcion
     | prefijado
     | TRUNC '(' expresion ')'   /* Tema 29 */
