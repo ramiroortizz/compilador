@@ -75,4 +75,41 @@ public class Token {
     public void setLexema(String lexema) {
         this.lexema = lexema;
     }
+    public String getNombreToken() {
+        switch (token) {
+            case IDENTIFICADOR: return "IDENTIFICADOR";
+            case ENTERO_I: return "ENTERO_I";
+            case FLOAT_F: return "FLOAT_F";
+            case CADENA: return "CADENA";
+            case FOR: return "FOR";
+            case FROM: return "FROM";
+            case TO: return "TO";
+            case LAMBDA: return "LAMBDA";
+            case TRUNC: return "TRUNC";
+            case CR: return "CR";
+            case MAS: return "MAS";
+            case MENOS: return "MENOS";
+            case POR: return "POR";
+            case DIV: return "DIV";
+            case ASIGN: return "ASIGN";
+            case ASIGN_DOBLE: return "ASIGN_DOBLE";
+            case IGUAL: return "IGUAL";
+            case DISTINTO: return "DISTINTO";
+            case MAYOR: return "MAYOR";
+            case MENOR: return "MENOR";
+            case MAYOR_IGUAL: return "MAYOR_IGUAL";
+            case MENOR_IGUAL: return "MENOR_IGUAL";
+            case FLECHA: return "FLECHA";
+            case IF: return "IF";
+            case ELSE: return "ELSE";
+            case ENDIF: return "ENDIF";
+            case PRINT: return "PRINT";
+            case RETURN: return "RETURN";
+            case INT: return "INT";
+            case FLOAT: return "FLOAT";
+            case VAR: return "VAR";
+            case EOF: return "EOF";
+            default: return "TOKEN_" + token;
+        }
+    }
 }

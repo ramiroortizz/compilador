@@ -34,8 +34,14 @@
 %token ASIGN 61
 %token MAYOR '>'
 %token MENOR '<'
+
+/* ---- Precedencia y asociatividad ---- */
+%left MAS MENOS          /* + y - asociativos a la izquierda */
+%left POR DIV            /* * y / asociativos a la izquierda */
+%nonassoc MAYOR MENOR MAYOR_IGUAL MENOR_IGUAL IGUAL DISTINTO   /* comparadores, no asociativos */
 %%
 
+/* Reglas de la gramática comienzan aquí */
 /* ----------- PROGRAMA ----------- */
 programa
     : IDENTIFICADOR '{' lista_sentencias '}'
@@ -53,7 +59,7 @@ sentencia
 
 /* ----------- DECLARATIVAS ----------- */
 declarativa
-    : tipo lista_variables
+    : tipo lista_variables              /* Tema 1 */
     | funcion
     ;
 
@@ -120,7 +126,7 @@ iteracion
     ;
 
 impresion
-    : PRINT '(' CADENA ')'
+    : PRINT '(' CADENA ')'                  /* Tema 8 */
     | PRINT '(' expresion ')'
     ;
 
@@ -143,6 +149,7 @@ termino
 
 factor
     : IDENTIFICADOR
+    | MENOS constante           /* Por si es -25I */
     | constante
     | llamada_funcion
     | prefijado

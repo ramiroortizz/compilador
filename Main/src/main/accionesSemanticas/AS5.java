@@ -1,8 +1,7 @@
 package main.accionesSemanticas;
 
-import main.compilador.Token;
-
 import java.util.concurrent.atomic.AtomicInteger;
+import main.compilador.Token;
 
 public class AS5 extends AccionSemantica{
     public AS5() {
@@ -30,17 +29,14 @@ public class AS5 extends AccionSemantica{
         return null;
     }
     public Token run(char entrada, AtomicInteger contadorLineas, StringBuffer buffer){
-        //Transformar a float, verificar longitud, si la longitud es correcta:
-        //entregar proximo simbolo al estado inicial
-        //devolver token (float)
-        Float valor = verificarFloat(buffer.toString());
+        String numeroStr = buffer.toString();    
+        Float valor = verificarFloat(numeroStr); 
         buffer.setLength(0);
         buffer.append(entrada);
         if (valor != null) {
-            return new Token(258,valor,null);
+            return new Token(258,valor,numeroStr);
         } else {
-            return new Token(258,-18,null);
+            return new Token(258,-18,numeroStr);
         }
-
     }
 }

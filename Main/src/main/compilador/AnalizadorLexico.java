@@ -90,11 +90,7 @@ public class AnalizadorLexico {
 
                 //Si el estado es Final (77) se devuelve el entero que corresponde al token encontrado
                 if (estado == 77){
-                    /* if (c != ' ' && c != '\n' && c != '\t') {
-                        // Devolver el carácter a la entrada para que lo analice el próximo token
-                        
-                    } */
-                    System.out.println(t.getToken());
+                    System.out.println("Línea " + contador_lineas.get() + " - Token: " + t.getNombreToken() + " Lexema: " + t.getLexema());
                     return t.getToken();
                 }
 

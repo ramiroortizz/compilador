@@ -1,8 +1,7 @@
 package main.accionesSemanticas;
 
-import main.compilador.Token;
-
 import java.util.concurrent.atomic.AtomicInteger;
+import main.compilador.Token;
 
 public class AS4 extends AccionSemantica{
     public AS4() {
@@ -16,15 +15,12 @@ public class AS4 extends AccionSemantica{
         try {
             int valor = Integer.parseInt(numeroStr); // convierte a int
             if (valor >= -32768 && valor <= 32767) {
-                return new Token(257,valor,null);
+                return new Token(257,valor,numeroStr);
             }
-            return new Token(257, -17, null); //Tuvo un error de fuera de rango
+            return new Token(257, -17, numeroStr); //Tuvo un error de fuera de rango
         }
         catch (NumberFormatException e) {
-            return new Token(257, -17, null); //Tuvo un error de fuera de rango
+            return new Token(257, -17, numeroStr); //Tuvo un error de fuera de rango
         }
-
-
-
     }
 }
