@@ -1,3 +1,16 @@
 PROG {
-    int ALGO.ALGO;
+    print(&Hola&);
+    int X;
+    X := 10I;
+
+    if (X > 1I) {
+       print(X);
+    } else {
+       print(&Negativo&);
+    } endif
+
+    for (HOLA from 10I to 50I) {
+        print(HOLA);
+    };
+    return(X);
 }
