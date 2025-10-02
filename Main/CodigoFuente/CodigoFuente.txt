@@ -1,16 +1,9 @@
-PROG {
-    print(&Hola&);
+PROGRAMA {
     int X;
-    X := 10I;
-
-    if (X > 1I) {
-       print(X);
-    } else {
-       print(&Negativo&);
-    } endif
-
-    for (HOLA from 10I to 50I) {
-        print(HOLA);
+    X := -10I;
+    for ( X from 1I to 3I ) {
+        print(X);
+        return(X);
     };
-    return(X);
 }
+

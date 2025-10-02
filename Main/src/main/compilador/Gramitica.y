@@ -143,7 +143,7 @@ seleccion
     ;
 
 iteracion
-    : FOR '(' IDENTIFICADOR FROM expresion TO expresion ')' bloque   /* Tema 15 */
+    : FOR '(' IDENTIFICADOR FROM constante TO constante ')' bloque   /* Tema 15 */
     {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia FOR detectada");
     }

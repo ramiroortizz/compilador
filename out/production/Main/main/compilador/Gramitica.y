@@ -182,11 +182,12 @@ termino
 
 factor
     : IDENTIFICADOR
-    | constante           /* Por si es -25I */
+    | constante           
     | llamada_funcion
     | prefijado
     | TRUNC '(' expresion ')'   /* Tema 29 */
     | lambda_expr               /* Tema 28 */
+    | MENOS factor %prec UMINUS /* <- UNARIO NEGATIVO */
     ;
 
 llamada_funcion
