@@ -1,4 +1,14 @@
 PROG {
-   print(&Hola
-Mundo&);
+   print(&Hola&);
+   int X;
+   X := 10I;
+   if (X>0I) {
+      print(X);
+   } else {
+      print(&Negativo&);
+   } endif ;
+   for (I from 1I to 5I) {
+      print(I);
+   };
+   return(X);
 }

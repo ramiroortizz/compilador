@@ -16,11 +16,9 @@ package main.compilador;//### This file created by BYACC 1.8(/Java extension  1.
 
 
 
-//#line 2 "Gramitix2.y"
+//#line 2 "gramitica.y"
 	import main.compilador.AnalizadorLexico;
 	import java.io.*;
-
-    import static main.compilador.AnalizadorLexico.yylex;
 //#line 20 "Parser.java"
 
 
@@ -141,10 +139,6 @@ int ptr;
     return;
   valptr = ptr;
 }
-  private void yyerror(String s) {
-    System.err.println("Error sintáctico en línea " +
-            AnalizadorLexico.getcontador_lineas().get() + ": " + s);
-  }
 ParserVal val_peek(int relative)
 {
 int ptr;
@@ -191,155 +185,165 @@ public final static short MAS=266;
 public final static short MENOS=267;
 public final static short POR=268;
 public final static short DIV=269;
-public final static short ASIGN=276;
-public final static short MAYOR=277;
-public final static short MENOR=278;
+public final static short ASIGN=61;
+public final static short MAYOR=276;
+public final static short MENOR=277;
 public final static short YYERRCODE=256;
 final static short yylhs[] = {                           -1,
-    0,    1,    1,    2,    2,    3,    3,    5,    6,    6,
-    8,    8,    9,    7,   10,   10,   11,   11,   11,    4,
-    4,    4,    4,    4,   12,   12,   18,   18,   13,   13,
-   14,   15,   15,   16,   17,   17,   17,   22,   22,   22,
-   23,   23,   23,   23,   23,   23,   24,   26,   26,   27,
-   25,   20,   28,   28,   28,   28,   28,   28,   21,   21,
-   19,   19,   19,
+    0,    0,    1,    1,    2,    2,    3,    3,    5,    6,
+    6,    8,    8,    8,    9,    7,   11,   11,   12,   12,
+   12,    4,    4,    4,    4,    4,   13,   13,   18,   18,
+   14,   14,   15,   16,   16,   17,   10,   10,   10,   22,
+   22,   22,   23,   23,   23,   23,   23,   23,   23,   24,
+   26,   26,   27,   25,   20,   28,   28,   28,   28,   28,
+   28,   21,   21,   19,   19,   19,
 };
 final static short yylen[] = {                            2,
-    4,    2,    1,    2,    2,    2,    1,    1,    1,    3,
-    1,    1,    3,    8,    1,    3,    2,    3,    2,    1,
-    1,    1,    1,    1,    3,    3,    1,    3,    8,    6,
-    9,    4,    4,    4,    1,    3,    3,    1,    3,    3,
-    1,    1,    1,    1,    4,    1,    4,    1,    3,    3,
-   10,    3,    1,    1,    1,    1,    1,    1,    1,    3,
-    1,    1,    1,
+    4,    3,    2,    1,    2,    2,    2,    1,    1,    1,
+    3,    1,    1,    3,    3,    8,    1,    3,    2,    3,
+    2,    1,    1,    1,    1,    1,    3,    3,    1,    3,
+    8,    6,    9,    4,    4,    4,    1,    3,    3,    1,
+    3,    3,    1,    2,    1,    1,    1,    4,    1,    4,
+    1,    3,    3,   10,    3,    1,    1,    1,    1,    1,
+    1,    1,    3,    1,    1,    1,
 };
 final static short yydefred[] = {                         0,
-    0,    0,    0,    0,    0,    0,    0,    0,    8,    0,
-    3,    0,    0,    0,    0,    7,    9,   12,   20,   21,
-   22,   23,   24,    0,    0,    0,    0,    0,    0,    1,
-    2,    4,    5,    0,    0,    0,    0,    0,   61,   62,
-   63,    0,    0,   44,    0,   42,    0,   38,   43,   46,
-   13,    0,    0,    0,    0,    0,    0,    0,    0,   27,
-    0,   10,    0,    0,    0,    0,    0,    0,    0,    0,
-   53,   54,   57,   58,   55,   56,    0,    0,   32,   33,
-   34,    0,    0,    0,    0,   15,    0,    0,    0,   48,
-    0,    0,    0,    0,   39,   40,    0,    0,    0,   59,
-    0,   19,    0,   17,    0,    0,   28,    0,    0,   47,
-   45,    0,    0,    0,    0,   30,   18,   16,    0,   50,
-   49,    0,    0,   60,    0,    0,    0,    0,   29,   14,
-    0,   31,    0,    0,   51,
+    0,    0,    0,    0,    0,    0,    0,    0,    9,    2,
+    0,    4,    0,    0,    0,    0,    8,   10,   13,   22,
+   23,   24,   25,   26,    0,    0,    0,    0,    0,    0,
+    1,    3,    5,    6,    0,    0,    0,    0,    0,   64,
+   65,   66,    0,    0,    0,   47,    0,   45,    0,   40,
+   46,   49,   15,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,   11,    0,   29,    0,    0,   44,    0,    0,
+    0,    0,    0,    0,   56,   57,   60,   61,   58,   59,
+    0,    0,   34,   35,   36,    0,    0,    0,    0,    0,
+   17,    0,    0,    0,   51,    0,    0,    0,    0,   41,
+   42,    0,    0,    0,   62,    0,   21,    0,   19,    0,
+    0,   30,    0,    0,   50,   48,    0,    0,    0,    0,
+   32,   20,   18,    0,   53,   52,    0,    0,   63,    0,
+    0,    0,    0,   31,   16,    0,   33,    0,    0,   54,
 };
 final static short yydgoto[] = {                          2,
-   10,   11,   12,   13,   14,   15,   16,   17,   18,   85,
-   86,   19,   20,   21,   22,   23,   88,   59,   46,   54,
-  101,   47,   48,   49,   50,   89,   90,   77,
+   11,   12,   13,   14,   15,   16,   17,   18,   46,   93,
+   90,   91,   20,   21,   22,   23,   24,   64,   48,   56,
+  106,   49,   50,   51,   52,   94,   95,   81,
 };
-final static short yysindex[] = {                      -250,
-  -75,    0, -187,  -22,   -7,   31,   39,   59,    0, -116,
-    0,   42,   55, -139,   -3,    0,    0,    0,    0,    0,
-    0,    0,    0,  -35, -133, -132,  -35,   21,  -35,    0,
-    0,    0,    0,   28,   81, -154, -130,   54,    0,    0,
-    0,   87, -157,    0, -203,    0, -193,    0,    0,    0,
-    0, -131, -189,   88,   90,  -26,  -13, -240,   89,    0,
-   86,    0,  -35,  -35, -121,  -35,  -35,  -35,  -35, -154,
-    0,    0,    0,    0,    0,    0,  -35, -122,    0,    0,
-    0, -120, -157, -119,  -14,    0, -154, -180,   12,    0,
-    1,   98, -193, -193,    0,    0, -117, -203, -187,    0,
- -191,    0, -115,    0, -240,   19,    0, -113,  -35,    0,
-    0,   23, -154, -109, -122,    0,    0,    0, -187,    0,
-    0, -187,  107,    0, -128, -103,  -90, -122,    0,    0,
-  109,    0,  -35,  111,    0,
+final static short yysindex[] = {                      -227,
+  -46,    0, -116,   12,   41,   43,   45,   47,    0,    0,
+ -108,    0,  -18,   50, -162,  -38,    0,    0,    0,    0,
+    0,    0,    0,    0,   17, -154, -140,   17,   21,   17,
+    0,    0,    0,    0,  -30,   77, -127, -153,  -32,    0,
+    0,    0,   92, -153, -152,    0, -176,    0, -149,    0,
+    0,    0,    0, -126, -159,   95,   96,  -15,   -3,   17,
+ -210,   13,    0,   97,    0,   17,   17,    0, -117,   17,
+   17,   17,   17, -153,    0,    0,    0,    0,    0,    0,
+   17, -122,    0,    0,    0, -176, -114, -152, -113,   -4,
+    0, -153, -201,   35,    0,   23,  104, -149, -149,    0,
+    0, -115, -176, -188,    0, -156,    0, -107,    0, -210,
+   28,    0, -106,   17,    0,    0,   30, -153, -100, -122,
+    0,    0,    0, -188,    0,    0, -188,  105,    0, -128,
+  -90,  -82, -122,    0,    0,  115,    0,   17,  116,    0,
 };
 final static short yyrindex[] = {                         0,
-    0,    0,    0,   11,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,   27,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-    0,    0,    0,  -30,   91,    0,    0,  -41,    0,    0,
-    0,    0,    0,    0,   96,    0,  -28,    0,    0,    0,
-    0,    0,    0,    0, -158,    0,    0,    0,   97,    0,
-  -23,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,  -37,  100,    0,    0,  -41,    0,
+    0,    0,    0,    0,    0,    0,    1,    0,  -29,    0,
+    0,    0,    0,    0,    0,    0, -168,    0,    0,    0,
+    0,   19,    0,  106,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,   25,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,  -17,   -5,    0,
+    0,    0,  130,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-    0,    0,  -15,   -2,    0,    0,    0,  118,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-    0,    0,    0,    0,    0,
 };
 final static short yygindex[] = {                         0,
-  -79,   -8,    0,    0,  -24,  146,    0,  128,  -17,    0,
-   67,    0,    0,    0,    0,    0,   38,    0,  -33,    0,
- -111,   46,   53,    0,    0,    0, -101,    0,
+  -93,   -9,    0,    0,  -40,  158,    0,  142,  204,   22,
+    0,   71,    0,    0,    0,    0,    0,    0,  -25,    0,
+  -87,   57,   58,    0,    0,    0, -110,    0,
 };
-final static int YYTABLESIZE=285;
+final static int YYTABLESIZE=337;
 static short yytable[];
 static { yytable();}
 static void yytable(){
-yytable = new short[]{                         41,
-   99,   31,   60,  125,   43,    1,   44,  121,   30,   44,
-   44,   44,   35,   11,   80,  124,  132,   41,   65,  114,
-   11,  130,   82,   25,   83,   36,  106,   81,   11,  105,
-   35,  134,   26,   84,  131,   11,   97,   11,   37,  126,
-   37,  111,  127,   36,    9,   44,   44,    3,   44,   44,
-   44,   44,  110,  107,   11,  109,   37,   36,  103,   44,
-   43,   45,   66,   67,   53,   56,   57,   58,    4,  100,
-   27,   11,    5,   25,   68,   69,   66,   67,   28,  123,
-   84,   71,   72,   73,   74,   66,   67,   75,   76,  115,
-  116,   44,    6,   63,  108,    7,    8,    9,   29,   25,
-   32,   91,   39,   40,   41,   31,  100,   63,   63,   63,
-   63,   93,   94,   33,   98,   44,   34,   31,   31,  100,
-   95,   96,   51,   52,   37,   61,   64,    9,   78,   70,
-   79,   25,   87,    4,   92,  102,  104,    5,  112,    4,
-  117,  119,  120,    5,  113,  122,    4,  128,  133,    6,
-    5,  135,    4,  129,   25,   26,    5,    6,   52,   35,
-    7,    8,    9,    6,   62,    4,    7,    8,    9,    5,
-    6,  118,    0,    7,    8,    9,    6,    0,    0,    7,
-    8,    9,    0,    0,    0,    0,    0,    0,    0,    6,
-    0,    0,    7,    8,    9,    0,    0,    0,    0,    0,
+yytable = new short[]{                         43,
+  104,   32,   43,  126,   69,   37,   12,   66,   10,   61,
+  119,   37,   65,   26,   37,   26,   31,   43,   68,   43,
+   89,   12,   38,   38,  129,   84,   38,  139,    1,   37,
+  131,   37,  130,  132,  135,   39,  111,   85,   39,  110,
+   33,   38,  136,   38,   14,  137,   47,  108,  102,   55,
+   58,   59,   87,   39,   88,   39,   45,   26,   26,   27,
+   45,   14,   12,  116,   70,   71,  112,    4,   14,   89,
+   12,    5,  105,  113,    9,  115,    3,   12,  114,   12,
+   27,   86,   28,   14,   29,   14,   30,   12,   96,   70,
+   71,    6,  128,   35,    7,    8,    9,   66,   66,   66,
+   66,   53,  103,   40,   41,   42,   70,   71,   34,   32,
+  105,   75,   76,   77,   78,   54,   79,   80,   72,   73,
+   37,   32,   32,  105,  120,  121,   98,   99,   62,  100,
+  101,   67,    9,    4,   74,   82,   83,    5,   97,    4,
+   92,  107,  109,    5,  117,  133,  118,    4,  122,  125,
+  124,    5,  127,  134,  138,    4,  140,    6,    7,    5,
+    7,    8,    9,    6,   28,    4,    7,    8,    9,    5,
+   55,    6,   36,    4,    7,    8,    9,    5,   63,    6,
+  123,    0,    7,    8,    9,    0,    0,    0,    0,    6,
+    0,    0,    7,    8,    9,    0,    0,    6,    0,    0,
+    7,    8,    9,    0,    0,    0,   19,    0,    0,    0,
+    0,    0,    0,    0,   19,    0,    0,    0,   19,    0,
+    0,    0,    0,    0,   43,   43,   43,   43,    0,   43,
+   43,   43,   43,   43,   43,   43,   37,   37,    0,   60,
+   19,   37,   37,   37,   37,   37,   37,   37,   38,   38,
+   70,   71,    0,   38,   38,   38,   38,   38,   38,   38,
+   39,   39,   70,   71,    0,   39,   39,   39,   39,   39,
+   39,   39,   39,   40,   41,   42,   39,   40,   41,   57,
+   43,   25,   60,   44,   43,   19,    0,   44,   70,   71,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,   19,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-   38,   39,   40,   41,   41,   41,   41,   41,   42,   41,
-   41,   41,   41,   41,    0,   41,   41,   35,   35,   66,
-   67,    0,   35,   35,   35,   35,   35,   24,   35,   35,
-   36,   36,   66,   67,    0,   36,   36,   36,   36,   36,
-    0,   36,   36,   37,   37,    0,   66,   67,   37,   37,
-   37,   37,   37,    0,   37,   37,   38,   39,   40,   55,
-    0,    0,    0,    0,   42,
+    0,    0,   19,   19,    0,    0,    0,   19,    0,    0,
+   19,    0,    0,    0,   19,   19,   19,
 };
 }
 static short yycheck[];
 static { yycheck(); }
 static void yycheck() {
 yycheck = new short[] {                         41,
-  123,   10,   36,  115,   40,  256,   24,  109,  125,   27,
-   28,   29,   41,   44,   41,  125,  128,   59,   43,   99,
-   44,  125,  263,   46,  265,   41,   41,   41,   59,   44,
-   59,  133,   40,   58,  125,   59,   70,   61,   41,  119,
-   44,   41,  122,   59,  285,   63,   64,  123,   66,   67,
-   68,   69,   41,   87,   44,   44,   59,   61,   83,   77,
-   40,   24,  266,  267,   27,   28,   29,   40,  256,   78,
-   40,   61,  260,   46,  268,  269,  266,  267,   40,  113,
-  105,  271,  272,  273,  274,  266,  267,  277,  278,  281,
-  282,  109,  280,   40,  275,  283,  284,  285,   40,   46,
-   59,   64,  257,  258,  259,  114,  115,  266,  267,  268,
-  269,   66,   67,   59,   77,  133,  256,  126,  127,  128,
-   68,   69,  256,  256,   44,  256,   40,  285,   41,  261,
-   41,   46,   44,  256,  256,  256,  256,  260,   41,  256,
-  256,  123,  256,  260,  262,  123,  256,   41,   40,   59,
-  260,   41,  256,  282,   59,   59,  260,  280,   41,   14,
-  283,  284,  285,  280,   37,  256,  283,  284,  285,  260,
-  280,  105,   -1,  283,  284,  285,  280,   -1,   -1,  283,
-  284,  285,   -1,   -1,   -1,   -1,   -1,   -1,   -1,  280,
-   -1,   -1,  283,  284,  285,   -1,   -1,   -1,   -1,   -1,
-   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,
-   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,
-  256,  257,  258,  259,  266,  267,  268,  269,  264,  271,
-  272,  273,  274,  275,   -1,  277,  278,  266,  267,  266,
-  267,   -1,  271,  272,  273,  274,  275,  270,  277,  278,
+  123,   11,   44,  114,   45,   44,   44,   40,  125,   40,
+  104,   41,   38,   46,   44,   46,  125,   59,   44,   61,
+   61,   59,   61,   41,  125,   41,   44,  138,  256,   59,
+  124,   61,  120,  127,  125,   41,   41,   41,   44,   44,
+   59,   59,  125,   61,   44,  133,   25,   88,   74,   28,
+   29,   30,  263,   59,  265,   61,   40,   46,   46,   59,
+   40,   61,   44,   41,  266,  267,   92,  256,   44,  110,
+   44,  260,   82,  275,  285,   41,  123,   59,   44,   61,
+   40,   60,   40,   59,   40,   61,   40,   61,   67,  266,
+  267,  280,  118,  256,  283,  284,  285,  266,  267,  268,
+  269,  256,   81,  257,  258,  259,  266,  267,   59,  119,
+  120,  271,  272,  273,  274,  256,  276,  277,  268,  269,
+   44,  131,  132,  133,  281,  282,   70,   71,  256,   72,
+   73,   40,  285,  256,  261,   41,   41,  260,  256,  256,
+   44,  256,  256,  260,   41,   41,  262,  256,  256,  256,
+  123,  260,  123,  282,   40,  256,   41,  280,   59,  260,
+  283,  284,  285,  280,   59,  256,  283,  284,  285,  260,
+   41,  280,   15,  256,  283,  284,  285,  260,   37,  280,
+  110,   -1,  283,  284,  285,   -1,   -1,   -1,   -1,  280,
+   -1,   -1,  283,  284,  285,   -1,   -1,  280,   -1,   -1,
+  283,  284,  285,   -1,   -1,   -1,    3,   -1,   -1,   -1,
+   -1,   -1,   -1,   -1,   11,   -1,   -1,   -1,   15,   -1,
+   -1,   -1,   -1,   -1,  266,  267,  268,  269,   -1,  271,
+  272,  273,  274,  275,  276,  277,  266,  267,   -1,  270,
+   37,  271,  272,  273,  274,  275,  276,  277,  266,  267,
+  266,  267,   -1,  271,  272,  273,  274,  275,  276,  277,
   266,  267,  266,  267,   -1,  271,  272,  273,  274,  275,
-   -1,  277,  278,  266,  267,   -1,  266,  267,  271,  272,
-  273,  274,  275,   -1,  277,  278,  256,  257,  258,  259,
-   -1,   -1,   -1,   -1,  264,
+  276,  277,  256,  257,  258,  259,  256,  257,  258,  259,
+  264,  270,  270,  267,  264,   82,   -1,  267,  266,  267,
+   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,
+   -1,   -1,   -1,   -1,   -1,   -1,   -1,  104,   -1,   -1,
+   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,
+   -1,   -1,  119,  120,   -1,   -1,   -1,  124,   -1,   -1,
+  127,   -1,   -1,   -1,  131,  132,  133,
 };
 }
 final static short YYFINAL=2;
@@ -349,7 +353,7 @@ final static String yyname[] = {
 null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
 null,null,null,null,null,null,null,null,null,null,"'('","')'","'*'","'+'","','",
 "'-'","'.'","'/'",null,null,null,null,null,null,null,null,null,null,null,"';'",
-"'<'","'='","'>'",null,null,null,null,null,null,null,null,null,null,null,null,
+"'<'","ASIGN","'>'",null,null,null,null,null,null,null,null,null,null,null,null,
 null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
 null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
 null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
@@ -363,12 +367,13 @@ null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
 null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
 null,null,null,null,null,null,"IDENTIFICADOR","ENTERO_I","FLOAT_F","CADENA",
 "FOR","FROM","TO","LAMBDA","TRUNC","CR","MAS","MENOS","POR","DIV","ASIGN_DOBLE",
-"IGUAL","DISTINTO","MAYOR_IGUAL","MENOR_IGUAL","FLECHA","ASIGN","MAYOR","MENOR",
+"IGUAL","DISTINTO","MAYOR_IGUAL","MENOR_IGUAL","FLECHA","MAYOR","MENOR",null,
 null,"IF","ELSE","ENDIF","PRINT","RETURN","INT","FLOAT","VAR",
 };
 final static String yyrule[] = {
 "$accept : programa",
 "programa : IDENTIFICADOR '{' lista_sentencias '}'",
+"programa : IDENTIFICADOR '{' '}'",
 "lista_sentencias : lista_sentencias sentencia",
 "lista_sentencias : sentencia",
 "sentencia : declarativa ';'",
@@ -380,6 +385,7 @@ final static String yyrule[] = {
 "lista_variables : lista_variables ',' var",
 "var : IDENTIFICADOR",
 "var : prefijado",
+"var : IDENTIFICADOR ASIGN_DOBLE expresion",
 "prefijado : IDENTIFICADOR '.' IDENTIFICADOR",
 "funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}'",
 "lista_parametros : parametro",
@@ -409,6 +415,7 @@ final static String yyrule[] = {
 "termino : termino POR factor",
 "termino : termino DIV factor",
 "factor : IDENTIFICADOR",
+"factor : MENOS constante",
 "factor : constante",
 "factor : llamada_funcion",
 "factor : prefijado",
@@ -433,9 +440,9 @@ final static String yyrule[] = {
 "constante : CADENA",
 };
 
-//#line 194 "Gramitix2.y"
+//#line 230 "gramitica.y"
 
-//#line 361 "Parser.java"
+//#line 374 "Parser.java"
 //###############################################################
 // method: yylexdebug : check lexer state
 //###############################################################
@@ -484,7 +491,7 @@ boolean doaction;
       if (yydebug) debug("yyn:"+yyn+"  state:"+yystate+"  yychar:"+yychar);
       if (yychar < 0)      //we want a char?
         {
-        yychar = yylex();  //get next token
+        yychar = AnalizadorLexico.yylex();  //get next token
         if (yydebug) debug(" next yychar:"+yychar);
         //#### ERROR CHECK ####
         if (yychar < 0)    //it it didn't work/error
@@ -589,6 +596,61 @@ boolean doaction;
     switch(yyn)
       {
 //########## USER-SUPPLIED ACTIONS ##########
+case 9:
+//#line 69 "gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada");
+    }
+break;
+case 27:
+//#line 116 "gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación simple detectada");
+    }
+break;
+case 28:
+//#line 120 "gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación múltiple detectada");
+    }
+break;
+case 31:
+//#line 132 "gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF-ELSE detectada");
+    }
+break;
+case 32:
+//#line 136 "gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF detectada");
+    }
+break;
+case 33:
+//#line 143 "gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia FOR detectada");
+    }
+break;
+case 34:
+//#line 150 "gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de cadena detectada");
+    }
+break;
+case 35:
+//#line 154 "gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de expresión detectada");
+    }
+break;
+case 36:
+//#line 161 "gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia RETURN detectada");
+    }
+break;
+//#line 577 "Parser.java"
 //########## END OF USER-SUPPLIED ACTIONS ##########
     }//switch
     //#### Now let's reduce... ####
@@ -605,7 +667,7 @@ boolean doaction;
       val_push(yyval);           //also save the semantic value of parsing
       if (yychar < 0)            //we want another character?
         {
-        yychar = yylex();        //get next character
+        yychar = AnalizadorLexico.yylex();        //get next character
         if (yychar<0) yychar=0;  //clean, if necessary
         if (yydebug)
           yylexdebug(yystate,yychar);
@@ -628,6 +690,11 @@ boolean doaction;
     }//main loop
   return 0;//yyaccept!!
 }
+
+  private void yyerror(String syntaxError) {
+    System.err.println("Error sintáctico en línea " +
+            AnalizadorLexico.getcontador_lineas().get());
+  }
 //## end of method parse() ######################################
 
 
