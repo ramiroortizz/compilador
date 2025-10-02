@@ -187,7 +187,7 @@ factor
     | prefijado
     | TRUNC '(' expresion ')'   /* Tema 29 */
     | lambda_expr               /* Tema 28 */
-    | MENOS factor %prec UMINUS /* <- UNARIO NEGATIVO */
+    | '-' factor %prec UMINUS /* <- UNARIO NEGATIVO */
     ;
 
 llamada_funcion
