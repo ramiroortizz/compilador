@@ -34,7 +34,7 @@ public class TablaSimbolo {
 
     public void mostrarTabla() {
         for (Map.Entry<String, Token> entry : tablaSimbolos.entrySet()) {
-            System.out.println(entry.getKey() + " -> " + entry.getValue().getToken());
+            System.out.println(entry.getKey() + " -> " + entry.getValue().getToken() +" Valor: "+ entry.getValue().getValor());
         }
     }
 }
