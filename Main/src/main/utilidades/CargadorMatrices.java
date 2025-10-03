@@ -9,10 +9,7 @@ import main.accionesSemanticas.*;
 
 public class CargadorMatrices {
 
-    public CargadorMatrices() {
-    }
-
-    public Map<Par, Integer> cargarMatrizEstados(String rutaCSV) {
+    public static Map<Par, Integer> cargarMatrizEstados(String rutaCSV) {
         Map<Par, Integer> tabla = new HashMap<>();
         List<String[]> filas = new ArrayList<>();
         Pattern regex = Pattern.compile("\"([^\"]*)\"");
@@ -64,7 +61,7 @@ public class CargadorMatrices {
     }
 
 
-    public Map<Par, AccionSemantica> cargarMatrizAcciones(String rutaCSV) {
+    public static Map<Par, AccionSemantica> cargarMatrizAcciones(String rutaCSV) {
         Map<Par, AccionSemantica> tabla = new HashMap<>();
         List<String[]> filas = new ArrayList<>();
         Pattern regex = Pattern.compile("\"([^\"]*)\""); // extrae contenido entre comillas
@@ -118,7 +115,7 @@ public class CargadorMatrices {
         return tabla;
     }
 
-    private AccionSemantica crearAccionSemantica(String valor) {
+    private static AccionSemantica crearAccionSemantica(String valor) {
         return switch (valor) {
             case "1" -> new AS1();
             case "2" -> new AS2();

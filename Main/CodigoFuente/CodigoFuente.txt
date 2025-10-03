@@ -1,7 +1,6 @@
 PROGRAMA1 {
-    int A, B, C;
-    A, B, C = 5I;
-    
-    
-    return(A);
+    int FUNCION1 (int X,intY){
+        print(&hola chicos&);
+    };
+
 }

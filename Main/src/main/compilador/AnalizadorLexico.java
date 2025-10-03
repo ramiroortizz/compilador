@@ -46,7 +46,9 @@ public class AnalizadorLexico {
         instanciarPalabrasReservadas();
         this.lectorCodigoFuente = new LectorCodigoFuente(ruta_codigo_fuente);
     }
-
+    public static void yyerror(String error){
+        System.out.println(error);
+    }
     public AtomicInteger getContador_lineas() {
         return contador_lineas;
     }
