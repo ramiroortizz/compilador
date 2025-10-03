@@ -1,55 +1,7 @@
-PROGRAMA {
-    @ Declaraciones de variables
-    int X;
-    int Y, Z;
-    int W;
-
-    @ Asignaciones simples
-    X := 5I;
-    Y := 10I;
-    Z := X + Y;
-    W := Z * 2I;
-
-    @ Asignación múltiple
-    X, Y := 1I, 2I;
-
-    @ Prefijado
-    OBJETO.ATRIBUTO := 15I;
-
-    @ IF / ELSE
-    if (X > 0I) {
-        Y := Y + 1I;
-    } else {
-        Y := Y - 1I;
-    } endif;
-
-    @ FOR
-    for (I FROM 1I TO 5I) {
-        Z := Z + I;
-    }
-
-    @ PRINT
-    print("Valor de X:");
-    print(X);
-    print("Valor de Y:");
-    print(Y);
-    print("Valor de Z:");
-    print(Z);
-
-    @ RETURN
-    return(X + Y + Z);
-
-    @ Expresiones complejas
-    A := 3I + 5I * 2I;
-    B := (A - 4I) / 2I;
-    C := -B + trunc(3.14);
-
-    @ Llamada a función
-    FUNC(X, Y);
-
-    @ Lambda
-    LAMBDAFUNC := (int X) { X := X + 1I; } (X);
-
-    @ TRUNC
-    TRUNC(7.89);
+PROGRAMA1 {
+    int A, B, C;
+    A, B, C = 5I;
+    
+    
+    return(A);
 }

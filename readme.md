@@ -1,10 +1,10 @@
-Preguntas si la funcion si o si tiene que tener retorno             -- Ver
-VER EL TEMA 18 si esta bien                                         -- Ver
-Corregir si el -25I esta bien - Factor                              -- Ver
-Tenemos error en llamada de funcion, expresiones lambda
+Probar el MOD1.X:= 10I;
+Probar el A := A + B;
 
-
-Arreglar los de los numeros negativos, tenemos que cambiar el lexer por ahora segun nacho pernac
+Ver porque no anda el: problema en el int X,int Y)
+FUNCION1(int X,intY){
+    print(&hola chicos&)
+}
 
 
 
@@ -13,3 +13,5 @@ DE GINO:
 error_stmt
     : error ';' { Main.errores.add("Linea: " + AnalizadorLexico.getcontador_lineas() + " | sentencia inválida."); }
     ;
+System.err.println("Error sintáctico en línea " +
+            AnalizadorLexico.getcontador_lineas().get());

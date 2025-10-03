@@ -76,18 +76,18 @@ lista_variables
 
 var
     : IDENTIFICADOR
-     {
-            System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada");
-     }
+    {
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada");
+    }
     | prefijado
+    {
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion Prefija detectada");
+    }
     | IDENTIFICADOR ASIGN_DOBLE expresion
     ;
 
 prefijado
     : IDENTIFICADOR '.' IDENTIFICADOR   /* Tema 23 */
-     {
-        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion Prefija detectada");
-     }
     ;
 
 /* ----------- FUNCIONES ----------- */
@@ -117,10 +117,13 @@ ejecutable
 
 asignacion
     : IDENTIFICADOR ASIGN_DOBLE expresion 
-       {
-          System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() +
-                             ": Asignación detectada: ");
-      }
+    {
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
+    }
+    | prefijado ASIGN_DOBLE expresion 
+    {
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación prefijada detectada: ");
+    }
     | lista_variables '=' lista_constantes   /* Tema 18 */
     {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación múltiple detectada");
@@ -171,14 +174,14 @@ retorno
 /* ----------- EXPRESIONES ----------- */
 expresion
     : termino
-    | expresion MAS termino
-    | expresion MENOS termino
+    | expresion '+' termino
+    | expresion '-' termino
     ;
 
 termino
     : factor
-    | termino POR factor
-    | termino DIV factor
+    | termino '*' factor
+    | termino '/' factor
     ;
 
 factor
