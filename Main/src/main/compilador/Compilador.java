@@ -11,19 +11,33 @@ public class Compilador {
     private Map<Par, AccionSemantica> matriz_acciones;
     private AnalizadorLexico a_lexico;
     private Parser a_sintactico;
+    private ParserVal yylval;
     //Constantes
-    private static final String ruta_CSV_matriz_estados = "./Main/CSVs/transicion.csv";
-    private static final String ruta_CSV_matriz_accion_semantica = "./Main/CSVs/accionesSemanticas.csv";
-    private static final String ruta_codigo_fuente = "./Main/CodigoFuente/CodigoFuente.txt";
+    private final String ruta_CSV_matriz_estados = "./Main/CSVs/transicion.csv";
+    private final String ruta_CSV_matriz_accion_semantica = "./Main/CSVs/accionesSemanticas.csv";
+    private final String ruta_codigo_fuente = "./Main/CodigoFuente/CodigoFuente.txt";
 
 
-    public Compilador(String path_csv_transicion, String path_csv_as){
+    public Compilador(String ruta_codigo_fuente){
         //Carga de matrices
         this.matriz_transicion = CargadorMatrices.cargarMatrizEstados(ruta_CSV_matriz_estados);
         this.matriz_acciones = CargadorMatrices.cargarMatrizAcciones(ruta_CSV_matriz_accion_semantica);
 
         //Instancias de A.Lexico y A.Sintactico
-        this.a_lexico = new AnalizadorLexico();
-        this.a_sintactico = new Parser();
+        this.a_lexico = new AnalizadorLexico(matriz_transicion,matriz_acciones,ruta_codigo_fuente);
+        this.a_sintactico = new Parser(a_lexico);
+    }
+    public Compilador(){
+        //Carga de matrices
+        this.matriz_transicion = CargadorMatrices.cargarMatrizEstados(ruta_CSV_matriz_estados);
+        this.matriz_acciones = CargadorMatrices.cargarMatrizAcciones(ruta_CSV_matriz_accion_semantica);
+
+        //Instancias de A.Lexico y A.Sintactico
+        this.a_lexico = new AnalizadorLexico(matriz_transicion,matriz_acciones,this.ruta_codigo_fuente);
+        this.a_sintactico = new Parser(a_lexico);
+
+    }
+    public int iniciar(){
+        return a_sintactico.yyparse();
     }
 }

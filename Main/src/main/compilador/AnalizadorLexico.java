@@ -10,15 +10,14 @@ import main.utilidades.LectorCodigoFuente;
 import main.utilidades.Par;
 
 public class AnalizadorLexico {
-    private static Map<Par, Integer> matriz_transicion_estados;
-    private static  Map<Par, AccionSemantica> matriz_accion_semantica;
-    private static final String ruta_CSV_matriz_estados = "./Main/CSVs/transicion.csv";
-    private static final String ruta_CSV_matriz_accion_semantica = "./Main/CSVs/accionesSemanticas.csv";
-    private static final String ruta_codigo_fuente = "./Main/CodigoFuente/CodigoFuente.txt";
-    private static AtomicInteger contador_lineas;
-    private static  StringBuffer bufferCadena;
+
+    private final String ruta_codigo_fuente = "./Main/CodigoFuente/CodigoFuente.txt";
+    private static AtomicInteger contador_lineas = new AtomicInteger(1);
+    private StringBuffer bufferCadena = new StringBuffer();
     private static Map<String, Integer> palabrasReservadas = new HashMap<String,Integer>();
-    private static LectorCodigoFuente lectorCodigoFuente;
+    private LectorCodigoFuente lectorCodigoFuente;
+    private Map<Par,Integer> matriz_transicion_estados;
+    private Map<Par,AccionSemantica> matriz_accion_semantica;
 
     private static void instanciarPalabrasReservadas(){
         palabrasReservadas.put("float",286);
@@ -36,15 +35,11 @@ public class AnalizadorLexico {
         palabrasReservadas.put("endif",282);
         palabrasReservadas.put("cr",265);
     }
-    public AnalizadorLexico() {
-        CargadorMatrices cargadorMatrices = new CargadorMatrices();
-        matriz_transicion_estados = cargadorMatrices.cargarMatrizEstados(ruta_CSV_matriz_estados);
-        this.contador_lineas = new AtomicInteger();
-        this.contador_lineas.getAndSet(1);
-        matriz_accion_semantica = cargadorMatrices.cargarMatrizAcciones(ruta_CSV_matriz_accion_semantica);
-        this.bufferCadena = new StringBuffer();
+    public AnalizadorLexico(Map<Par,Integer> estados, Map<Par,AccionSemantica> as, String ruta_codigo_fuente) {
         instanciarPalabrasReservadas();
         this.lectorCodigoFuente = new LectorCodigoFuente(ruta_codigo_fuente);
+        this.matriz_transicion_estados = estados;
+        this.matriz_accion_semantica = as;
     }
     public static void yyerror(String error){
         System.out.println(error);
@@ -53,7 +48,8 @@ public class AnalizadorLexico {
         return contador_lineas;
     }
     //Aca en metodo de yylex, se le pasaba como parametro un buffer de caracteres "entrada", pero segun lo que entendi, el sintactico tiene que llamar a esta funcion y no le tiene que pasar una entrada, sino que lo tiene que llamar hasta que este le devuelva 0 (llego al final del archivo fuente)
-    public static int yylex() {
+
+    public int yylex() {
         int estado = 0;
         char c;
         while (lectorCodigoFuente.hasNext()) {
@@ -93,6 +89,7 @@ public class AnalizadorLexico {
                 //Si el estado es Final (77) se devuelve el entero que corresponde al token encontrado
                 if (estado == 77){
                     System.out.println("Línea " + contador_lineas.get() + " - Token: " + t.getNombreToken() + " Lexema: " + t.getLexema());
+                    Parser.yylval = new ParserVal(t.getLexema());
                     return t.getToken();
                 }
 
