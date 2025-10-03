@@ -117,9 +117,10 @@ ejecutable
 
 asignacion
     : IDENTIFICADOR ASIGN_DOBLE expresion 
-    {
-        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación simple detectada");
-    }
+       {
+          System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() +
+                             ": Asignación detectada: ");
+      }
     | lista_variables '=' lista_constantes   /* Tema 18 */
     {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación múltiple detectada");
@@ -182,12 +183,12 @@ termino
 
 factor
     : IDENTIFICADOR
-    | constante           
+    | constante
+    | '-' constante
     | llamada_funcion
     | prefijado
     | TRUNC '(' expresion ')'   /* Tema 29 */
     | lambda_expr               /* Tema 28 */
-    | '-' factor %prec UMINUS /* <- UNARIO NEGATIVO */
     ;
 
 llamada_funcion
@@ -232,7 +233,6 @@ bloque
 constante
     : ENTERO_I
     | FLOAT_F
-    | CADENA
     ;
 
 %%
