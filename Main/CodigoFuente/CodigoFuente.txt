@@ -1,6 +1,20 @@
 PROGRAMA1 {
-    int FUNCION1 (int X,intY){
-        print(&hola chicos&);
+    @ejemplo de funcion de la filmina
+    int F1 (int Y)
+    {
+        int X;
+        int F11 (int X1, int X2)
+        {
+            X2 := X1;
+            return (X2);
+        };
+        X := F11 (Y->X1 , O->X2);
+        return (X);
     };
+
+    @FUNCIONA
+    @Otro ejemplo de la filmina
+
+
 
 }

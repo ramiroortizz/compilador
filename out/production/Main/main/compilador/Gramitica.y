@@ -62,6 +62,9 @@ sentencia
 /* ----------- DECLARATIVAS ----------- */
 declarativa
     : tipo lista_variables              /* Tema 1 */
+    {
+        System.out.println("asignacion declarativa" + $1.getTipo());
+    }
     | funcion
     ;
 
@@ -84,6 +87,9 @@ var
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion Prefija detectada");
     }
     | IDENTIFICADOR ASIGN_DOBLE expresion
+    {
+        System.out.println("asignacion con identificador");
+    }
     ;
 
 prefijado

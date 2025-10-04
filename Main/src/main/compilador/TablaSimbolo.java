@@ -1,40 +1,47 @@
 package main.compilador;
 
+import main.utilidades.EntradaTablaSimbolos;
+
 import java.util.HashMap;
 import java.util.Map;
 
 public class TablaSimbolo {
     private static TablaSimbolo instancia = null;
-    private final Map<String, Token> tablaSimbolos;
+    private Map<String, EntradaTablaSimbolos> tablaSimbolos = null;
 
-    private TablaSimbolo() {
-        tablaSimbolos = new HashMap<>();
+    public TablaSimbolo() {
+        if (instancia == null) {
+            tablaSimbolos = new HashMap<>();
+            instancia = this; //Cuando creas una instancia ya no podes crear mas para que sea "Singleton" como dijo el ruso
+        }
+
     }
 
     public static TablaSimbolo getInstance() {
-        if (instancia == null) {
-            instancia = new TablaSimbolo();
-        }
         return instancia;
     }
 
-    public void agregarSimbolo(String nombre, Token token) {
+    public void agregarSimbolo(String nombre, EntradaTablaSimbolos entradaTablaSimbolos) {
         if (!tablaSimbolos.containsKey(nombre)) {
-            tablaSimbolos.put(nombre, token);
+            tablaSimbolos.put(nombre, entradaTablaSimbolos);
         }
     }
 
-    public Token get(String lexema) {
-        return tablaSimbolos.get(lexema);
+    public EntradaTablaSimbolos get(String nombre) {
+        return tablaSimbolos.get(nombre);
     }
 
     public boolean contiene(String lexema) {
         return tablaSimbolos.containsKey(lexema);
     }
 
-    public void mostrarTabla() {
-        for (Map.Entry<String, Token> entry : tablaSimbolos.entrySet()) {
-            System.out.println(entry.getKey() + " -> " + entry.getValue().getToken() +" Valor: "+ entry.getValue().getValor());
+    public void mostrar() {
+        System.out.println("\n==============================");
+        System.out.println("      TABLA DE SÍMBOLOS");
+        System.out.println("==============================");
+        for (Map.Entry<String, EntradaTablaSimbolos> e : tablaSimbolos.entrySet()) {
+            System.out.println(e.getKey() + " -> " + e.getValue());
         }
+        System.out.println("==============================\n");
     }
 }

@@ -1,9 +1,6 @@
 package main;
 
-import main.compilador.AnalizadorLexico;
 import main.compilador.Compilador;
-import main.compilador.Parser;
-import main.compilador.TablaSimbolo;
 
 public class Main {
     public static void main(String[] args) {

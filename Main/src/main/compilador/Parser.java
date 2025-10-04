@@ -19,8 +19,6 @@ package main.compilador;//### This file created by BYACC 1.8(/Java extension  1.
 //#line 2 "Gramitica.y"
 	import main.compilador.AnalizadorLexico;
 	import java.io.*;
-
-    import static main.compilador.AnalizadorLexico.yyerror;
 //#line 20 "Parser.java"
 
 
@@ -33,7 +31,7 @@ boolean yydebug;        //do I want debug output?
 int yynerrs;            //number of errors so far
 int yyerrflag;          //was there an error?
 int yychar;             //the current working character
-AnalizadorLexico a_lexico;
+
 //########## MESSAGES ##########
 //###############################################################
 // method: debug
@@ -460,7 +458,7 @@ final static String yyrule[] = {
 "constante : FLOAT_F",
 };
 
-//#line 243 "Gramitica.y"
+//#line 249 "Gramitica.y"
 
 //#line 392 "Parser.java"
 //###############################################################
@@ -491,7 +489,7 @@ String yys;    //current token string
 //###############################################################
 // method: yyparse : parse input and execute indicated items
 //###############################################################
-public int yyparse()
+int yyparse()
 {
 boolean doaction;
   init_stacks();
@@ -551,7 +549,7 @@ boolean doaction;
       {
       if (yyerrflag==0)
         {
-        yyerror("syntax error");
+        a_lexico.yyerror("syntax error");
         yynerrs++;
         }
       if (yyerrflag < 3) //low error count?
@@ -561,7 +559,7 @@ boolean doaction;
           {
           if (stateptr<0)   //check for under & overflow here
             {
-            yyerror("stack underflow. aborting...");  //note lower case 's'
+            a_lexico.yyerror("stack underflow. aborting...");  //note lower case 's'
             return 1;
             }
           yyn = yysindex[state_peek(0)];
@@ -582,7 +580,7 @@ boolean doaction;
               debug("error recovery discarding state "+state_peek(0)+" ");
             if (stateptr<0)   //check for under & overflow here
               {
-              yyerror("Stack underflow. aborting...");  //capital 'S'
+              a_lexico.yyerror("Stack underflow. aborting...");  //capital 'S'
               return 1;
               }
             state_pop();
@@ -616,73 +614,87 @@ boolean doaction;
     switch(yyn)
       {
 //########## USER-SUPPLIED ACTIONS ##########
+case 7:
+//#line 65 "Gramitica.y"
+{
+        //System.out.println("asignacion declarativa" + val_peek(-2).obj.getUso());
+    }
+break;
 case 12:
-//#line 79 "Gramitica.y"
+//#line 82 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada");
     }
 break;
 case 13:
-//#line 83 "Gramitica.y"
+//#line 86 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion Prefija detectada");
     }
 break;
-case 27:
-//#line 121 "Gramitica.y"
+case 14:
+//#line 90 "Gramitica.y"
 {
-        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
+        System.out.println("asignacion con identificador");
+    }
+break;
+case 27:
+//#line 127 "Gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada puto: ");
+        System.out.println("hola");
+        //System.out.println("Asignacion con valor: "+ val_peek(1).toString()+" e identificador: "+ val_peek(3).toString());
     }
 break;
 case 28:
-//#line 125 "Gramitica.y"
+//#line 131 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación prefijada detectada: ");
     }
 break;
 case 29:
-//#line 129 "Gramitica.y"
+//#line 135 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación múltiple detectada");
     }
 break;
 case 32:
-//#line 141 "Gramitica.y"
+//#line 147 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF-ELSE detectada");
     }
 break;
 case 33:
-//#line 145 "Gramitica.y"
+//#line 151 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF detectada");
     }
 break;
 case 34:
-//#line 152 "Gramitica.y"
+//#line 158 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia FOR detectada");
     }
 break;
 case 35:
-//#line 159 "Gramitica.y"
+//#line 165 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de cadena detectada");
     }
 break;
 case 36:
-//#line 163 "Gramitica.y"
+//#line 169 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de expresión detectada");
     }
 break;
 case 37:
-//#line 170 "Gramitica.y"
+//#line 176 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia RETURN detectada");
     }
 break;
-//#line 607 "Parser.java"
+//#line 619 "Parser.java"
 //########## END OF USER-SUPPLIED ACTIONS ##########
     }//switch
     //#### Now let's reduce... ####
@@ -745,6 +757,7 @@ public void run()
  * Default constructor.  Turn off with -Jnoconstruct .
 
  */
+private AnalizadorLexico a_lexico;
 public Parser(AnalizadorLexico a_lexico)
 {
     this.a_lexico = a_lexico;

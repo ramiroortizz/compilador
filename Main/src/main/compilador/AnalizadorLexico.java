@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import main.accionesSemanticas.*;
-import main.utilidades.CargadorMatrices;
 import main.utilidades.Error;
 import main.utilidades.LectorCodigoFuente;
 import main.utilidades.Par;
@@ -41,7 +40,7 @@ public class AnalizadorLexico {
         this.matriz_transicion_estados = estados;
         this.matriz_accion_semantica = as;
     }
-    public static void yyerror(String error){
+    public void yyerror(String error){
         System.out.println(error);
     }
     public AtomicInteger getContador_lineas() {
@@ -74,7 +73,7 @@ public class AnalizadorLexico {
 
             //En caso de que el estado destino de la tabla de simbolos no sea el de error (78)
             if (nuevoEstado != 78) {
-                /* System.out.println(clave + " --> " + nuevoEstado + " " + as.getClass().getName()); */
+                //System.out.println(clave + " --> " + nuevoEstado + " " + as.getClass().getName());
                 //Se pasa al estado destino que figura en la tabla de transicion
                 estado = nuevoEstado;
 
@@ -88,8 +87,8 @@ public class AnalizadorLexico {
 
                 //Si el estado es Final (77) se devuelve el entero que corresponde al token encontrado
                 if (estado == 77){
+                    assert t != null;
                     System.out.println("Línea " + contador_lineas.get() + " - Token: " + t.getNombreToken() + " Lexema: " + t.getLexema());
-                    Parser.yylval = new ParserVal(t.getLexema());
                     return t.getToken();
                 }
 

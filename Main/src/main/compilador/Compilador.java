@@ -12,6 +12,7 @@ public class Compilador {
     private AnalizadorLexico a_lexico;
     private Parser a_sintactico;
     private ParserVal yylval;
+    private TablaSimbolo tablaSimbolo;
     //Constantes
     private final String ruta_CSV_matriz_estados = "./Main/CSVs/transicion.csv";
     private final String ruta_CSV_matriz_accion_semantica = "./Main/CSVs/accionesSemanticas.csv";
@@ -28,6 +29,8 @@ public class Compilador {
         this.a_sintactico = new Parser(a_lexico);
     }
     public Compilador(){
+        //Se crea la tabla de simbolos
+        this.tablaSimbolo = new TablaSimbolo();
         //Carga de matrices
         this.matriz_transicion = CargadorMatrices.cargarMatrizEstados(ruta_CSV_matriz_estados);
         this.matriz_acciones = CargadorMatrices.cargarMatrizAcciones(ruta_CSV_matriz_accion_semantica);
