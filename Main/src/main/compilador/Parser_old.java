@@ -1,0 +1,765 @@
+package main.compilador;//### This file created by BYACC 1.8(/Java extension  1.15)
+//### Java capabilities added 7 Jan 97, Bob Jamison
+//### Updated : 27 Nov 97  -- Bob Jamison, Joe Nieten
+//###           01 Jan 98  -- Bob Jamison -- fixed generic semantic constructor
+//###           01 Jun 99  -- Bob Jamison -- added Runnable support
+//###           06 Aug 00  -- Bob Jamison -- made state variables class-global
+//###           03 Jan 01  -- Bob Jamison -- improved flags, tracing
+//###           16 May 01  -- Bob Jamison -- added custom stack sizing
+//###           04 Mar 02  -- Yuval Oren  -- improved java performance, added options
+//###           14 Mar 02  -- Tomas Hurka -- -d support, static initializer workaround
+//### Please send bug reports to tom@hukatronic.cz
+//### static char yysccsid[] = "@(#)yaccpar	1.8 (Berkeley) 01/20/90";
+
+
+
+
+
+
+//#line 2 "Gramitica.y"
+
+
+//#line 20 "Parser.java"
+
+
+
+
+public class Parser_old
+{
+
+boolean yydebug;        //do I want debug output?
+int yynerrs;            //number of errors so far
+int yyerrflag;          //was there an error?
+int yychar;             //the current working character
+AnalizadorLexico a_lexico;
+//########## MESSAGES ##########
+//###############################################################
+// method: debug
+//###############################################################
+void debug(String msg)
+{
+  if (yydebug)
+    System.out.println(msg);
+}
+
+//########## STATE STACK ##########
+final static int YYSTACKSIZE = 500;  //maximum stack size
+int statestk[] = new int[YYSTACKSIZE]; //state stack
+int stateptr;
+int stateptrmax;                     //highest index of stackptr
+int statemax;                        //state when highest index reached
+//###############################################################
+// methods: state stack push,pop,drop,peek
+//###############################################################
+final void state_push(int state)
+{
+  try {
+		stateptr++;
+		statestk[stateptr]=state;
+	 }
+	 catch (ArrayIndexOutOfBoundsException e) {
+     int oldsize = statestk.length;
+     int newsize = oldsize * 2;
+     int[] newstack = new int[newsize];
+     System.arraycopy(statestk,0,newstack,0,oldsize);
+     statestk = newstack;
+     statestk[stateptr]=state;
+  }
+}
+final int state_pop()
+{
+  return statestk[stateptr--];
+}
+final void state_drop(int cnt)
+{
+  stateptr -= cnt; 
+}
+final int state_peek(int relative)
+{
+  return statestk[stateptr-relative];
+}
+//###############################################################
+// method: init_stacks : allocate and prepare stacks
+//###############################################################
+final boolean init_stacks()
+{
+  stateptr = -1;
+  val_init();
+  return true;
+}
+//###############################################################
+// method: dump_stacks : show n levels of the stacks
+//###############################################################
+void dump_stacks(int count)
+{
+int i;
+  System.out.println("=index==state====value=     s:"+stateptr+"  v:"+valptr);
+  for (i=0;i<count;i++)
+    System.out.println(" "+i+"    "+statestk[i]+"      "+valstk[i]);
+  System.out.println("======================");
+}
+
+
+//########## SEMANTIC VALUES ##########
+//public class ParserVal is defined in ParserVal.java
+
+
+String   yytext;//user variable to return contextual strings
+ParserVal yyval; //used to return semantic vals from action routines
+public static ParserVal yylval;//the 'lval' (result) I got from yylex()
+ParserVal valstk[];
+int valptr;
+//###############################################################
+// methods: value stack push,pop,drop,peek.
+//###############################################################
+void val_init()
+{
+  valstk=new ParserVal[YYSTACKSIZE];
+  yyval=new ParserVal();
+  yylval=new ParserVal();
+  valptr=-1;
+}
+void val_push(ParserVal val)
+{
+  if (valptr>=YYSTACKSIZE)
+    return;
+  valstk[++valptr]=val;
+}
+ParserVal val_pop()
+{
+  if (valptr<0)
+    return new ParserVal();
+  return valstk[valptr--];
+}
+void val_drop(int cnt)
+{
+int ptr;
+  ptr=valptr-cnt;
+  if (ptr<0)
+    return;
+  valptr = ptr;
+}
+ParserVal val_peek(int relative)
+{
+int ptr;
+  ptr=valptr-relative;
+  if (ptr<0)
+    return new ParserVal();
+  return valstk[ptr];
+}
+final ParserVal dup_yyval(ParserVal val)
+{
+  ParserVal dup = new ParserVal();
+  dup.ival = val.ival;
+  dup.dval = val.dval;
+  dup.sval = val.sval;
+  dup.obj = val.obj;
+  return dup;
+}
+//#### end semantic value section ####
+public final static short IDENTIFICADOR=256;
+public final static short ENTERO_I=257;
+public final static short FLOAT_F=258;
+public final static short CADENA=259;
+public final static short FOR=260;
+public final static short FROM=261;
+public final static short TO=262;
+public final static short LAMBDA=263;
+public final static short TRUNC=264;
+public final static short CR=265;
+public final static short ASIGN_DOBLE=270;
+public final static short IGUAL=271;
+public final static short DISTINTO=272;
+public final static short MAYOR_IGUAL=273;
+public final static short MENOR_IGUAL=274;
+public final static short FLECHA=275;
+public final static short IF=280;
+public final static short ELSE=281;
+public final static short ENDIF=282;
+public final static short PRINT=283;
+public final static short RETURN=284;
+public final static short INT=285;
+public final static short FLOAT=286;
+public final static short VAR=287;
+public final static short MAS=266;
+public final static short MENOS=267;
+public final static short POR=268;
+public final static short DIV=269;
+public final static short ASIGN=61;
+public final static short MAYOR=276;
+public final static short MENOR=277;
+public final static short UMINUS=278;
+public final static short YYERRCODE=256;
+final static short yylhs[] = {                           -1,
+    0,    0,    1,    1,    2,    2,    3,    3,    5,    6,
+    6,    8,    8,    8,    9,    7,   11,   11,   12,   12,
+   12,    4,    4,    4,    4,    4,   13,   13,   13,   18,
+   18,   14,   14,   15,   16,   16,   17,   10,   10,   10,
+   22,   22,   22,   23,   23,   23,   23,   23,   23,   23,
+   24,   26,   26,   27,   25,   20,   28,   28,   28,   28,
+   28,   28,   21,   21,   19,   19,
+};
+final static short yylen[] = {                            2,
+    4,    3,    2,    1,    2,    2,    2,    1,    1,    1,
+    3,    1,    1,    3,    3,    8,    1,    3,    2,    3,
+    2,    1,    1,    1,    1,    1,    3,    3,    3,    1,
+    3,    8,    6,    9,    4,    4,    4,    1,    3,    3,
+    1,    3,    3,    1,    1,    2,    1,    1,    4,    1,
+    4,    1,    3,    3,   10,    3,    1,    1,    1,    1,
+    1,    1,    1,    3,    1,    1,
+};
+final static short yydefred[] = {                         0,
+    0,    0,    0,    0,    0,    0,    0,    0,    9,    2,
+    0,    4,    0,    0,    0,    0,    8,   10,    0,   22,
+   23,   24,   25,   26,    0,    0,    0,    0,    0,    0,
+    1,    3,    5,    6,    0,    0,   13,    0,    0,    0,
+    0,   65,   66,    0,    0,    0,   48,    0,   45,    0,
+   41,   47,   50,   15,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,   11,    0,   30,    0,    0,    0,   46,
+    0,    0,    0,    0,    0,    0,   59,   60,   61,   62,
+   57,   58,    0,    0,   35,   36,   37,    0,    0,    0,
+    0,    0,   17,    0,    0,    0,   52,    0,    0,    0,
+    0,   42,   43,    0,    0,    0,   63,    0,   21,    0,
+   19,    0,    0,   31,    0,    0,   51,   49,    0,    0,
+    0,    0,   33,   20,   18,    0,   54,   53,    0,    0,
+   64,    0,    0,    0,    0,   32,   16,    0,   34,    0,
+    0,   55,
+};
+final static short yydgoto[] = {                          2,
+   11,   12,   13,   14,   15,   16,   17,   18,   47,   95,
+   92,   93,   20,   21,   22,   23,   24,   65,   49,   57,
+  108,   50,   51,   52,   53,   96,   97,   83,
+};
+final static short yysindex[] = {                      -229,
+  -86,    0, -113,   -2,   38,   42,   60,   85,    0,    0,
+ -102,    0,  -20,   21, -154,   13,    0,    0, -157,    0,
+    0,    0,    0,    0,   18, -126, -125,   18,   14,   18,
+    0,    0,    0,    0,  -32,   88,    0, -123, -210,   18,
+   35,    0,    0,   94, -210, -150,    0, -148,    0,   62,
+    0,    0,    0,    0, -117,  -55,   95,  101,  -39,  -17,
+   18, -194,   -1,    0,  102,    0, -148,   18,   18,    0,
+ -111,   18,   18,   18,   18, -210,    0,    0,    0,    0,
+    0,    0,   18, -119,    0,    0,    0, -148, -108, -150,
+ -107,   71,    0, -210, -159,   73,    0,   -7,  109,   62,
+   62,    0,    0, -110, -148, -188,    0, -160,    0, -105,
+    0, -194,   30,    0, -101,   18,    0,    0,   33, -210,
+  -87, -119,    0,    0,    0, -188,    0,    0, -188,  116,
+    0, -122,  -76,  -70, -119,    0,    0,  119,    0,   18,
+  121,    0,
+};
+final static short yyrindex[] = {                         0,
+    0,    0,    0,   49,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,   50,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,  -33,  104,    0,    0,    0,    0,
+  -41,    0,    0,    0,    0,    0,    0,   26,    0,  -31,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,   40,    0,  115,    0,  117,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,   44,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,  -19,
+   -9,    0,    0,    0,  127,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,
+};
+final static short yygindex[] = {                         0,
+  -50,    5,    0,    0,  -29,  160,    0,  139,  274,   37,
+    0,   67,    0,    0,    0,    0,    0,    0,  -30,    0,
+  -49,   51,   54,    0,    0,    0,  -80,    0,
+};
+final static int YYTABLESIZE=409;
+static short yytable[];
+static { yytable();}
+static void yytable(){
+yytable = new short[]{                         44,
+   44,   86,   44,  106,   82,   44,   81,   62,   66,   38,
+   12,   10,   38,   26,   70,   32,   71,   44,   44,   44,
+   44,   39,   31,   87,   39,   12,    1,   38,   38,   38,
+   38,   40,   91,  118,   40,  128,    3,  131,   33,   39,
+   39,   39,   39,   26,   26,  104,   42,   43,  137,   40,
+   40,   40,   40,   46,  138,  121,   38,   46,   45,  141,
+  110,   48,   45,  114,   56,   59,   60,    4,   89,   14,
+   90,    5,  132,   39,   68,  133,   67,   27,  134,   34,
+   26,   28,   91,   12,   27,  139,   14,   14,  107,  130,
+    9,    6,   12,   13,    7,    8,    9,   88,   12,   29,
+   12,   35,   14,   74,   14,   98,   72,   73,   75,   12,
+   13,  113,   40,  117,  112,  115,  116,   72,   73,  105,
+  122,  123,  100,  101,   30,   32,  107,  102,  103,   54,
+   55,   38,   63,   69,    9,   84,    4,   32,   32,  107,
+    5,   85,    4,   76,   99,   94,    5,  109,  111,  119,
+  124,  120,  126,    4,  127,  129,  135,    5,  140,  136,
+    6,  142,    7,    7,    8,    9,    6,   56,    4,    7,
+    8,    9,    5,   29,   36,   28,   64,    6,  125,    4,
+    7,    8,    9,    5,    0,    4,    0,    0,    0,    5,
+    0,    0,    6,    0,    0,    7,    8,    9,    0,    0,
+    0,    0,    0,    6,    0,    0,    7,    8,    9,    6,
+   72,   73,    7,    8,    9,   77,   78,   79,   80,    0,
+    0,    0,    0,    0,   44,   44,   72,   73,    0,   44,
+   44,   44,   44,   44,   38,   38,    0,   61,    0,   38,
+   38,   38,   38,   38,    0,    0,   39,   39,   72,   73,
+    0,   39,   39,   39,   39,   39,   40,   40,   72,   73,
+    0,   40,   40,   40,   40,   40,    0,   25,   61,   41,
+   42,   43,   58,   41,   42,   43,   19,   44,    0,    0,
+    0,   44,    0,    0,   19,    0,    0,    0,   37,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,   37,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,   19,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,   19,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,   19,   19,    0,    0,    0,   19,
+    0,    0,   19,    0,    0,    0,   19,   19,   19,
+};
+}
+static short yycheck[];
+static { yycheck(); }
+static void yycheck() {
+yycheck = new short[] {                         41,
+   42,   41,   44,  123,   60,   47,   62,   40,   39,   41,
+   44,  125,   44,   46,   45,   11,   46,   59,   60,   61,
+   62,   41,  125,   41,   44,   59,  256,   59,   60,   61,
+   62,   41,   62,   41,   44,  116,  123,  125,   59,   59,
+   60,   61,   62,   46,   46,   76,  257,  258,  125,   59,
+   60,   61,   62,   40,  125,  106,   44,   40,   45,  140,
+   90,   25,   45,   94,   28,   29,   30,  256,  263,   44,
+  265,  260,  122,   61,   40,  126,   40,   40,  129,   59,
+   46,   40,  112,   44,   59,  135,   61,   44,   84,  120,
+  285,  280,   44,   44,  283,  284,  285,   61,   59,   40,
+   61,  256,   59,   42,   61,   69,  266,  267,   47,   61,
+   61,   41,  270,   41,   44,  275,   44,  266,  267,   83,
+  281,  282,   72,   73,   40,  121,  122,   74,   75,  256,
+  256,   44,  256,   40,  285,   41,  256,  133,  134,  135,
+  260,   41,  256,  261,  256,   44,  260,  256,  256,   41,
+  256,  262,  123,  256,  256,  123,   41,  260,   40,  282,
+  280,   41,   59,  283,  284,  285,  280,   41,  256,  283,
+  284,  285,  260,   59,   15,   59,   38,  280,  112,  256,
+  283,  284,  285,  260,   -1,  256,   -1,   -1,   -1,  260,
+   -1,   -1,  280,   -1,   -1,  283,  284,  285,   -1,   -1,
+   -1,   -1,   -1,  280,   -1,   -1,  283,  284,  285,  280,
+  266,  267,  283,  284,  285,  271,  272,  273,  274,   -1,
+   -1,   -1,   -1,   -1,  266,  267,  266,  267,   -1,  271,
+  272,  273,  274,  275,  266,  267,   -1,  270,   -1,  271,
+  272,  273,  274,  275,   -1,   -1,  266,  267,  266,  267,
+   -1,  271,  272,  273,  274,  275,  266,  267,  266,  267,
+   -1,  271,  272,  273,  274,  275,   -1,  270,  270,  256,
+  257,  258,  259,  256,  257,  258,    3,  264,   -1,   -1,
+   -1,  264,   -1,   -1,   11,   -1,   -1,   -1,   15,   -1,
+   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,
+   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,
+   -1,   38,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,
+   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,
+   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,
+   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,
+   -1,   -1,   -1,   -1,   -1,   -1,   -1,   84,   -1,   -1,
+   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,
+   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,  106,
+   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,
+   -1,   -1,   -1,   -1,  121,  122,   -1,   -1,   -1,  126,
+   -1,   -1,  129,   -1,   -1,   -1,  133,  134,  135,
+};
+}
+final static short YYFINAL=2;
+final static short YYMAXTOKEN=287;
+final static String yyname[] = {
+"end-of-file",null,null,null,null,null,null,null,null,null,null,null,null,null,
+null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
+null,null,null,null,null,null,null,null,null,null,"'('","')'","'*'","'+'","','",
+"'-'","'.'","'/'",null,null,null,null,null,null,null,null,null,null,null,"';'",
+"'<'","ASIGN","'>'",null,null,null,null,null,null,null,null,null,null,null,null,
+null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
+null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
+null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
+"'{'",null,"'}'",null,null,null,null,null,null,null,null,null,null,null,null,
+null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
+null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
+null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
+null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
+null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
+null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
+null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
+null,null,null,null,null,null,"IDENTIFICADOR","ENTERO_I","FLOAT_F","CADENA",
+"FOR","FROM","TO","LAMBDA","TRUNC","CR","MAS","MENOS","POR","DIV","ASIGN_DOBLE",
+"IGUAL","DISTINTO","MAYOR_IGUAL","MENOR_IGUAL","FLECHA","MAYOR","MENOR",
+"UMINUS",null,"IF","ELSE","ENDIF","PRINT","RETURN","INT","FLOAT","VAR",
+};
+final static String yyrule[] = {
+"$accept : programa",
+"programa : IDENTIFICADOR '{' lista_sentencias '}'",
+"programa : IDENTIFICADOR '{' '}'",
+"lista_sentencias : lista_sentencias sentencia",
+"lista_sentencias : sentencia",
+"sentencia : declarativa ';'",
+"sentencia : ejecutable ';'",
+"declarativa : tipo lista_variables",
+"declarativa : funcion",
+"tipo : INT",
+"lista_variables : var",
+"lista_variables : lista_variables ',' var",
+"var : IDENTIFICADOR",
+"var : prefijado",
+"var : IDENTIFICADOR ASIGN_DOBLE expresion",
+"prefijado : IDENTIFICADOR '.' IDENTIFICADOR",
+"funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}'",
+"lista_parametros : parametro",
+"lista_parametros : lista_parametros ',' parametro",
+"parametro : tipo IDENTIFICADOR",
+"parametro : CR tipo IDENTIFICADOR",
+"parametro : LAMBDA IDENTIFICADOR",
+"ejecutable : asignacion",
+"ejecutable : seleccion",
+"ejecutable : iteracion",
+"ejecutable : impresion",
+"ejecutable : retorno",
+"asignacion : IDENTIFICADOR ASIGN_DOBLE expresion",
+"asignacion : prefijado ASIGN_DOBLE expresion",
+"asignacion : lista_variables '=' lista_constantes",
+"lista_constantes : constante",
+"lista_constantes : lista_constantes ',' constante",
+"seleccion : IF '(' condicion ')' bloque ELSE bloque ENDIF",
+"seleccion : IF '(' condicion ')' bloque ENDIF",
+"iteracion : FOR '(' IDENTIFICADOR FROM constante TO constante ')' bloque",
+"impresion : PRINT '(' CADENA ')'",
+"impresion : PRINT '(' expresion ')'",
+"retorno : RETURN '(' expresion ')'",
+"expresion : termino",
+"expresion : expresion MAS termino",
+"expresion : expresion MENOS termino",
+"termino : factor",
+"termino : termino '*' factor",
+"termino : termino '/' factor",
+"factor : IDENTIFICADOR",
+"factor : constante",
+"factor : '-' constante",
+"factor : llamada_funcion",
+"factor : prefijado",
+"factor : TRUNC '(' expresion ')'",
+"factor : lambda_expr",
+"llamada_funcion : IDENTIFICADOR '(' lista_argumentos ')'",
+"lista_argumentos : argumento",
+"lista_argumentos : lista_argumentos ',' argumento",
+"argumento : expresion FLECHA IDENTIFICADOR",
+"lambda_expr : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'",
+"condicion : expresion operador expresion",
+"operador : '>'",
+"operador : '<'",
+"operador : IGUAL",
+"operador : DISTINTO",
+"operador : MAYOR_IGUAL",
+"operador : MENOR_IGUAL",
+"bloque : sentencia",
+"bloque : '{' lista_sentencias '}'",
+"constante : ENTERO_I",
+"constante : FLOAT_F",
+};
+
+//#line 243 "Gramitica.y"
+
+//#line 392 "Parser.java"
+//###############################################################
+// method: yylexdebug : check lexer state
+//###############################################################
+void yylexdebug(int state,int ch)
+{
+String s=null;
+  if (ch < 0) ch=0;
+  if (ch <= YYMAXTOKEN) //check index bounds
+     s = yyname[ch];    //now get it
+  if (s==null)
+    s = "illegal-symbol";
+  debug("state "+state+", reading "+ch+" ("+s+")");
+}
+
+
+
+
+
+//The following are now global, to aid in error reporting
+int yyn;       //next next thing to do
+int yym;       //
+int yystate;   //current parsing state from state table
+String yys;    //current token string
+
+
+//###############################################################
+// method: yyparse : parse input and execute indicated items
+//###############################################################
+public int yyparse()
+{
+boolean doaction;
+  init_stacks();
+  yynerrs = 0;
+  yyerrflag = 0;
+  yychar = -1;          //impossible char forces a read
+  yystate=0;            //initial state
+  state_push(yystate);  //save it
+  val_push(yylval);     //save empty value
+  while (true) //until parsing is done, either correctly, or w/error
+    {
+    doaction=true;
+    if (yydebug) debug("loop"); 
+    //#### NEXT ACTION (from reduction table)
+    for (yyn=yydefred[yystate];yyn==0;yyn=yydefred[yystate])
+      {
+      if (yydebug) debug("yyn:"+yyn+"  state:"+yystate+"  yychar:"+yychar);
+      if (yychar < 0)      //we want a char?
+        {
+        yychar = a_lexico.yylex();  //get next token
+        if (yydebug) debug(" next yychar:"+yychar);
+        //#### ERROR CHECK ####
+        if (yychar < 0)    //it it didn't work/error
+          {
+          yychar = 0;      //change it to default string (no -1!)
+          if (yydebug)
+            yylexdebug(yystate,yychar);
+          }
+        }//yychar<0
+      yyn = yysindex[yystate];  //get amount to shift by (shift index)
+      if ((yyn != 0) && (yyn += yychar) >= 0 &&
+          yyn <= YYTABLESIZE && yycheck[yyn] == yychar)
+        {
+        if (yydebug)
+          debug("state "+yystate+", shifting to state "+yytable[yyn]);
+        //#### NEXT STATE ####
+        yystate = yytable[yyn];//we are in a new state
+        state_push(yystate);   //save it
+        val_push(yylval);      //push our lval as the input for next rule
+        yychar = -1;           //since we have 'eaten' a token, say we need another
+        if (yyerrflag > 0)     //have we recovered an error?
+           --yyerrflag;        //give ourselves credit
+        doaction=false;        //but don't process yet
+        break;   //quit the yyn=0 loop
+        }
+
+    yyn = yyrindex[yystate];  //reduce
+    if ((yyn !=0 ) && (yyn += yychar) >= 0 &&
+            yyn <= YYTABLESIZE && yycheck[yyn] == yychar)
+      {   //we reduced!
+      if (yydebug) debug("reduce");
+      yyn = yytable[yyn];
+      doaction=true; //get ready to execute
+      break;         //drop down to actions
+      }
+    else //ERROR RECOVERY
+      {
+      if (yyerrflag==0)
+        {
+        a_lexico.yyerror("syntax error");
+        yynerrs++;
+        }
+      if (yyerrflag < 3) //low error count?
+        {
+        yyerrflag = 3;
+        while (true)   //do until break
+          {
+          if (stateptr<0)   //check for under & overflow here
+            {
+            a_lexico.yyerror("stack underflow. aborting...");  //note lower case 's'
+            return 1;
+            }
+          yyn = yysindex[state_peek(0)];
+          if ((yyn != 0) && (yyn += YYERRCODE) >= 0 &&
+                    yyn <= YYTABLESIZE && yycheck[yyn] == YYERRCODE)
+            {
+            if (yydebug)
+              debug("state "+state_peek(0)+", error recovery shifting to state "+yytable[yyn]+" ");
+            yystate = yytable[yyn];
+            state_push(yystate);
+            val_push(yylval);
+            doaction=false;
+            break;
+            }
+          else
+            {
+            if (yydebug)
+              debug("error recovery discarding state "+state_peek(0)+" ");
+            if (stateptr<0)   //check for under & overflow here
+              {
+              a_lexico.yyerror("Stack underflow. aborting...");  //capital 'S'
+              return 1;
+              }
+            state_pop();
+            val_pop();
+            }
+          }
+        }
+      else            //discard this token
+        {
+        if (yychar == 0)
+          return 1; //yyabort
+        if (yydebug)
+          {
+          yys = null;
+          if (yychar <= YYMAXTOKEN) yys = yyname[yychar];
+          if (yys == null) yys = "illegal-symbol";
+          debug("state "+yystate+", error recovery discards token "+yychar+" ("+yys+")");
+          }
+        yychar = -1;  //read another
+        }
+      }//end error recovery
+    }//yyn=0 loop
+    if (!doaction)   //any reason not to proceed?
+      continue;      //skip action
+    yym = yylen[yyn];          //get count of terminals on rhs
+    if (yydebug)
+      debug("state "+yystate+", reducing "+yym+" by rule "+yyn+" ("+yyrule[yyn]+")");
+    if (yym>0)                 //if count of rhs not 'nil'
+      yyval = val_peek(yym-1); //get current semantic value
+    yyval = dup_yyval(yyval); //duplicate yyval if ParserVal is used as semantic value
+    switch(yyn)
+      {
+//########## USER-SUPPLIED ACTIONS ##########
+case 12:
+//#line 79 "Gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada");
+    }
+break;
+case 13:
+//#line 83 "Gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion Prefija detectada");
+    }
+break;
+case 27:
+//#line 121 "Gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
+    }
+break;
+case 28:
+//#line 125 "Gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación prefijada detectada: ");
+    }
+break;
+case 29:
+//#line 129 "Gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación múltiple detectada");
+    }
+break;
+case 32:
+//#line 141 "Gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF-ELSE detectada");
+    }
+break;
+case 33:
+//#line 145 "Gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF detectada");
+    }
+break;
+case 34:
+//#line 152 "Gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia FOR detectada");
+    }
+break;
+case 35:
+//#line 159 "Gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de cadena detectada");
+    }
+break;
+case 36:
+//#line 163 "Gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de expresión detectada");
+    }
+break;
+case 37:
+//#line 170 "Gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia RETURN detectada");
+    }
+break;
+//#line 607 "Parser.java"
+//########## END OF USER-SUPPLIED ACTIONS ##########
+    }//switch
+    //#### Now let's reduce... ####
+    if (yydebug) debug("reduce");
+    state_drop(yym);             //we just reduced yylen states
+    yystate = state_peek(0);     //get new state
+    val_drop(yym);               //corresponding value drop
+    yym = yylhs[yyn];            //select next TERMINAL(on lhs)
+    if (yystate == 0 && yym == 0)//done? 'rest' state and at first TERMINAL
+      {
+      if (yydebug) debug("After reduction, shifting from state 0 to state "+YYFINAL+"");
+      yystate = YYFINAL;         //explicitly say we're done
+      state_push(YYFINAL);       //and save it
+      val_push(yyval);           //also save the semantic value of parsing
+      if (yychar < 0)            //we want another character?
+        {
+        yychar = a_lexico.yylex();        //get next character
+        if (yychar<0) yychar=0;  //clean, if necessary
+        if (yydebug)
+          yylexdebug(yystate,yychar);
+        }
+      if (yychar == 0)          //Good exit (if lex returns 0 ;-)
+         break;                 //quit the loop--all DONE
+      }//if yystate
+    else                        //else not done yet
+      {                         //get next state and push, for next yydefred[]
+      yyn = yygindex[yym];      //find out where to go
+      if ((yyn != 0) && (yyn += yystate) >= 0 &&
+            yyn <= YYTABLESIZE && yycheck[yyn] == yystate)
+        yystate = yytable[yyn]; //get new state
+      else
+        yystate = yydgoto[yym]; //else go to new defred
+      if (yydebug) debug("after reduction, shifting from state "+state_peek(0)+" to state "+yystate+"");
+      state_push(yystate);     //going again, so push state & val...
+      val_push(yyval);         //for next action
+      }
+    }//main loop
+  return 0;//yyaccept!!
+}
+//## end of method parse() ######################################
+
+
+
+//## run() --- for Thread #######################################
+/**
+ * A default run method, used for operating this parser
+ * object in the background.  It is intended for extending Thread
+ * or implementing Runnable.  Turn off with -Jnorun .
+ */
+public void run()
+{
+  yyparse();
+}
+//## end of method run() ########################################
+
+
+
+//## Constructors ###############################################
+/**
+ * Default constructor.  Turn off with -Jnoconstruct .
+
+ */
+public Parser_old(AnalizadorLexico a_lexico)
+{
+    this.a_lexico = a_lexico;
+}
+
+
+/**
+ * Create a parser, setting the debug to true or false.
+ * @param debugMe true for debugging, false for no debug.
+ */
+public Parser_old(boolean debugMe)
+{
+  yydebug=debugMe;
+}
+//###############################################################
+
+
+
+}
+//################### END OF CLASS ##############################
