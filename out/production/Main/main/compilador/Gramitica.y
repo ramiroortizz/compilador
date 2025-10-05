@@ -190,12 +190,13 @@ expresion
     }
     | expresion '+' termino
     {
-        $$.obj.setValor($1.obj.getValor()+$3.obj.getValor());
+        $$ = new ParseVal(new EntradaTablaSimbolos("Entero",null,"constante",0));
+        $$.obj.setValor((int)$1.obj.getValor()+(int)$3.obj.getValor());
         System.out.println("Se sumaron los valores "+$1.obj.getValor()+" y "+$3.obj.getValor());
     }
     | expresion '-' termino
     {
-        $$.obj.setValor($1.obj.getValor()-$3.obj.getValor());
+        $$.obj.setValor((int)$1.obj.getValor()-(int)$3.obj.getValor());
         System.out.println("Se restaron los valores "+$1.obj.getValor()+ " y "+$3.obj.getValor());
     }
     ;
