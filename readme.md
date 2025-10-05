@@ -1,31 +1,13 @@
-Probar el MOD1.X:= 10I;
-FUNCIONA
-codigo:
+AGREGAR EL SOUT DE: Funcion detectada
 
-    PROGRAMA1 {
-    int CRISTIAN;
-    P.CRISTIAN = 10I;
-    }
+A := A + B; --> Tira error de sintaxis en el signo +
+Probar poniendo '+' y '-' en vez de MAS y MENOS en la gramatica!!!
 
-Probar el A := A + B;
-NO FUNCIONA, en este hay que tener la tabla de simbolos con los identificadores y sus valores para que se realice la suma
-TAMPOCO FUNCIONABA porque en la gramatica estaba puesta la regla de 'expresion '+' termino' el tema es que nosotros al + lo reconocemos como token entonces habia que poner 'expresion MAS termino' 
+A,B,C = 2.1F+12; ANDA PERFECTO!!!
 
-
-Ver porque no anda el: problema en el int X,int Y)
-FUNCION1(int X,intY){
-    print(&hola chicos&)
-}
-NO andaba porque esta mal declarada
-
-PROGRAMA1 {
-int FUNCION1 (int X,intY){
-print(&hola chicos&);
+int F8(lambda X, int Y) { 
+    int Y:= F0(X->X,4I->Y);   --> Esta bien que solo la invocacion se pueda asignar? tiene sentido porque siempre devuelve un int
 };
-
-}
-Esa si parsea god
-
 
 DE GINO: 
 error_stmt
