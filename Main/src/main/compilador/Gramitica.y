@@ -63,7 +63,7 @@ sentencia
 declarativa
     : tipo lista_variables              /* Tema 1 */
     {
-        System.out.println("asignacion declarativa" + $1.getTipo());
+        System.out.println("asignacion declarativa" + $1.obj.getTipo());
     }
     | funcion
     ;
@@ -81,6 +81,7 @@ var
     : IDENTIFICADOR
     {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada");
+        $$ = $1;
     }
     | prefijado
     {
@@ -123,9 +124,10 @@ ejecutable
 
 asignacion
 
-    : IDENTIFICADOR ASIGN_DOBLE expresion  /* Aca no se por que no tenemos en cuenta el = para las asignaciones que no son con listas de variables */
+    : IDENTIFICADOR ASIGN_DOBLE expresion
     {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
+        $$.obj.setValor($3.obj.getValor());
     }
     | prefijado ASIGN_DOBLE expresion 
     {
@@ -134,6 +136,8 @@ asignacion
     | lista_variables '=' lista_constantes   /* Tema 18 */
     {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación múltiple detectada");
+        $$.obj.setValor($3.obj.getValor());
+        System.out.println("A se asigno el valor "+ $1.obj.getValor());
     }
     ;
 
@@ -181,12 +185,27 @@ retorno
 /* ----------- EXPRESIONES ----------- */
 expresion
     : termino
-    | expresion MAS termino
-    | expresion MENOS termino
+    {
+        $$.obj.setValor($1.obj.getValor());
+    }
+    | expresion '+' termino
+    {
+        $$ = new ParseVal(new EntradaTablaSimbolos("Entero",null,"constante",0));
+        $$.obj.setValor((int)$1.obj.getValor()+(int)$3.obj.getValor());
+        System.out.println("Se sumaron los valores "+$1.obj.getValor()+" y "+$3.obj.getValor());
+    }
+    | expresion '-' termino
+    {
+        $$.obj.setValor((int)$1.obj.getValor()-(int)$3.obj.getValor());
+        System.out.println("Se restaron los valores "+$1.obj.getValor()+ " y "+$3.obj.getValor());
+    }
     ;
 
 termino
     : factor
+    {
+        $$.obj.setValor($1.obj.getValor());
+    }
     | termino '*' factor
     | termino '/' factor
     ;
@@ -194,6 +213,9 @@ termino
 factor
     : IDENTIFICADOR
     | constante
+    {
+        $$.obj.setValor($1.obj.getValor());
+    }
     | '-' constante
     | llamada_funcion
     | prefijado

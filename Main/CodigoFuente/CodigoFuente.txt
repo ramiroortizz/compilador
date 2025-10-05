@@ -1,23 +1,6 @@
 PROGRAMA1 {
-    @ejemplo de funcion de la filmina
-    int F1 (int Y)
-    {
-        int X;
-        int F11 (int X1, int X2)
-        {
-            X2 := X1;
-            return (X2);
-        };
-        X := F11 (Y->X1 , O->X2);
-        return (X);
-    };
+    int A;
+    A := 32I + 34I;
+    A := 32I + 1I;
 
-    @FUNCIONA
-    @Otro ejemplo de la filmina
-
-    @int X := A + B;        --> Error en el +
-    @A,B,C = 2.1F+12;       --> Anda perfecto
-    @F2.X := F1.X;          --> Anda perfecto
-    @F2.X := 10I + F1.X;    --> Error en el +
-    @int K := trunc(10.3);   --> Anda perfectamente
 }
