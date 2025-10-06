@@ -47,6 +47,22 @@
 programa
     : IDENTIFICADOR '{' lista_sentencias '}'
     | IDENTIFICADOR '{' '}'
+    | '{' lista_sentencias '}'
+        {
+               System.err.println("Error sintáctico: falta el nombre del programa (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+           }
+    | IDENTIFICADOR lista_sentencias'}'
+    {
+            System.err.println("Error sintáctico: falta '{' de apertura del programa (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
+    | IDENTIFICADOR '{' lista_sentencias
+    {
+            System.err.println("Error sintáctico: falta '}' de cierre del programa (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
+    | '{' '}'
+    {
+                   System.err.println("Error sintáctico: falta el nombre del programa (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+               }
     ;
 
 lista_sentencias
@@ -57,6 +73,14 @@ lista_sentencias
 sentencia
     : declarativa ';'
     | ejecutable ';'
+    | declarativa
+    {
+            System.err.println("Error sintáctico: falta ';' al final de la sentencia declarativa (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
+    | ejecutable
+    {
+            System.err.println("Error sintáctico: falta ';' al final de la sentencia ejecutable (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
     ;
 
 /* ----------- DECLARATIVAS ----------- */
@@ -75,6 +99,10 @@ tipo
 lista_variables
     : var
     | lista_variables ',' var
+    | lista_variables var
+    {
+               System.err.println("Error sintáctico: falta ',' entre variables (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    }
     ;
 
 var
@@ -100,17 +128,53 @@ prefijado
 /* ----------- FUNCIONES ----------- */
 funcion
     : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}'
+    | tipo '(' lista_parametros ')' '{' lista_sentencias '}'
+    {
+        System.err.println("Error sintáctico: falta nombre de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    }
     ;
 
 lista_parametros
     : parametro
     | lista_parametros ',' parametro
+    | lista_parametros parametro
+    {
+            System.err.println("Error sintáctico: falta ',' entre parametros (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
     ;
 
 parametro
     : tipo IDENTIFICADOR
     | CR tipo IDENTIFICADOR        /* Tema 25 */
     | LAMBDA IDENTIFICADOR         /* Tema 28 */
+    | tipo
+    {
+            System.err.println("Error sintáctico: falta nombre del parámetro formal (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
+    | CR tipo
+    {
+            System.err.println("Error sintáctico: falta nombre del parámetro formal (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
+    | LAMBDA
+    {
+            System.err.println("Error sintáctico: falta nombre del parámetro formal (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
+    | IDENTIFICADOR
+     {
+                System.err.println("Error sintáctico: falta tipo del parámetro formal (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+            }
+    | CR IDENTIFICADOR
+    {
+                    System.err.println("Error sintáctico: falta tipo del parámetro formal (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                }
+    | CR constante
+       {
+                        System.err.println("Error sintáctico: no se puede pasar una constante como copia resultado (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                    }
+    | tipo CR IDENTIFICADOR
+     {
+                            System.err.println("Error sintáctico: el CR debe ir a la izquierda del tipo (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                        }
     ;
 
 /* ----------- EJECUTABLES ----------- */
@@ -144,6 +208,11 @@ asignacion
 lista_constantes
     : constante
     | lista_constantes ',' constante
+    | lista_constantes constante
+    {
+            System.err.println("Error sintáctico: falta ',' entre constantes (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
+
     ;
 
 seleccion
@@ -155,6 +224,30 @@ seleccion
     {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF detectada");
     }
+    | IF condicion ')' bloque ENDIF
+    {
+                System.err.println("Error sintáctico: falta parentesis inicial en la declaracion del if (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+            }
+     | IF condicion ')' bloque ELSE bloque ENDIF
+        {
+                    System.err.println("Error sintáctico: falta parentesis inicial en la declaracion del if (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                }
+    | IF '(' condicion bloque ENDIF
+    {
+                    System.err.println("Error sintáctico: falta parentesis final en la declaracion del if (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                }
+    | IF '(' condicion bloque ELSE bloque ENDIF
+     {
+                        System.err.println("Error sintáctico: falta parentesis final en la declaracion del if (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                    }
+    | IF '(' condicion ')' bloque ELSE bloque
+      {
+                            System.err.println("Error sintáctico: falta el ENDIF(línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                        }
+    |  IF '(' condicion ')' bloque
+     {
+                                System.err.println("Error sintáctico: falta el ENDIF(línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                            }
     ;
 
 iteracion
@@ -162,6 +255,42 @@ iteracion
     {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia FOR detectada");
     }
+    | FOR IDENTIFICADOR FROM constante TO constante ')' bloque
+    {
+            System.err.println("Error sintáctico: falta parentesis inicial en la declaracion del for (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
+    | FOR '(' IDENTIFICADOR FROM constante TO constante bloque
+    {
+                System.err.println("Error sintáctico: falta parentesis final en la declaracion del for (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+            }
+    | FOR '(' IDENTIFICADOR FROM constante TO constante ')'
+     {
+                    System.err.println("Error sintáctico: falta cuerpo en el for  (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                }
+    | FOR '(' FROM constante TO constante ')' bloque
+        {
+            System.err.println("Error sintáctico (Tema 15): falta identificador en encabezado del FOR (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
+
+        | FOR '(' IDENTIFICADOR constante TO constante ')' bloque
+        {
+            System.err.println("Error sintáctico (Tema 15): falta palabra clave 'FROM' en encabezado del FOR (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
+
+        | FOR '(' IDENTIFICADOR FROM TO constante ')' bloque
+        {
+            System.err.println("Error sintáctico (Tema 15): falta constante inicial en encabezado del FOR (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
+
+        | FOR '(' IDENTIFICADOR FROM constante constante ')' bloque
+        {
+            System.err.println("Error sintáctico (Tema 15): falta palabra clave 'TO' en encabezado del FOR (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
+
+        | FOR '(' IDENTIFICADOR FROM constante TO ')' bloque
+        {
+            System.err.println("Error sintáctico (Tema 15): falta constante final en encabezado del FOR (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
     ;
 
 impresion
@@ -173,6 +302,11 @@ impresion
     {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de expresión detectada");
     }
+    | PRINT '(' ')'
+    {
+            System.err.println("Error sintáctico: falta argumento en la sentencia print (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
+
     ;
 
 retorno
@@ -180,6 +314,10 @@ retorno
     {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia RETURN detectada");
     }
+    | RETURN '(' ')'
+    {
+            System.err.println("Error sintáctico: falta especificar retorno (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
     ;
 
 /* ----------- EXPRESIONES ----------- */
@@ -199,6 +337,26 @@ expresion
         $$.obj.setValor((int)$1.obj.getValor()-(int)$3.obj.getValor());
         System.out.println("Se restaron los valores "+$1.obj.getValor()+ " y "+$3.obj.getValor());
     }
+    | expresion termino
+    {
+            System.err.println("Error sintáctico: falta el operador (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
+    | expresion '+'
+    {
+            System.err.println("Error sintáctico: falta operando (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
+    | expresion '-'
+     {
+                System.err.println("Error sintáctico: falta operando (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+            }
+    | '-' termino
+     {
+                    System.err.println("Error sintáctico: falta operando (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                }
+    | '+' termino
+     {
+                    System.err.println("Error sintáctico: falta operando (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                }
     ;
 
 termino
@@ -220,6 +378,30 @@ factor
     | llamada_funcion
     | prefijado
     | TRUNC '(' expresion ')'   /* Tema 29 */
+    | TRUNC '(' expresion
+      {
+                        System.err.println("Error sintáctico: falta parentesis final en trunc (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                    }
+    | TRUNC expresion ')'
+     {
+                            System.err.println("Error sintáctico: falta parentesis inicial en trunc (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                        }
+    | TRUNC expresion
+     {
+                            System.err.println("Error sintáctico: falta parentesisen trunc (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                        }
+    | TRUNC
+     {
+                            System.err.println("Error sintáctico: falta parentesis y expresion en trunc (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                        }
+    | TRUNC expresion
+    {
+                                System.err.println("Error sintáctico: falta parentesis en trunc (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                            }
+    | TRUNC '(' ')'
+     {
+                                    System.err.println("Error sintáctico: falta expresion en trunc (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                }
     | lambda_expr               /* Tema 28 */
     ;
 
@@ -230,20 +412,90 @@ llamada_funcion
 lista_argumentos
     : argumento
     | lista_argumentos ',' argumento
+    | lista_argumentos argumento
+    {
+            System.err.println("Error sintáctico: falta ',' entre argumentos (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
     ;
 
 argumento
     : expresion FLECHA IDENTIFICADOR
+    | expresion FLECHA
+    {
+                    System.err.println("Error sintáctico: falta especificar parametro formal en la llamada (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                }
+    | expresion
+     {
+                        System.err.println("Error sintáctico: falta especificar parametro formal en la llamada (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                    }
     ;
+
 
 /* ----------- LAMBDA ----------- */
 lambda_expr
     : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'
+    /* Forma correcta */
+    {
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Expresión LAMBDA detectada correctamente");
+    }
+
+    /* Faltan llaves */
+    | '(' tipo IDENTIFICADOR ')'  lista_sentencias '}' '(' argumento ')'
+    {
+        System.err.println("Error sintáctico: falta delimitador inicial '{' en lambda (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    }
+    | '(' tipo IDENTIFICADOR ')' '{' lista_sentencias  '(' argumento ')'
+    {
+        System.err.println("Error sintáctico: falta delimitador final '}' en lambda (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    }
+
+    /* Faltan paréntesis de cierre o apertura */
+    | '(' tipo IDENTIFICADOR  '{' lista_sentencias '}' '(' argumento ')'
+    {
+        System.err.println("Error sintáctico: falta paréntesis de cierre ')' en la definición de la lambda (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    }
+    | tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'
+    {
+        System.err.println("Error sintáctico: falta paréntesis de apertura '(' en la definición de la lambda (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    }
+
+    /* Faltan argumentos de invocación */
+    | '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' ')'
+    {
+        System.err.println("Error sintáctico: falta argumento en la invocación de la lambda (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    }
+    | '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}'
+    {
+        System.err.println("Error sintáctico: falta llamada (argumento entre paréntesis) después de la definición de la lambda (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    }
+
+    /* Falta el parámetro formal en la definición */
+    | '(' tipo ')' '{' lista_sentencias '}' '(' argumento ')'
+    {
+        System.err.println("Error sintáctico: falta identificador del parámetro formal en la lambda (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    }
+
+    /* Falta el tipo del parámetro formal */
+    | '(' IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'
+    {
+        System.err.println("Error sintáctico: falta tipo del parámetro formal en la lambda (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    }
+
+    /* Falta el cuerpo de la lambda */
+    | '(' tipo IDENTIFICADOR ')' '{' '}' '(' argumento ')'
+    {
+        System.err.println("Error sintáctico: falta cuerpo de la función lambda (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    }
     ;
+
 
 /* ----------- CONDICIONES ----------- */
 condicion
     : expresion operador expresion
+    | expresion expresion
+     {
+                    System.err.println("Error sintáctico: falta operador en la condicion(línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                }
     ;
 
 operador
@@ -259,6 +511,10 @@ operador
 bloque
     : sentencia
     | '{' lista_sentencias '}'
+    | '{' '}'
+    {
+            System.err.println("Error sintáctico: falta el contenido del bloque (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        }
     ;
 
 /* ----------- CONSTANTES ----------- */
