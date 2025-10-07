@@ -68,9 +68,9 @@ public ParserVal(String val)
 /**
  * Initialize me as an Object
  */
-public ParserVal(EntradaTablaSimbolos val)
+public ParserVal(EntradaTablaSimbolos obj)
 {
-  obj=val;
+  this.obj=obj;
 }
 }//end class
 
