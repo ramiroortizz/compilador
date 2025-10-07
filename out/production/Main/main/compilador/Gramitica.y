@@ -251,25 +251,46 @@ lista_constantes
     ;
 
 seleccion
-    : IF '(' condicion ')' bloque ELSE bloque ENDIF ';'
+    : IF bloque_condicion_if bloque ELSE bloque ENDIF ';'
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF-ELSE detectada");
       }
-    | IF '(' condicion ')' bloque ENDIF ';'
+    | IF bloque_condicion_if bloque ENDIF ';'
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF detectada");
       }
 
-    | IF '(' condicion ')' bloque ELSE bloque ENDIF error
+    | IF bloque_condicion_if bloque ELSE bloque ENDIF error
       {
         System.err.println("Error sintactico : Falta el ';' en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
 
       }
-    | IF '(' condicion ')' bloque ENDIF error
+    | IF bloque_condicion_if bloque ENDIF error
       {
         System.err.println("Error sintactico : Falta el ';' en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-
       }
+     | seleccion_error
+    ;
+bloque_condicion_if
+    : '(' condicion ')'
+    | condicion ')'
+    {
+        System.err.println("Error sintactico : Falta el '(' en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    }
+    | '(' condicion
+    {
+        System.err.println("Error sintactico : Falta el ')' en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+     }
+    ;
+seleccion_error
+    : IF bloque_condicion_if bloque ELSE bloque  ';'
+    {
+        System.err.println("Error sintactico : Falta el ENDIF en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    }
+    | IF bloque_condicion_if bloque  ';'
+    {
+        System.err.println("Error sintactico : Falta el ENDIF en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+     }
     ;
 
 iteracion
@@ -308,7 +329,7 @@ iteracion
             System.err.println("Error sintactico : Falta la segunda constante en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
          }
        | '(' error ')'
-       {
+       {    yyerrok;
             System.err.println("Error sintactico : Falta algun elemento del FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
        }
     ;

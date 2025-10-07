@@ -5,8 +5,6 @@ package main.compilador;//#############################################
 
 import main.utilidades.EntradaTablaSimbolos;
 
-import java.lang.annotation.ElementType;
-
 /**
  * BYACC/J Semantic Value for parser: Parser
  * This class provides some of the functionality
