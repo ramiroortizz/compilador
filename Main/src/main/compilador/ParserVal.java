@@ -5,6 +5,8 @@ package main.compilador;//#############################################
 
 import main.utilidades.EntradaTablaSimbolos;
 
+import java.lang.annotation.ElementType;
+
 /**
  * BYACC/J Semantic Value for parser: Parser
  * This class provides some of the functionality
@@ -68,9 +70,9 @@ public ParserVal(String val)
 /**
  * Initialize me as an Object
  */
-public ParserVal(EntradaTablaSimbolos obj)
+public ParserVal(EntradaTablaSimbolos val)
 {
-  this.obj=obj;
+  obj=val;
 }
 }//end class
 

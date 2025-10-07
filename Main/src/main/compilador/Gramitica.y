@@ -115,6 +115,7 @@ prefijado
 
 /* ----------- FUNCIONES ----------- */
 /* ----------- FUNCIONES ----------- */
+
 funcion
     : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}' ';'
     /* Falta el ';' */
@@ -250,38 +251,87 @@ lista_constantes
     ;
 
 seleccion
-    : IF '(' condicion ')' bloque ELSE bloque ENDIF ';'
+    : IF bloque_condicion_if bloque ELSE bloque ENDIF ';'
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF-ELSE detectada");
       }
-    | IF '(' condicion ')' bloque ENDIF ';'
+    | IF bloque_condicion_if bloque ENDIF ';'
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF detectada");
       }
 
-    | IF '(' condicion ')' bloque ELSE bloque ENDIF error
+    | IF bloque_condicion_if bloque ELSE bloque ENDIF error
       {
         System.err.println("Error sintactico : Falta el ';' en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
 
       }
-    | IF '(' condicion ')' bloque ENDIF error
+    | IF bloque_condicion_if bloque ENDIF error
       {
         System.err.println("Error sintactico : Falta el ';' en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-
       }
+     | seleccion_error
+    ;
+bloque_condicion_if
+    : '(' condicion ')'
+    | condicion ')'
+    {
+        System.err.println("Error sintactico : Falta el '(' en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    }
+    | '(' condicion
+    {
+        System.err.println("Error sintactico : Falta el ')' en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+     }
+    ;
+seleccion_error
+    : IF bloque_condicion_if bloque ELSE bloque  ';'
+    {
+        System.err.println("Error sintactico : Falta el ENDIF en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    }
+    | IF bloque_condicion_if bloque  ';'
+    {
+        System.err.println("Error sintactico : Falta el ENDIF en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+     }
     ;
 
-
 iteracion
-    : FOR '(' IDENTIFICADOR FROM constante TO constante ')' bloque ';'
+    : FOR encabezado_for bloque ';'
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia FOR detectada");
       }
-    | FOR '(' IDENTIFICADOR FROM constante TO constante ')' bloque error
+    | FOR encabezado_for bloque error
       {
         System.err.println("Error sintactico : Falta el ';' en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-
       }
+    ;
+ encabezado_for
+    : '(' IDENTIFICADOR FROM constante TO constante ')'
+    | error_encabezado_for
+    ;
+ error_encabezado_for
+    : '('  FROM constante TO constante ')'
+     {
+        System.err.println("Error sintactico : Falta el IDENTIFICADOR en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+     }
+    | '(' IDENTIFICADOR  constante TO constante ')'
+      {
+         System.err.println("Error sintactico : Falta el FROM en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+      }
+     | '(' IDENTIFICADOR FROM  TO constante ')'
+       {
+          System.err.println("Error sintactico : Falta la primer constante en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+       }
+     | '(' IDENTIFICADOR FROM constante  constante ')'
+       {
+          System.err.println("Error sintactico : Falta el TO en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+       }
+       | '(' IDENTIFICADOR FROM constante TO ')'
+         {
+            System.err.println("Error sintactico : Falta la segunda constante en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+         }
+       | '(' error ')'
+       {    yyerrok;
+            System.err.println("Error sintactico : Falta algun elemento del FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+       }
     ;
 
 
@@ -304,6 +354,14 @@ impresion
         System.err.println("Error sintactico : Falta el ';' en la impresion( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
 
       }
+    | error_impresion
+    ;
+error_impresion
+    : PRINT '(' ')' ';'
+    {
+        System.err.println("Error sintactico : Falta el argumento en la impresion( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+
+    }
     ;
 
 retorno
@@ -370,6 +428,17 @@ lista_argumentos
 
 argumento
     : expresion FLECHA IDENTIFICADOR
+    | error_argumento
+    ;
+error_argumento
+    : expresion FLECHA
+    {
+      System.err.println("Error sintactico : Falta el parametro real( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    }
+    | expresion
+    {
+      System.err.println("Error sintactico : Falta la flecha que indica a que parametro real pertenece( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    }
     ;
 
 /* ----------- LAMBDA ----------- */
@@ -393,10 +462,19 @@ operador
 
 /* ----------- BLOQUES ----------- */
 bloque
+
     : sentencia
     | '{' lista_sentencias '}'
+    | error_bloque
     ;
 
+error_bloque
+    : '{' '}'
+    {
+            System.err.println("Error sintactico : Falta el contenido del bloque( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+
+    }
+    ;
 /* ----------- CONSTANTES ----------- */
 constante
     : ENTERO_I

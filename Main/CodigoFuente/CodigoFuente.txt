@@ -1,13 +1,7 @@
-PROGRAMA{
-    int F (cr int Y, lambda J)
-            {
-                int X;
-                X := 1I;
-                int A;
-                int B;
-                int C;
-                int D,E,F;
-                A,B,C = 1I, 0.25F-3;
-                return (Y);
-            };
+PROGRAMA1{
+    for(J from 2I){
+    int A;
+    };
+    J := A(X->Y);
+
 }

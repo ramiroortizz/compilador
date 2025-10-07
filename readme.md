@@ -28,3 +28,8 @@ Al la clase parser se le cambia:
 A la clase ParserVal se le cambia:
 - El constructor ParserVal(Object obj) a ParserVal(EntradaTablaSimbolo obj)
 - Tambien se cambia el atributo public Object obj a public EntradaTablaSimbolo obj
+
+
+
+PROBAR EL FALTA ENDIF
+VER LO DE SINTAX ERROR cuando hay FOR error
