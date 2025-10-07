@@ -40,347 +40,168 @@ static char yysccsid[] = "@(#)yaccpar	1.8 (Berkeley) 01/20/90";
 #define UMINUS 278
 #define YYERRCODE 256
 short yylhs[] = {                                        -1,
-    0,    0,    0,    0,    0,    0,    1,    1,    2,    2,
-    2,    5,    5,    3,    3,    3,    6,    7,    7,    9,
-   10,   10,   10,   11,    8,    8,    8,   13,   13,   14,
-   15,   15,   15,   15,   15,   15,   15,   15,   15,   15,
-    4,    4,    4,    4,    4,    4,    4,   17,   17,   17,
-   17,   17,   24,   24,   25,   18,   28,   28,   19,   19,
-   20,   21,   21,   21,   22,   22,   22,   23,   23,   12,
-   12,   12,   12,   29,   29,   29,   30,   30,   30,   30,
-   30,   30,   30,   30,   30,   30,   31,   31,   31,   34,
-   34,   35,   36,   37,   37,   33,   33,   33,   33,   26,
-   26,   38,   38,   38,   38,   38,   38,   27,   27,   27,
-   16,   16,   32,   32,
+    0,    0,    0,    2,    2,    2,    2,    1,    1,    3,
+    3,    3,    4,    4,    6,    7,    7,    9,    9,    9,
+   10,    8,   12,   12,   13,   13,   13,    5,    5,    5,
+    5,    5,   14,   14,   14,   19,   19,   15,   15,   16,
+   17,   17,   18,   11,   11,   11,   23,   23,   23,   24,
+   24,   24,   24,   24,   24,   24,   25,   27,   27,   28,
+   26,   21,   29,   29,   29,   29,   29,   29,   22,   22,
+   20,   20,
 };
 short yylen[] = {                                         2,
-    4,    3,    3,    3,    3,    2,    2,    1,    2,    2,
-    1,    1,    1,    2,    1,    2,    1,    3,    1,    2,
-    1,    1,    3,    3,    8,    7,    8,    1,    3,    2,
-    2,    3,    2,    1,    2,    1,    1,    2,    2,    3,
-    1,    1,    1,    1,    1,    1,    1,    3,    3,    3,
-    3,    3,    1,    3,    2,    7,    2,    0,    5,    5,
-    9,    8,    8,    8,    4,    4,    3,    4,    3,    1,
-    3,    3,    3,    1,    3,    3,    1,    1,    1,    1,
-    1,    4,    4,    3,    3,    1,    4,    4,    3,    1,
-    3,    2,    3,    2,    1,   10,   10,    7,    9,    3,
-    2,    1,    1,    1,    1,    1,    1,    1,    3,    2,
-    1,    1,    2,    2,
+    4,    3,    1,    3,    3,    3,    2,    2,    1,    2,
+    2,    1,    2,    1,    1,    1,    3,    1,    1,    3,
+    3,    8,    1,    3,    2,    3,    2,    1,    1,    1,
+    1,    1,    3,    3,    3,    1,    3,    8,    6,    9,
+    4,    4,    4,    1,    3,    3,    1,    3,    3,    1,
+    1,    2,    1,    1,    4,    1,    4,    1,    3,    3,
+   10,    3,    1,    1,    1,    1,    1,    1,    1,    3,
+    1,    1,
 };
 short yydefred[] = {                                      0,
-    0,    0,    0,    0,    0,    0,    0,    0,   17,    0,
-    0,    8,    0,    0,   11,    0,    0,   15,    0,   19,
-    0,   41,   42,   43,   44,   45,   46,   47,    6,    0,
-    0,    0,    0,    0,    0,  111,  112,    0,    0,    0,
-   78,    0,   80,    0,    0,   74,   77,   81,   86,    0,
-    0,    2,    0,    4,    7,    9,   10,    0,    0,    0,
-   16,   22,    0,    0,    0,   20,    0,    0,    3,    0,
-    0,   24,    0,    0,    0,    0,    0,  113,  114,    0,
-    0,    0,  104,  105,  106,  107,    0,    0,  102,  103,
-    0,    0,    0,    0,    0,    0,   67,    0,   69,    0,
-    1,    0,    0,   37,    0,    0,    0,    0,   28,   18,
-   53,    0,   52,    0,    0,    0,    0,    0,   89,    0,
-    0,    0,   90,    0,    0,   85,    0,    0,    0,  108,
-    0,    0,    0,    0,    0,    0,    0,    0,   75,   76,
-   65,   66,   68,    0,    0,    0,   33,   38,    0,   39,
-   31,    0,    0,    0,    0,   55,    0,    0,    0,    0,
-   87,   92,   88,   83,   82,    0,  110,    0,    0,   60,
-   59,    0,   30,    0,   32,   40,   29,    0,   54,    0,
-    0,   93,   91,    0,  109,    0,    0,    0,    0,    0,
-    0,    0,    0,    0,    0,   57,   56,    0,    0,   26,
-   62,   64,    0,   63,    0,    0,   25,   27,   61,    0,
-    0,    0,   99,    0,   97,   96,
+    0,    0,    0,    3,   12,    0,    0,    0,    0,    0,
+   15,    0,    0,    9,    0,    0,    0,    0,   14,   16,
+    0,   28,   29,   30,   31,   32,    0,    0,    0,    0,
+    0,    0,    0,    2,    0,    5,    8,   10,   11,    0,
+    0,   19,    0,    0,    0,    4,    0,   71,   72,    0,
+    0,    0,   54,    0,   51,    0,   47,   53,   56,   21,
+    0,    0,    0,    0,    0,    0,    1,    0,    0,    0,
+   17,    0,   36,    0,    0,    0,   52,    0,    0,    0,
+    0,    0,    0,   65,   66,   67,   68,   63,   64,    0,
+    0,   41,   42,   43,    0,    0,    0,    0,    0,   23,
+    0,    0,    0,   58,    0,    0,    0,    0,   48,   49,
+    0,    0,    0,   69,    0,   27,    0,   25,    0,    0,
+   37,    0,    0,   57,   55,    0,    0,    0,    0,   39,
+   26,   24,    0,   60,   59,    0,    0,   70,    0,    0,
+    0,    0,   38,   22,    0,   40,    0,    0,   61,
 };
 short yydgoto[] = {                                       3,
-   11,   12,   13,   14,   15,   16,   17,   18,   19,   20,
-   21,  120,  108,  146,  109,   43,   22,   23,   24,   25,
-   26,   27,   28,  112,  113,   44,  131,  187,   45,   46,
-   47,   48,   49,  121,  122,  123,    0,   92,
+   13,    4,   14,   15,   16,   17,   18,   19,   20,   21,
+  102,   99,  100,   22,   23,   24,   25,   26,   72,   55,
+   63,  115,   56,   57,   58,   59,  103,  104,   90,
 };
-short yysindex[] = {                                   -106,
- -112,  353,    0,  -27,  -26,  511,   11,   26,    0,  577,
-  583,    0,  -44,  -12,    0,  -10,   23,    0,    3,    0,
- -215,    0,    0,    0,    0,    0,    0,    0,    0,  673,
-  554, -187, -182, -168,   25,    0,    0,  558, -171,  179,
-    0,  464,    0,   60,   -6,    0,    0,    0,    0,  460,
-  388,    0,  692,    0,    0,    0,    0,  -28, -236,   -5,
-    0,    0,  -25, -149, -154,    0, -154,  554,    0, -175,
-    7,    0, -154, -145,  530,  -17,  -36,    0,    0, -136,
-  269,  554,    0,    0,    0,    0,  554,  567,    0,    0,
-    7,  554,  449,  554,  554,   80,    0,  -19,    0,   -8,
-    0,  554, -236,    0, -131, -162, -231,   36,    0,    0,
-    0,  -42,    0,   87,    7,  554, -127, -154,    0,  -39,
-   13,   99,    0,  105,   40,    0,  106,  707,  449,    0,
- -130,   -6,   -6,    0,    0,   -6,    7, -121,    0,    0,
-    0,    0,    0,    7,  -31,  110,    0,    0, -101,    0,
-    0,  -94, -236,   41, -154,    0, -154,  -97,  -90,  554,
-    0,    0,    0,    0,    0,   46,    0,  722, -111,    0,
-    0,   53,    0,   56,    0,    0,    0,  609,    0,  144,
-   76,    0,    0,  592,    0,  449,  -96,  609,  609,  729,
-  449,  449,  405,   62,  739,    0,    0,  755,  761,    0,
-    0,    0,  449,    0,  148,  149,    0,    0,    0,  554,
-  533,  151,    0,  159,    0,    0,
+short yysindex[] = {                                    -79,
+ -112, -197,    0,    0,    0,    1,   14,   28,   32,   36,
+    0,  -82,  -70,    0,  -14,   66, -115,    5,    0,    0,
+ -123,    0,    0,    0,    0,    0,  -64,   -3, -105,  -99,
+   -3,   -7,   -3,    0,  -56,    0,    0,    0,    0,  -24,
+  118,    0,  -93, -155,   -3,    0,   65,    0,    0,  125,
+ -155, -119,    0,   90,    0,   77,    0,    0,    0,    0,
+  -94,   -4,  128,  134,   89,   95,    0,   -3, -192,    2,
+    0,  132,    0,   90,   -3,   -3,    0,  -76,   -3,   -3,
+   -3,   -3, -155,    0,    0,    0,    0,    0,    0,   -3,
+  -96,    0,    0,    0,   90,  -75, -119,  -74,  115,    0,
+ -155,  -28,  117,    0,  109,  138,   77,   77,    0,    0,
+  -71,   90, -197,    0, -172,    0,  -73,    0, -192,   70,
+    0,  -61,   -3,    0,    0,   74, -155,   17,  -96,    0,
+    0,    0, -197,    0,    0, -197,  158,    0,  -65,   24,
+   30,  -96,    0,    0,  166,    0,   -3,  168,    0,
 };
 short yyrindex[] = {                                      0,
-    0,    0,    0,   61,    0,    0,    0,    0,    0,    0,
-    0,    0,  374,  387,    0,    0,    0,    0,    0,    0,
-   71,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-    0,    0,    0,    0,    1,    0,    0,    0,    0,    0,
-    0,    0,    0,    0,   68,    0,    0,    0,    0,    0,
-    0,    0,  201,    0,    0,    0,    0,  301,    0,  413,
-    0,    0,   38,    0,    0,    0,    0,    0,    0,    0,
-  174,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,   21,    0,    0,    0,    0,
+    0,    0,  207,    0,    0,    0,    0,    0,    0,    0,
+   37,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,  211,    0,    0,    0,    0,   18,
+  153,    0,    0,    0,    0,    0,  -41,    0,    0,    0,
+    0,    0,    0,   45,    0,  -36,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,   53,
+    0,  159,    0,  163,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-  427,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-    0,    0,    0,    0,   15,    0,  -41,    0,    0,    0,
-    0,  238,    0,  250,  307,    0,    0,    0,    0,    0,
-    0,    0,    0,    0,  344,    0,    0,    0,    0,    0,
-    0,   98,  137,  500,  639,  167,  470,    0,    0,    0,
-    0,    0,    0,  205,    0,    0,    0,    0,  211,    0,
-    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-    0,    0,    0,    0,    0,    0,    0,    0,  -80,    0,
+    0,    0,    0,    0,   57,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,  -31,   -9,    0,    0,
+    0,  182,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-    0,    0,    0,    0,    0,   31,    0,    0,    0,    0,
-    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,
 };
 short yygindex[] = {                                      0,
-    6,  610,    0,    0,    0,   30,  190,    0,  193,   85,
-  867, 1019,  111,    0, -113,  931,    0,    0,    0,    0,
-    0,    0,    0,  146,    0,  191,  373,    0,  249,   24,
-    0,    0,    0,    0,    0,   -7,    0,    0,
+   72,    0,  247,    0,    0,  -12,  208,    0,  183,   47,
+   63,    0,  126,    0,    0,    0,    0,    0,    0,   16,
+    0,  -29,   41,   64,    0,    0,    0,  -77,    0,
 };
-#define YYTABLESIZE 1121
-short yytable[] = {                                      34,
-   79,  155,   34,   87,  126,  116,   87,   30,  116,  172,
-   10,  103,  153,   34,   56,   53,    2,   32,   32,  104,
-   32,  142,   70,   87,  151,  116,  105,   39,  106,   59,
-   98,  173,  143,  152,   87,   94,  116,   21,   64,  177,
-   95,   79,   79,   79,   79,   79,   57,   79,    9,   87,
-   50,  116,   70,  161,   68,   36,  160,   39,   36,   79,
-   79,   79,   79,   67,   75,   51,   64,   70,   72,   80,
-   32,   98,   98,   98,   98,   98,  154,   98,   73,  153,
-  165,   21,   87,   65,  116,   78,   79,   74,  107,   98,
-   98,   98,   98,  148,   36,   37,   21,   73,   21,   80,
-   93,   66,   36,   37,   21,   80,   63,   70,   70,    9,
-   70,   70,   70,  162,   22,  118,  192,  139,  140,  127,
-  141,   21,    9,   79,  147,   79,   70,   70,   70,   70,
-  155,   22,  107,  168,  157,  149,   71,   73,   73,  163,
-   73,   73,   73,    4,   66,  164,  166,    5,  110,    1,
-  174,  170,  183,   98,  175,   98,   73,   73,   73,   73,
-  171,  176,   21,  178,  181,  182,   72,    6,  184,  186,
-    7,    8,    9,   48,  107,  188,   71,   71,  189,   71,
-   71,   71,  107,  190,  191,  197,  205,  210,  211,  195,
-   70,  215,   70,  198,  199,   71,   71,   71,   71,  216,
-    5,   58,  212,  214,   23,   60,   72,   72,   61,   72,
-   72,   72,  114,  145,   36,   37,   82,   23,   70,   82,
-   73,   34,   73,   39,  104,   72,   72,   72,   72,   33,
-   81,  105,   48,  106,   23,  159,   82,   50,   35,   36,
-   37,  102,   31,   34,  102,   58,   38,   82,   23,   51,
-   63,   35,    0,    9,   35,    0,   79,   79,   79,   71,
-   79,   71,   82,   23,   79,   23,    0,    9,   35,   36,
-   37,   79,   79,   79,   79,   79,   38,   36,   63,   36,
-   79,   79,   79,   79,   79,   79,   98,   98,   98,   72,
-   98,   72,    0,   21,   98,   82,   50,   21,   48,   36,
-   21,   98,   98,   98,   98,   98,   49,    0,   51,  129,
-   98,   98,   98,   98,   98,   98,   21,   21,   21,   21,
-   21,   21,   21,   70,   70,   70,   22,   70,    0,   23,
-  132,   70,   36,   37,    0,  133,  136,    0,   70,   70,
-   70,   70,   70,   84,   21,    0,    0,   70,   70,   70,
-   70,   70,   70,   73,   73,   73,    0,   73,    0,   21,
-    0,   73,   50,    0,  136,   49,    0,    0,   73,   73,
-   73,   73,   73,   12,   51,    0,    0,   73,   73,   73,
-   73,   73,   73,   84,    0,   84,   13,   84,    0,    0,
-   84,  128,   71,   71,   71,    0,   71,    0,    0,    0,
-   71,    0,   84,   84,   84,   84,    0,   71,   71,   71,
-   71,   71,   14,    0,    0,    0,   71,   71,   71,   71,
-   71,   71,   72,   72,   72,   21,   72,   70,   99,   23,
-   72,   49,   39,   48,   35,   36,   37,   72,   72,   72,
-   72,   72,   38,    0,    0,  203,   72,   72,   72,   72,
-   72,   72,    0,   48,   48,   48,   48,   48,   48,    0,
-   23,    0,    0,    9,   23,  138,   84,  101,   84,    0,
-    0,   14,    0,   35,    0,   35,    0,   29,    0,    0,
-    0,    0,    0,    0,   23,   23,   23,   23,   23,   23,
-    0,    0,    0,   50,    0,   35,    0,   50,   12,   70,
-   97,  169,    0,   70,   39,   51,   87,    0,   88,   51,
-  100,   13,    0,    0,    0,    0,    0,   50,   50,   50,
-   50,   50,   50,   90,    4,   89,    0,  128,    5,   51,
-   51,   51,   51,   51,   51,    0,    0,   14,    0,  111,
-  113,  111,  111,    0,  111,    0,  111,    0,    6,  101,
-   40,    7,    8,    9,    0,   39,   21,    0,  196,  111,
-   21,  111,   49,  201,  202,  204,   49,    0,    0,   70,
-  119,  128,   70,  213,   39,  209,    0,   39,    0,    0,
-   21,   21,   21,   21,   21,   21,   49,   49,   49,   49,
-   49,   49,  100,   70,    0,    0,    0,   76,   39,   84,
-   84,   84,   39,   84,    0,    0,   70,   84,    4,    0,
-    0,   39,    5,    0,   84,   84,   84,   84,   84,    0,
-   55,    0,  113,   84,   84,   84,   84,   84,   84,   12,
-    0,    0,    6,   12,    0,    7,    8,    9,    0,   55,
-    0,    0,   13,   35,   36,   37,   13,    0,    0,    0,
-    0,   38,    0,   12,   12,   12,   12,   12,   12,    0,
-    4,    0,   55,    0,    5,    0,   13,   13,   13,   13,
-   13,   13,   14,    0,    0,    0,    0,    0,  112,  114,
-  112,  112,  101,  112,    6,  112,  101,    7,    8,    9,
-  130,    0,   14,   14,   14,   14,   14,   14,  112,    0,
-  112,   52,  130,    0,    4,    0,  101,   54,    5,  101,
-  101,  101,    0,    0,    0,   35,   36,   37,   96,   35,
-   36,   37,    0,   38,    0,  100,    0,   38,    6,  100,
-    0,    7,    8,    9,   83,   84,   85,   86,  130,    0,
-    0,    0,    0,    0,    0,    0,    0,    0,    0,  100,
-    0,    0,  100,  100,  100,  111,  111,  111,    0,  113,
-    0,  114,    0,  111,    0,    0,   35,   36,   37,    0,
-  111,  111,  111,  111,   38,    0,    0,   55,    0,  113,
-    0,    0,  113,  113,  113,   35,   36,   37,   35,   36,
-   37,    0,    0,   38,    0,  130,   38,   69,    0,   55,
-  130,  130,  130,    0,   55,    0,    0,   55,   55,   35,
-   36,   37,  130,   35,   36,   37,  101,   38,    0,    0,
-    0,   38,   35,  134,  135,    0,    0,    0,    0,    0,
-   38,  167,    4,    0,    0,    0,    5,    0,    4,    0,
-    0,    0,    5,    0,    0,    0,  185,    4,    0,    0,
-    0,    5,    0,  200,    0,    0,    6,    0,    0,    7,
-    8,    9,    6,  206,    4,    7,    8,    9,    5,    0,
-    0,    6,   41,    0,    7,    8,    9,    0,    0,  207,
-    0,    0,   62,   62,    0,  208,    0,    0,    6,    0,
-    0,    7,    8,    9,  112,  112,  112,   41,  114,    0,
-    0,    0,  112,    0,   41,    0,   41,    0,   41,  112,
-  112,  112,  112,    0,    0,    0,   41,   41,  114,    0,
-    0,  114,  114,  114,    0,    0,   62,    0,    4,    0,
-   62,    0,    5,    0,   41,    0,    0,    0,    0,    0,
-    0,   41,   41,    0,    0,    0,    0,    4,   41,    0,
-    0,    5,    6,   41,   41,    7,    8,    9,   41,    0,
-   41,   41,    4,    0,    0,    0,    5,    0,   41,    0,
-    0,    6,    0,    0,    7,    8,    9,    4,    0,    0,
-    0,    5,   41,    0,    4,    0,    6,   41,    5,    7,
-    8,    9,    0,    0,    4,  111,    0,  111,    5,    0,
-    0,    6,    0,  117,    7,    8,    9,    0,    6,    0,
-    4,    7,    8,    9,    5,    0,    4,    0,    6,    0,
-    5,    7,    8,    9,   42,    0,   41,    0,    0,    0,
-    0,    0,    0,    0,    6,    0,  150,    7,    8,    9,
-    6,    0,  156,    7,    8,    9,    0,    0,  158,   71,
-    0,    0,    0,    0,    0,    0,   77,    0,   42,    0,
-   91,    0,    0,    0,    0,    0,    0,    0,   98,  100,
-    0,    0,    0,    0,    0,    0,   41,   41,    0,    0,
-    0,    0,    0,    0,    0,  179,  115,  180,    0,    0,
-    0,    0,    0,    0,  125,    0,    0,    0,    0,    0,
+#define YYTABLESIZE 389
+short yytable[] = {                                      50,
+   50,   50,   50,   50,   44,   50,   44,   44,   44,   45,
+   12,   45,   45,   45,   79,   69,   80,   50,   50,   50,
+   50,   29,   44,   44,   44,   44,  113,   45,   45,   45,
+   45,   46,   52,   46,   46,   46,   52,   51,   79,   78,
+   80,   51,   34,    2,   38,  135,   29,   29,   43,   46,
+   46,   46,   46,   30,   36,   89,   98,   88,    6,   73,
+   46,   18,    7,   42,   18,   44,   77,   31,   67,  148,
+   96,   32,   97,   27,   53,   33,   18,   53,   53,   53,
+   19,   18,    8,   35,  117,    9,   10,   11,   20,   42,
+   54,   53,   11,   62,   65,   66,   18,   19,  111,  139,
+   20,   48,   49,   33,   75,   20,   98,   74,  129,  130,
+   29,   18,  146,   18,   53,   20,  121,   20,   81,  107,
+  108,   53,   53,   82,   39,   53,   53,   53,   53,   93,
+   95,   79,   79,   80,   80,   94,   53,   79,  105,   80,
+   40,  138,  137,    6,  109,  110,   45,    7,  144,  125,
+   60,   79,  112,   80,  145,  120,   61,  124,  119,    6,
+  123,   43,   70,    7,   76,   11,   83,    8,   91,   53,
+    9,   10,   11,    6,   92,  101,    1,    7,  126,  106,
+  116,  118,  131,    8,  128,    6,    9,   10,   11,    7,
+  127,    6,  133,   53,  134,    7,  136,    8,  142,    6,
+    9,   10,   11,    7,  140,  147,    7,  141,  149,    8,
+    6,   13,    9,   10,   11,    8,  143,   35,    9,   10,
+   11,   34,   62,    8,   41,   71,    9,   10,   11,   50,
+   50,   50,   50,   50,   44,   44,   44,   44,   44,   45,
+   45,   45,   45,   45,  132,   68,  122,    0,   47,   48,
+   49,   64,   47,   48,   49,    0,   50,    0,    0,   37,
+   50,   46,   46,   46,   46,   46,   84,   85,   86,   87,
+   28,   68,    6,   37,    0,    0,    7,    0,    0,    6,
+    0,   37,    0,    7,    0,    6,    0,    0,    0,    7,
+    0,    0,    0,    0,    0,    0,    8,    0,    0,    9,
+   10,   11,    0,    8,    0,    0,    9,   10,   11,    8,
+    0,    0,    9,   10,   11,    0,    0,    0,    0,    0,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
-  137,  193,    0,    0,    0,    0,    0,    0,    0,    0,
-  144,
+    0,    0,    0,    0,    0,    0,    0,  114,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
+    0,    0,    0,    0,   37,  114,    0,    0,    0,    0,
+    0,    0,    0,    0,    0,    0,   37,   37,  114,
 };
 short yycheck[] = {                                      41,
-    0,   44,   44,   43,   41,   45,   43,    2,   45,   41,
-  123,   40,   44,   40,   59,   10,  123,   46,   46,  256,
-   46,   41,   40,   43,  256,   45,  263,   45,  265,   40,
-    0,  145,   41,  265,   43,   42,   45,    0,   44,  153,
-   47,   41,   42,   43,   44,   45,   59,   47,  285,   43,
-   40,   45,   40,   41,  270,   41,   44,   45,   44,   59,
-   60,   61,   62,   61,   40,   40,   44,    0,  256,   40,
-   46,   41,   42,   43,   44,   45,   41,   47,  261,   44,
-   41,   44,   43,   61,   45,  257,  258,  256,   59,   59,
-   60,   61,   62,  256,  257,  258,   59,    0,   61,   70,
-   41,   17,  257,  258,   44,   76,  256,   40,   41,  285,
-   43,   44,   45,  121,   44,  261,   41,   94,   95,  256,
-   41,   61,  285,  123,  256,  125,   59,   60,   61,   62,
-   44,   61,  103,  128,  262,  106,    0,   40,   41,   41,
-   43,   44,   45,  256,   60,   41,   41,  260,   64,  256,
-   41,  282,  160,  123,  256,  125,   59,   60,   61,   62,
-  282,  256,  125,  123,  262,  256,    0,  280,  123,  281,
-  283,  284,  285,    0,  145,  123,   40,   41,  123,   43,
-   44,   45,  153,  178,   41,  282,  125,   40,   40,  184,
-  123,   41,  125,  188,  189,   59,   60,   61,   62,   41,
-    0,  282,  210,  211,    0,   16,   40,   41,   16,   43,
-   44,   45,   67,  103,  257,  258,  256,   44,   40,  256,
-  123,  263,  125,   45,  256,   59,   60,   61,   62,  256,
-   40,  263,   59,  265,   61,  275,  256,    0,  256,  257,
-  258,  270,  270,  285,  270,  256,  264,  256,   44,    0,
-  256,   41,   -1,  285,   44,   -1,  256,  257,  258,  123,
-  260,  125,  256,   59,  264,   61,   -1,  285,  256,  257,
-  258,  271,  272,  273,  274,  275,  264,  263,  256,  265,
-  280,  281,  282,  283,  284,  285,  256,  257,  258,  123,
-  260,  125,   -1,  256,  264,  256,   59,  260,  125,  285,
-    0,  271,  272,  273,  274,  275,    0,   -1,   59,   41,
-  280,  281,  282,  283,  284,  285,  256,  280,  281,  282,
-  283,  284,  285,  256,  257,  258,  256,  260,   -1,  125,
-   82,  264,  257,  258,   -1,   87,   88,   -1,  271,  272,
-  273,  274,  275,    0,   44,   -1,   -1,  280,  281,  282,
-  283,  284,  285,  256,  257,  258,   -1,  260,   -1,   59,
-   -1,  264,  125,   -1,  116,   59,   -1,   -1,  271,  272,
-  273,  274,  275,    0,  125,   -1,   -1,  280,  281,  282,
-  283,  284,  285,   40,   -1,   42,    0,   44,   -1,   -1,
-   47,  123,  256,  257,  258,   -1,  260,   -1,   -1,   -1,
-  264,   -1,   59,   60,   61,   62,   -1,  271,  272,  273,
-  274,  275,    0,   -1,   -1,   -1,  280,  281,  282,  283,
-  284,  285,  256,  257,  258,  125,  260,   40,   41,  256,
-  264,  125,   45,  260,  256,  257,  258,  271,  272,  273,
-  274,  275,  264,   -1,   -1,   41,  280,  281,  282,  283,
-  284,  285,   -1,  280,  281,  282,  283,  284,  285,   -1,
-  256,   -1,   -1,  285,  260,   93,  123,   41,  125,   -1,
-   -1,   59,   -1,  263,   -1,  265,   -1,  125,   -1,   -1,
-   -1,   -1,   -1,   -1,  280,  281,  282,  283,  284,  285,
-   -1,   -1,   -1,  256,   -1,  285,   -1,  260,  125,   40,
-   41,  129,   -1,   40,   45,  256,   43,   -1,   45,  260,
-   41,  125,   -1,   -1,   -1,   -1,   -1,  280,  281,  282,
-  283,  284,  285,   60,  256,   62,   -1,  123,  260,  280,
-  281,  282,  283,  284,  285,   -1,   -1,  125,   -1,   40,
-   41,   42,   43,   -1,   45,   -1,   47,   -1,  280,  123,
-   40,  283,  284,  285,   -1,   45,  256,   -1,  186,   60,
-  260,   62,  256,  191,  192,  193,  260,   -1,   -1,   40,
-   41,  123,   40,   41,   45,  203,   -1,   45,   -1,   -1,
-  280,  281,  282,  283,  284,  285,  280,  281,  282,  283,
-  284,  285,  123,   40,   -1,   -1,   -1,   40,   45,  256,
-  257,  258,   45,  260,   -1,   -1,   40,  264,  256,   -1,
-   -1,   45,  260,   -1,  271,  272,  273,  274,  275,   -1,
-   11,   -1,  123,  280,  281,  282,  283,  284,  285,  256,
-   -1,   -1,  280,  260,   -1,  283,  284,  285,   -1,   30,
-   -1,   -1,  256,  256,  257,  258,  260,   -1,   -1,   -1,
-   -1,  264,   -1,  280,  281,  282,  283,  284,  285,   -1,
-  256,   -1,   53,   -1,  260,   -1,  280,  281,  282,  283,
-  284,  285,  260,   -1,   -1,   -1,   -1,   -1,   40,   41,
-   42,   43,  256,   45,  280,   47,  260,  283,  284,  285,
-   81,   -1,  280,  281,  282,  283,  284,  285,   60,   -1,
-   62,  125,   93,   -1,  256,   -1,  280,  125,  260,  283,
-  284,  285,   -1,   -1,   -1,  256,  257,  258,  259,  256,
-  257,  258,   -1,  264,   -1,  256,   -1,  264,  280,  260,
-   -1,  283,  284,  285,  271,  272,  273,  274,  129,   -1,
-   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,  280,
-   -1,   -1,  283,  284,  285,  256,  257,  258,   -1,  260,
-   -1,  123,   -1,  264,   -1,   -1,  256,  257,  258,   -1,
-  271,  272,  273,  274,  264,   -1,   -1,  168,   -1,  280,
-   -1,   -1,  283,  284,  285,  256,  257,  258,  256,  257,
-  258,   -1,   -1,  264,   -1,  186,  264,  125,   -1,  190,
-  191,  192,  193,   -1,  195,   -1,   -1,  198,  199,  256,
-  257,  258,  203,  256,  257,  258,  125,  264,   -1,   -1,
-   -1,  264,  256,  257,  258,   -1,   -1,   -1,   -1,   -1,
-  264,  125,  256,   -1,   -1,   -1,  260,   -1,  256,   -1,
-   -1,   -1,  260,   -1,   -1,   -1,  125,  256,   -1,   -1,
-   -1,  260,   -1,  125,   -1,   -1,  280,   -1,   -1,  283,
-  284,  285,  280,  125,  256,  283,  284,  285,  260,   -1,
-   -1,  280,    6,   -1,  283,  284,  285,   -1,   -1,  125,
-   -1,   -1,   16,   17,   -1,  125,   -1,   -1,  280,   -1,
-   -1,  283,  284,  285,  256,  257,  258,   31,  260,   -1,
-   -1,   -1,  264,   -1,   38,   -1,   40,   -1,   42,  271,
-  272,  273,  274,   -1,   -1,   -1,   50,   51,  280,   -1,
-   -1,  283,  284,  285,   -1,   -1,   60,   -1,  256,   -1,
-   64,   -1,  260,   -1,   68,   -1,   -1,   -1,   -1,   -1,
-   -1,   75,   76,   -1,   -1,   -1,   -1,  256,   82,   -1,
-   -1,  260,  280,   87,   88,  283,  284,  285,   92,   -1,
-   94,   95,  256,   -1,   -1,   -1,  260,   -1,  102,   -1,
-   -1,  280,   -1,   -1,  283,  284,  285,  256,   -1,   -1,
-   -1,  260,  116,   -1,  256,   -1,  280,  121,  260,  283,
-  284,  285,   -1,   -1,  256,   65,   -1,   67,  260,   -1,
-   -1,  280,   -1,   73,  283,  284,  285,   -1,  280,   -1,
-  256,  283,  284,  285,  260,   -1,  256,   -1,  280,   -1,
-  260,  283,  284,  285,    6,   -1,  160,   -1,   -1,   -1,
-   -1,   -1,   -1,   -1,  280,   -1,  106,  283,  284,  285,
-  280,   -1,  112,  283,  284,  285,   -1,   -1,  118,   31,
-   -1,   -1,   -1,   -1,   -1,   -1,   38,   -1,   40,   -1,
-   42,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   50,   51,
-   -1,   -1,   -1,   -1,   -1,   -1,  210,  211,   -1,   -1,
-   -1,   -1,   -1,   -1,   -1,  155,   68,  157,   -1,   -1,
-   -1,   -1,   -1,   -1,   76,   -1,   -1,   -1,   -1,   -1,
+   42,   43,   44,   45,   41,   47,   43,   44,   45,   41,
+  123,   43,   44,   45,   43,   40,   45,   59,   60,   61,
+   62,   46,   59,   60,   61,   62,  123,   59,   60,   61,
+   62,   41,   40,   43,   44,   45,   40,   45,   43,   52,
+   45,   45,  125,  123,   59,  123,   46,   46,   44,   59,
+   60,   61,   62,   40,  125,   60,   69,   62,  256,   44,
+  125,   44,  260,   17,   44,   61,   51,   40,  125,  147,
+  263,   40,  265,    2,   28,   40,   59,   31,   32,   33,
+   44,   61,  280,   12,   97,  283,  284,  285,   44,   43,
+   28,   45,  285,   31,   32,   33,   44,   61,   83,  129,
+   44,  257,  258,   59,   40,   61,  119,   45,  281,  282,
+   46,   59,  142,   61,   68,   59,  101,   61,   42,   79,
+   80,   75,   76,   47,   59,   79,   80,   81,   82,   41,
+   68,   43,   43,   45,   45,   41,   90,   43,   76,   45,
+  256,  125,  127,  256,   81,   82,  270,  260,  125,   41,
+  256,   43,   90,   45,  125,   41,  256,   41,   44,  256,
+   44,   44,  256,  260,   40,  285,  261,  280,   41,  123,
+  283,  284,  285,  256,   41,   44,  256,  260,   41,  256,
+  256,  256,  256,  280,  113,  256,  283,  284,  285,  260,
+  262,  256,  123,  147,  256,  260,  123,  280,   41,  256,
+  283,  284,  285,  260,  133,   40,    0,  136,   41,  280,
+    0,   59,  283,  284,  285,  280,  282,   59,  283,  284,
+  285,   59,   41,  280,   17,   43,  283,  284,  285,  271,
+  272,  273,  274,  275,  271,  272,  273,  274,  275,  271,
+  272,  273,  274,  275,  119,  270,  275,   -1,  256,  257,
+  258,  259,  256,  257,  258,   -1,  264,   -1,   -1,   13,
+  264,  271,  272,  273,  274,  275,  271,  272,  273,  274,
+  270,  270,  256,   27,   -1,   -1,  260,   -1,   -1,  256,
+   -1,   35,   -1,  260,   -1,  256,   -1,   -1,   -1,  260,
+   -1,   -1,   -1,   -1,   -1,   -1,  280,   -1,   -1,  283,
+  284,  285,   -1,  280,   -1,   -1,  283,  284,  285,  280,
+   -1,   -1,  283,  284,  285,   -1,   -1,   -1,   -1,   -1,
    -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,
-   92,  181,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,
-  102,
+   -1,   -1,   -1,   -1,   -1,   -1,   -1,   91,   -1,   -1,
+   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,
+   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,
+   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,   -1,
+   -1,   -1,   -1,   -1,  128,  129,   -1,   -1,   -1,   -1,
+   -1,   -1,   -1,   -1,   -1,   -1,  140,  141,  142,
 };
 #define YYFINAL 3
 #ifndef YYDEBUG
@@ -405,105 +226,66 @@ char *yyrule[] = {
 "$accept : programa",
 "programa : IDENTIFICADOR '{' lista_sentencias '}'",
 "programa : IDENTIFICADOR '{' '}'",
-"programa : '{' lista_sentencias '}'",
-"programa : IDENTIFICADOR lista_sentencias '}'",
-"programa : IDENTIFICADOR '{' lista_sentencias",
-"programa : '{' '}'",
+"programa : error_programa",
+"error_programa : '{' lista_sentencias '}'",
+"error_programa : IDENTIFICADOR lista_sentencias '}'",
+"error_programa : IDENTIFICADOR '{' lista_sentencias",
+"error_programa : IDENTIFICADOR lista_sentencias",
 "lista_sentencias : lista_sentencias sentencia",
 "lista_sentencias : sentencia",
 "sentencia : declarativa ';'",
 "sentencia : ejecutable ';'",
-"sentencia : sentencia_error",
-"sentencia_error : declarativa",
-"sentencia_error : ejecutable",
+"sentencia : error",
 "declarativa : tipo lista_variables",
 "declarativa : funcion",
-"declarativa : tipo lista_variables_error",
 "tipo : INT",
-"lista_variables : lista_variables ',' var",
 "lista_variables : var",
-"lista_variables_error : lista_variables var",
+"lista_variables : lista_variables ',' var",
 "var : IDENTIFICADOR",
 "var : prefijado",
 "var : IDENTIFICADOR ASIGN_DOBLE expresion",
 "prefijado : IDENTIFICADOR '.' IDENTIFICADOR",
 "funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}'",
-"funcion : tipo '(' lista_parametros ')' '{' lista_sentencias '}'",
-"funcion : tipo IDENTIFICADOR '(' lista_parametros_error ')' '{' lista_sentencias '}'",
 "lista_parametros : parametro",
 "lista_parametros : lista_parametros ',' parametro",
-"lista_parametros_error : lista_parametros parametro",
 "parametro : tipo IDENTIFICADOR",
 "parametro : CR tipo IDENTIFICADOR",
 "parametro : LAMBDA IDENTIFICADOR",
-"parametro : tipo",
-"parametro : CR tipo",
-"parametro : LAMBDA",
-"parametro : IDENTIFICADOR",
-"parametro : CR IDENTIFICADOR",
-"parametro : CR constante",
-"parametro : tipo CR IDENTIFICADOR",
 "ejecutable : asignacion",
 "ejecutable : seleccion",
-"ejecutable : seleccion_error",
 "ejecutable : iteracion",
-"ejecutable : iteracion_error",
 "ejecutable : impresion",
 "ejecutable : retorno",
 "asignacion : IDENTIFICADOR ASIGN_DOBLE expresion",
 "asignacion : prefijado ASIGN_DOBLE expresion",
 "asignacion : lista_variables '=' lista_constantes",
-"asignacion : lista_variables_error '=' lista_constantes",
-"asignacion : lista_variables '=' lista_constantes_error",
 "lista_constantes : constante",
 "lista_constantes : lista_constantes ',' constante",
-"lista_constantes_error : lista_constantes constante",
-"seleccion : IF '(' condicion ')' bloque else_opcional ENDIF",
-"else_opcional : ELSE bloque",
-"else_opcional :",
-"seleccion_error : IF condicion ')' bloque ENDIF",
-"seleccion_error : IF '(' condicion bloque ENDIF",
+"seleccion : IF '(' condicion ')' bloque ELSE bloque ENDIF",
+"seleccion : IF '(' condicion ')' bloque ENDIF",
 "iteracion : FOR '(' IDENTIFICADOR FROM constante TO constante ')' bloque",
-"iteracion_error : FOR IDENTIFICADOR FROM constante TO constante ')' bloque",
-"iteracion_error : FOR '(' IDENTIFICADOR FROM constante TO constante bloque",
-"iteracion_error : FOR '(' IDENTIFICADOR FROM constante TO ')' bloque",
 "impresion : PRINT '(' CADENA ')'",
 "impresion : PRINT '(' expresion ')'",
-"impresion : PRINT '(' ')'",
 "retorno : RETURN '(' expresion ')'",
-"retorno : RETURN '(' ')'",
 "expresion : termino",
 "expresion : expresion '+' termino",
 "expresion : expresion '-' termino",
-"expresion : expresion error termino",
 "termino : factor",
 "termino : termino '*' factor",
 "termino : termino '/' factor",
-"factor : llamada_funcion",
-"factor : prefijado",
 "factor : IDENTIFICADOR",
 "factor : constante",
-"factor : constante_con_signo",
+"factor : '-' constante",
+"factor : llamada_funcion",
+"factor : prefijado",
 "factor : TRUNC '(' expresion ')'",
-"factor : TRUNC '(' error ')'",
-"factor : TRUNC '(' expresion",
-"factor : TRUNC expresion ')'",
 "factor : lambda_expr",
 "llamada_funcion : IDENTIFICADOR '(' lista_argumentos ')'",
-"llamada_funcion : IDENTIFICADOR '(' lista_argumentos_error ')'",
-"llamada_funcion : IDENTIFICADOR '(' ')'",
 "lista_argumentos : argumento",
 "lista_argumentos : lista_argumentos ',' argumento",
-"lista_argumentos_error : lista_argumentos argumento",
 "argumento : expresion FLECHA IDENTIFICADOR",
-"argumento_error : expresion FLECHA",
-"argumento_error : expresion",
 "lambda_expr : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'",
-"lambda_expr : '(' tipo IDENTIFICADOR ')' '{' error '}' '(' argumento ')'",
-"lambda_expr : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}'",
-"lambda_expr : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' ')'",
 "condicion : expresion operador expresion",
-"condicion : expresion expresion",
 "operador : '>'",
 "operador : '<'",
 "operador : IGUAL",
@@ -512,11 +294,8 @@ char *yyrule[] = {
 "operador : MENOR_IGUAL",
 "bloque : sentencia",
 "bloque : '{' lista_sentencias '}'",
-"bloque : '{' '}'",
 "constante : ENTERO_I",
 "constante : FLOAT_F",
-"constante_con_signo : '-' ENTERO_I",
-"constante_con_signo : '-' FLOAT_F",
 };
 #endif
 #ifndef YYSTYPE
@@ -547,9 +326,9 @@ YYSTYPE yylval;
 short yyss[YYSTACKSIZE];
 YYSTYPE yyvs[YYSTACKSIZE];
 #define yystacksize YYSTACKSIZE
-#line 398 "Gramitica.y"
+#line 283 "Gramitica.y"
 
-#line 553 "y.tab.c"
+#line 332 "y.tab.c"
 #define YYABORT goto yyabort
 #define YYACCEPT goto yyaccept
 #define YYERROR goto yyerrlab
@@ -689,269 +468,142 @@ yyreduce:
     yyval = yyvsp[1-yym];
     switch (yyn)
     {
-case 3:
-#line 51 "Gramitica.y"
-{
-               System.err.println("Error sintáctico: falta el nombre del programa (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-           }
-break;
 case 4:
-#line 55 "Gramitica.y"
-{
-            System.err.println("Error sintáctico: falta '{' de apertura del programa (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-        }
+#line 54 "Gramitica.y"
+{ System.err.println("Error sintactico : Falta el nombre del programa( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
 break;
 case 5:
-#line 59 "Gramitica.y"
-{
-            System.err.println("Error sintáctico: falta '}' de cierre del programa (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-        }
+#line 56 "Gramitica.y"
+{ System.err.println("Error sintactico : Falta la primer '{' ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
 break;
 case 6:
-#line 63 "Gramitica.y"
-{
-                   System.err.println("Error sintáctico: falta el nombre del programa (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-               }
+#line 58 "Gramitica.y"
+{ System.err.println("Error sintactico : Falta la ultima '}' ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
+break;
+case 7:
+#line 60 "Gramitica.y"
+{ System.err.println("Error sintactico : Faltan las '{' '}' ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
 break;
 case 12:
-#line 81 "Gramitica.y"
-{ System.err.println("Error sintáctico: falta ';' al final de la sentencia declarativa (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+#line 71 "Gramitica.y"
+{ System.err.println("Error sintactico : Falta el ; (linea "+ AnalizadorLexico.getcontador_lineas().get() + ")");}
 break;
 case 13:
-#line 83 "Gramitica.y"
-{ System.err.println("Error sintáctico: falta ';' al final de la sentencia ejecutable (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-break;
-case 14:
-#line 89 "Gramitica.y"
+#line 77 "Gramitica.y"
 {
         System.out.println("asignacion declarativa" + yyvsp[-1].obj.getTipo());
     }
 break;
-case 20:
-#line 107 "Gramitica.y"
-{ System.err.println("Error: falta ',' entre variables"); }
-break;
-case 21:
-#line 111 "Gramitica.y"
+case 18:
+#line 94 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada");
         yyval = yyvsp[0];
     }
 break;
-case 22:
-#line 116 "Gramitica.y"
+case 19:
+#line 99 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion Prefija detectada");
     }
 break;
-case 23:
-#line 120 "Gramitica.y"
+case 20:
+#line 103 "Gramitica.y"
 {
         System.out.println("asignacion con identificador");
     }
 break;
-case 26:
-#line 133 "Gramitica.y"
-{
-        System.err.println("Error sintáctico: falta nombre de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-    }
-break;
-case 30:
-#line 146 "Gramitica.y"
-{ System.err.println("Error sintáctico: falta ',' entre parámetros"); }
-break;
-case 34:
-#line 153 "Gramitica.y"
-{
-            System.err.println("Error sintáctico: falta nombre del parámetro formal (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-        }
-break;
-case 35:
-#line 157 "Gramitica.y"
-{
-            System.err.println("Error sintáctico: falta nombre del parámetro formal (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-        }
-break;
-case 36:
-#line 161 "Gramitica.y"
-{
-            System.err.println("Error sintáctico: falta nombre del parámetro formal (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-        }
-break;
-case 37:
-#line 165 "Gramitica.y"
-{
-                System.err.println("Error sintáctico: falta tipo del parámetro formal (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-            }
-break;
-case 38:
-#line 169 "Gramitica.y"
-{
-                    System.err.println("Error sintáctico: falta tipo del parámetro formal (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                }
-break;
-case 39:
-#line 173 "Gramitica.y"
-{
-                        System.err.println("Error sintáctico: no se puede pasar una constante como copia resultado (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                    }
-break;
-case 40:
-#line 177 "Gramitica.y"
-{
-                            System.err.println("Error sintáctico: el CR debe ir a la izquierda del tipo (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                        }
-break;
-case 48:
-#line 195 "Gramitica.y"
+case 33:
+#line 140 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
         yyval.obj.setValor(yyvsp[0].obj.getValor());
     }
 break;
-case 49:
-#line 200 "Gramitica.y"
+case 34:
+#line 145 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación prefijada detectada: ");
     }
 break;
-case 50:
-#line 204 "Gramitica.y"
+case 35:
+#line 149 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación múltiple detectada");
         yyval.obj.setValor(yyvsp[0].obj.getValor());
         System.out.println("A se asigno el valor "+ yyvsp[-2].obj.getValor());
     }
 break;
-case 55:
-#line 219 "Gramitica.y"
-{ System.err.println("Error sintáctico: falta ',' entre constantes"); }
+case 38:
+#line 163 "Gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF-ELSE detectada");
+    }
 break;
-case 59:
-#line 232 "Gramitica.y"
-{ System.err.println("Error sintáctico: falta paréntesis de apertura '(' en IF"); }
+case 39:
+#line 167 "Gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF detectada");
+    }
 break;
-case 60:
-#line 234 "Gramitica.y"
-{ System.err.println("Error sintáctico: falta paréntesis de cierre ')' en IF"); }
+case 40:
+#line 174 "Gramitica.y"
+{
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia FOR detectada");
+    }
 break;
-case 62:
-#line 242 "Gramitica.y"
-{ System.err.println("Error: falta '(' en FOR"); }
-break;
-case 63:
-#line 244 "Gramitica.y"
-{ System.err.println("Error: falta ')' en FOR"); }
-break;
-case 64:
-#line 246 "Gramitica.y"
-{ System.err.println("Error: falta constante final en FOR"); }
-break;
-case 65:
-#line 251 "Gramitica.y"
+case 41:
+#line 181 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de cadena detectada");
     }
 break;
-case 66:
-#line 255 "Gramitica.y"
+case 42:
+#line 185 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de expresión detectada");
     }
 break;
-case 67:
-#line 259 "Gramitica.y"
-{
-            System.err.println("Error sintáctico: falta argumento en la sentencia print (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-        }
-break;
-case 68:
-#line 267 "Gramitica.y"
+case 43:
+#line 192 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia RETURN detectada");
     }
 break;
-case 69:
-#line 271 "Gramitica.y"
-{
-            System.err.println("Error sintáctico: falta especificar retorno (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-        }
-break;
-case 73:
-#line 282 "Gramitica.y"
-{ System.err.println("Error sintáctico: falta operador entre expresiones"); }
-break;
-case 74:
-#line 287 "Gramitica.y"
+case 44:
+#line 200 "Gramitica.y"
 {
         yyval.obj.setValor(yyvsp[0].obj.getValor());
     }
 break;
-case 80:
-#line 299 "Gramitica.y"
-{ yyval.obj.setValor(yyvsp[0].obj.getValor()); }
-break;
-case 83:
-#line 303 "Gramitica.y"
-{ System.err.println("Error sintáctico: expresión inválida dentro de trunc"); }
-break;
-case 84:
-#line 305 "Gramitica.y"
-{ System.err.println("Error sintáctico: falta ')' en trunc"); }
-break;
-case 85:
-#line 307 "Gramitica.y"
-{ System.err.println("Error sintáctico: falta '(' en trunc"); }
-break;
-case 89:
-#line 315 "Gramitica.y"
+case 45:
+#line 204 "Gramitica.y"
 {
-            System.err.println("Error sintáctico: falta argumentos en llamada a la funcion (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-        }
-break;
-case 92:
-#line 327 "Gramitica.y"
-{
-        System.err.println("Error sintáctico: falta , en argumentos (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+        yyval = new ParseVal(new EntradaTablaSimbolos("Entero",null,"constante",0));
+        yyval.obj.setValor((int)yyvsp[-2].obj.getValor()+(int)yyvsp[0].obj.getValor());
+        System.out.println("Se sumaron los valores "+yyvsp[-2].obj.getValor()+" y "+yyvsp[0].obj.getValor());
     }
 break;
-case 94:
-#line 337 "Gramitica.y"
+case 46:
+#line 210 "Gramitica.y"
 {
-                                System.err.println("Error sintáctico: falta especificar parametro formal en la llamada (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                            }
+        yyval.obj.setValor((int)yyvsp[-2].obj.getValor()-(int)yyvsp[0].obj.getValor());
+        System.out.println("Se restaron los valores "+yyvsp[-2].obj.getValor()+ " y "+yyvsp[0].obj.getValor());
+    }
 break;
-case 95:
-#line 341 "Gramitica.y"
+case 47:
+#line 218 "Gramitica.y"
 {
-                                    System.err.println("Error sintáctico: falta especificar parametro formal en la llamada (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                }
+        yyval.obj.setValor(yyvsp[0].obj.getValor());
+    }
 break;
-case 97:
-#line 351 "Gramitica.y"
-{ System.err.println("Error sintáctico: cuerpo inválido en lambda"); }
-break;
-case 98:
-#line 353 "Gramitica.y"
-{ System.err.println("Error sintáctico: falta llamada a la lambda (argumento)"); }
-break;
-case 99:
-#line 355 "Gramitica.y"
-{ System.err.println("Error sintáctico: falta argumento en la invocación de lambda"); }
-break;
-case 101:
-#line 363 "Gramitica.y"
+case 51:
+#line 228 "Gramitica.y"
 {
-                    System.err.println("Error sintáctico: falta operador en la condicion(línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                }
+        yyval.obj.setValor(yyvsp[0].obj.getValor());
+    }
 break;
-case 110:
-#line 382 "Gramitica.y"
-{
-            System.err.println("Error sintáctico: falta el contenido del bloque (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-        }
-break;
-#line 955 "y.tab.c"
+#line 607 "y.tab.c"
     }
     yyssp -= yym;
     yystate = *yyssp;

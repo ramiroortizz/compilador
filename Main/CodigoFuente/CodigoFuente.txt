@@ -1,7 +1,3 @@
-PROGRAMA1 {
-    int A;
-    A := 32I + 34I;
-    A := 32I + 1I;
-    A:= 54I + 15I;
-    A:= A + 1I;
+CULOOO{
+    int A
 }

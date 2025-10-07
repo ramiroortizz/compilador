@@ -47,8 +47,18 @@
 programa
     : IDENTIFICADOR '{' lista_sentencias '}'
     | IDENTIFICADOR '{' '}'
+    | error_programa
     ;
-
+error_programa
+    : '{' lista_sentencias '}'
+    { System.err.println("Error sintactico : Falta el nombre del programa( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
+    | IDENTIFICADOR lista_sentencias '}'
+    { System.err.println("Error sintactico : Falta la primer '{' ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
+    | IDENTIFICADOR '{' lista_sentencias
+    { System.err.println("Error sintactico : Falta la ultima '}' ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
+    | IDENTIFICADOR lista_sentencias
+    { System.err.println("Error sintactico : Faltan las '{' '}' ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
+    ;
 lista_sentencias
     : lista_sentencias sentencia
     | sentencia
@@ -57,14 +67,13 @@ lista_sentencias
 sentencia
     : declarativa ';'
     | ejecutable ';'
+    | error
+    { System.err.println("Error sintactico : Falta el ; (linea "+ AnalizadorLexico.getcontador_lineas().get() + ")");}
     ;
 
 /* ----------- DECLARATIVAS ----------- */
 declarativa
     : tipo lista_variables              /* Tema 1 */
-    {
-        System.out.println("asignacion declarativa" + $1.obj.getTipo());
-    }
     | funcion
     ;
 
@@ -129,7 +138,7 @@ asignacion
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
         $$.obj.setValor($3.obj.getValor());
     }
-    | prefijado ASIGN_DOBLE expresion 
+    | prefijado ASIGN_DOBLE expresion
     {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación prefijada detectada: ");
     }
