@@ -61,16 +61,15 @@ lista_sentencias
     ;
 
 sentencia
-    : declarativa
+    : declarativa ';'
     | ejecutable
+    | declarativa error                         { System.err.println("Error sintáctico: falta ';' en la declaracion (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
 
 /* ----------- DECLARATIVAS ----------- */
 declarativa
-    : tipo lista_variables ';'        /* Tema 1 */
-    | funcion ';'
-    | tipo lista_variables error                          { System.err.println("Error sintáctico: falta ';' en la declaracion (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | funcion error                                         { System.err.println("Error sintáctico: falta ';' en la declaracion de funcion (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    : tipo lista_variables       /* Tema 1 */
+    | funcion
     ;
 
 tipo
@@ -80,7 +79,7 @@ tipo
 lista_variables
     : var
     | lista_variables ',' var
-    | lista_variables var                   { System.err.println("Error sintáctico: falta la ',' en la declaración de variables (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | lista_variables var                       { System.err.println("Error sintáctico: falta la ',' y/o ';' en la declaración de variables (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
 
 var
@@ -107,7 +106,7 @@ prefijado
 /* ----------- FUNCIONES ----------- */
 
 funcion
-    : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}'
+    : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}'                  { System.out.println("Linea "+ AnalizadorLexico.getcontador_lineas().get() + ": Funcion detectada");}
     /* Falta el ')' */
     | tipo IDENTIFICADOR '(' lista_parametros error '{' lista_sentencias '}'                { System.err.println("Error sintáctico: falta ')' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     /* Falta la llave de apertura '{' */
