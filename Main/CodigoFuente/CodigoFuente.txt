@@ -1,6 +1,4 @@
 PROGRAMA2{
     int A;
-    A := 10I;
-    A := A + 1I;
-    @el igual solamente para asignaciones multiples AAAAAAAAA
+    A:=  * ;
 }
