@@ -1,3 +1,5 @@
-PROGRAMA1{
-int A
+PROGRAMA{
+    int HOLA
+    print(2I);
+    HOLA := 10I;
 }

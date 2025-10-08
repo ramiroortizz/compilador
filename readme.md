@@ -30,6 +30,4 @@ A la clase ParserVal se le cambia:
 - Tambien se cambia el atributo public Object obj a public EntradaTablaSimbolo obj
 
 
-
-PROBAR EL FALTA ENDIF
-VER LO DE SINTAX ERROR cuando hay FOR error
+A := + ;  --> anda

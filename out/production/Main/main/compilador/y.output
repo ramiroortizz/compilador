@@ -16,16 +16,15 @@
   11            | ejecutable
 
   12  declarativa : tipo lista_variables ';'
-  13              | funcion
+  13              | funcion ';'
   14              | tipo lista_variables error
+  15              | funcion error
 
-  15  tipo : INT
+  16  tipo : INT
 
-  16  lista_variables : var
-  17                  | lista_variables ',' var
-  18                  | errorlista_variables
-
-  19  errorlista_variables : lista_variables var
+  17  lista_variables : var
+  18                  | lista_variables ',' var
+  19                  | lista_variables var
 
   20  var : IDENTIFICADOR
   21      | prefijado
@@ -33,14 +32,14 @@
 
   23  prefijado : IDENTIFICADOR '.' IDENTIFICADOR
 
-  24  funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}' ';'
-  25          | tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}' error
-  26          | tipo IDENTIFICADOR '(' lista_parametros error '{' lista_sentencias '}' ';'
-  27          | tipo IDENTIFICADOR '(' lista_parametros ')' error lista_sentencias '}' ';'
-  28          | tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias error ';'
-  29          | error_funcion
+  24  funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}'
+  25          | tipo IDENTIFICADOR '(' lista_parametros error '{' lista_sentencias '}'
+  26          | tipo IDENTIFICADOR '(' lista_parametros ')' error lista_sentencias '}'
+  27          | tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias error
+  28          | error_funcion
 
-  30  error_funcion : tipo '(' lista_parametros ')' '{' lista_sentencias '}' ';'
+  29  error_funcion : tipo '(' lista_parametros ')' '{' lista_sentencias '}'
+  30                | IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}'
 
   31  lista_parametros : parametro
   32                   | lista_parametros ',' parametro
@@ -91,72 +90,109 @@
   67            | FOR encabezado_for bloque error
 
   68  encabezado_for : '(' IDENTIFICADOR FROM constante TO constante ')'
-  69                 | error_encabezado_for
+  69                 | IDENTIFICADOR FROM constante TO constante
+  70                 | '(' IDENTIFICADOR FROM constante TO constante
+  71                 | IDENTIFICADOR FROM constante TO constante ')'
+  72                 | error_encabezado_for
 
-  70  error_encabezado_for : '(' FROM constante TO constante ')'
-  71                       | '(' IDENTIFICADOR constante TO constante ')'
-  72                       | '(' IDENTIFICADOR FROM TO constante ')'
-  73                       | '(' IDENTIFICADOR FROM constante constante ')'
-  74                       | '(' IDENTIFICADOR FROM constante TO ')'
-  75                       | '(' error ')'
+  73  error_encabezado_for : '(' FROM constante TO constante ')'
+  74                       | '(' IDENTIFICADOR constante TO constante ')'
+  75                       | '(' IDENTIFICADOR FROM TO constante ')'
+  76                       | '(' IDENTIFICADOR FROM constante constante ')'
+  77                       | '(' IDENTIFICADOR FROM constante TO ')'
+  78                       | '(' error ')'
 
-  76  impresion : PRINT '(' CADENA ')' ';'
-  77            | PRINT '(' expresion ')' ';'
-  78            | PRINT '(' CADENA ')' error
-  79            | PRINT '(' expresion ')' error
-  80            | error_impresion
+  79  impresion : PRINT '(' CADENA ')' ';'
+  80            | PRINT '(' expresion ')' ';'
+  81            | PRINT '(' CADENA ')' error
+  82            | PRINT '(' expresion ')' error
+  83            | error_impresion
 
-  81  error_impresion : PRINT '(' ')' ';'
+  84  error_impresion : PRINT '(' ')' ';'
 
-  82  retorno : RETURN '(' expresion ')' ';'
-  83          | RETURN '(' expresion ')' error
+  85  retorno : RETURN '(' expresion ')' ';'
+  86          | RETURN '(' expresion ')' error
 
-  84  expresion : termino
-  85            | expresion '+' termino
-  86            | expresion '-' termino
+  87  expresion : termino
+  88            | expresion '+' termino
+  89            | expresion '-' termino
+  90            | error '-' termino
+  91            | error '+' termino
+  92            | error_expresion
 
-  87  termino : factor
-  88          | termino '*' factor
-  89          | termino '/' factor
+  93  error_expresion : '+'
+  94                  | '-'
 
-  90  factor : IDENTIFICADOR
-  91         | constante
-  92         | '-' constante
-  93         | llamada_funcion
-  94         | prefijado
-  95         | TRUNC '(' expresion ')'
-  96         | lambda_expr
+  95  termino : factor
+  96          | termino '*' factor
+  97          | termino '/' factor
+  98          | error '*' factor
+  99          | error '/' factor
+ 100          | termino_error
 
-  97  llamada_funcion : IDENTIFICADOR '(' lista_argumentos ')'
+ 101  termino_error : '*'
+ 102                | '/'
 
-  98  lista_argumentos : argumento
-  99                   | lista_argumentos ',' argumento
+ 103  factor : IDENTIFICADOR
+ 104         | constante
+ 105         | '-' constante
+ 106         | llamada_funcion
+ 107         | prefijado
+ 108         | lambda_expr
+ 109         | trunc
 
- 100  argumento : expresion FLECHA IDENTIFICADOR
- 101            | error_argumento
+ 110  llamada_funcion : IDENTIFICADOR '(' lista_argumentos ')'
 
- 102  error_argumento : expresion FLECHA
- 103                  | expresion
+ 111  lista_argumentos : argumento
+ 112                   | lista_argumentos ',' argumento
 
- 104  lambda_expr : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'
+ 113  argumento : expresion FLECHA IDENTIFICADOR
+ 114            | error_argumento
 
- 105  condicion : expresion operador expresion
+ 115  error_argumento : expresion FLECHA
+ 116                  | expresion
 
- 106  operador : '>'
- 107           | '<'
- 108           | IGUAL
- 109           | DISTINTO
- 110           | MAYOR_IGUAL
- 111           | MENOR_IGUAL
+ 117  trunc : TRUNC '(' expresion ')'
+ 118        | TRUNC '(' expresion error
+ 119        | TRUNC '(' ')'
+ 120        | TRUNC expresion ')'
+ 121        | TRUNC '(' error ')'
+ 122        | error_trunc
 
- 112  bloque : sentencia
- 113         | '{' lista_sentencias '}'
- 114         | error_bloque
+ 123  error_trunc : TRUNC ';'
 
- 115  error_bloque : '{' '}'
+ 124  lambda_expr : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'
+ 125              | lambda_error
 
- 116  constante : ENTERO_I
- 117            | FLOAT_F
+ 126  lambda_error : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento error
+ 127               | '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' argumento ')'
+ 128               | '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '(' argumento ')'
+ 129               | '(' tipo IDENTIFICADOR ')' lista_sentencias '}' '(' argumento ')'
+ 130               | '(' tipo IDENTIFICADOR ')' '{' '}' '(' argumento ')'
+ 131               | '(' tipo IDENTIFICADOR '{' lista_sentencias '}' '(' argumento ')'
+ 132               | error tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'
+ 133               | '(' tipo ')' '{' lista_sentencias '}' '(' argumento ')'
+ 134               | '(' error IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'
+
+ 135  condicion : expresion operador expresion
+ 136            | expresion error expresion
+ 137            | error operador expresion
+
+ 138  operador : '>'
+ 139           | '<'
+ 140           | IGUAL
+ 141           | DISTINTO
+ 142           | MAYOR_IGUAL
+ 143           | MENOR_IGUAL
+
+ 144  bloque : sentencia
+ 145         | '{' lista_sentencias '}'
+ 146         | error_bloque
+
+ 147  error_bloque : '{' '}'
+
+ 148  constante : ENTERO_I
+ 149            | FLOAT_F
 
 state 0
 	$accept : . programa $end  (0)
@@ -193,16 +229,15 @@ state 1
 	lista_variables  goto 17
 	funcion  goto 18
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
 
 
 state 2
@@ -216,7 +251,7 @@ state 2
 	INT  shift 10
 	.  error
 
-	lista_sentencias  goto 30
+	lista_sentencias  goto 29
 	sentencia  goto 13
 	declarativa  goto 14
 	ejecutable  goto 15
@@ -224,16 +259,15 @@ state 2
 	lista_variables  goto 17
 	funcion  goto 18
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
 
 
 state 3
@@ -252,11 +286,13 @@ state 5
 	var : IDENTIFICADOR .  (20)
 	var : IDENTIFICADOR . ASIGN_DOBLE expresion  (22)
 	prefijado : IDENTIFICADOR . '.' IDENTIFICADOR  (23)
+	error_funcion : IDENTIFICADOR . '(' lista_parametros ')' '{' lista_sentencias '}'  (30)
 	asignacion : IDENTIFICADOR . ASIGN_DOBLE expresion ';'  (48)
 	asignacion : IDENTIFICADOR . ASIGN_DOBLE expresion error  (49)
 
-	ASIGN_DOBLE  shift 31
-	'.'  shift 32
+	ASIGN_DOBLE  shift 30
+	'.'  shift 31
+	'('  shift 32
 	IDENTIFICADOR  reduce 20
 	','  reduce 20
 	'='  reduce 20
@@ -266,11 +302,12 @@ state 6
 	iteracion : FOR . encabezado_for bloque ';'  (66)
 	iteracion : FOR . encabezado_for bloque error  (67)
 
-	'('  shift 33
+	IDENTIFICADOR  shift 33
+	'('  shift 34
 	.  error
 
-	encabezado_for  goto 34
-	error_encabezado_for  goto 35
+	encabezado_for  goto 35
+	error_encabezado_for  goto 36
 
 
 state 7
@@ -281,48 +318,57 @@ state 7
 	seleccion_error : IF . bloque_condicion_if bloque ELSE bloque ';'  (64)
 	seleccion_error : IF . bloque_condicion_if bloque ';'  (65)
 
-	IDENTIFICADOR  shift 36
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	TRUNC  shift 39
-	'-'  shift 40
-	'('  shift 41
+	error  shift 37
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 46
 	.  error
 
-	prefijado  goto 42
-	expresion  goto 43
-	constante  goto 44
-	bloque_condicion_if  goto 45
-	condicion  goto 46
-	termino  goto 47
-	factor  goto 48
-	llamada_funcion  goto 49
-	lambda_expr  goto 50
+	prefijado  goto 47
+	expresion  goto 48
+	constante  goto 49
+	bloque_condicion_if  goto 50
+	condicion  goto 51
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
 
 
 state 8
-	impresion : PRINT . '(' CADENA ')' ';'  (76)
-	impresion : PRINT . '(' expresion ')' ';'  (77)
-	impresion : PRINT . '(' CADENA ')' error  (78)
-	impresion : PRINT . '(' expresion ')' error  (79)
-	error_impresion : PRINT . '(' ')' ';'  (81)
+	impresion : PRINT . '(' CADENA ')' ';'  (79)
+	impresion : PRINT . '(' expresion ')' ';'  (80)
+	impresion : PRINT . '(' CADENA ')' error  (81)
+	impresion : PRINT . '(' expresion ')' error  (82)
+	error_impresion : PRINT . '(' ')' ';'  (84)
 
-	'('  shift 51
+	'('  shift 61
 	.  error
 
 
 state 9
-	retorno : RETURN . '(' expresion ')' ';'  (82)
-	retorno : RETURN . '(' expresion ')' error  (83)
+	retorno : RETURN . '(' expresion ')' ';'  (85)
+	retorno : RETURN . '(' expresion ')' error  (86)
 
-	'('  shift 52
+	'('  shift 62
 	.  error
 
 
 state 10
-	tipo : INT .  (15)
+	tipo : INT .  (16)
 
-	.  reduce 15
+	.  reduce 16
 
 
 state 11
@@ -336,10 +382,10 @@ state 11
 	PRINT  shift 8
 	RETURN  shift 9
 	INT  shift 10
-	'}'  shift 53
+	'}'  shift 63
 	.  error
 
-	lista_sentencias  goto 54
+	lista_sentencias  goto 64
 	sentencia  goto 13
 	declarativa  goto 14
 	ejecutable  goto 15
@@ -347,16 +393,15 @@ state 11
 	lista_variables  goto 17
 	funcion  goto 18
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
 
 
 state 12
@@ -370,26 +415,25 @@ state 12
 	PRINT  shift 8
 	RETURN  shift 9
 	INT  shift 10
-	'}'  shift 55
+	'}'  shift 65
 	$end  reduce 7
 
-	sentencia  goto 56
+	sentencia  goto 66
 	declarativa  goto 14
 	ejecutable  goto 15
 	tipo  goto 16
 	lista_variables  goto 17
 	funcion  goto 18
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
 
 
 state 13
@@ -413,116 +457,111 @@ state 15
 state 16
 	declarativa : tipo . lista_variables ';'  (12)
 	declarativa : tipo . lista_variables error  (14)
-	funcion : tipo . IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}' ';'  (24)
-	funcion : tipo . IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}' error  (25)
-	funcion : tipo . IDENTIFICADOR '(' lista_parametros error '{' lista_sentencias '}' ';'  (26)
-	funcion : tipo . IDENTIFICADOR '(' lista_parametros ')' error lista_sentencias '}' ';'  (27)
-	funcion : tipo . IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias error ';'  (28)
-	error_funcion : tipo . '(' lista_parametros ')' '{' lista_sentencias '}' ';'  (30)
+	funcion : tipo . IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}'  (24)
+	funcion : tipo . IDENTIFICADOR '(' lista_parametros error '{' lista_sentencias '}'  (25)
+	funcion : tipo . IDENTIFICADOR '(' lista_parametros ')' error lista_sentencias '}'  (26)
+	funcion : tipo . IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias error  (27)
+	error_funcion : tipo . '(' lista_parametros ')' '{' lista_sentencias '}'  (29)
 
-	IDENTIFICADOR  shift 57
-	'('  shift 58
+	IDENTIFICADOR  shift 67
+	'('  shift 68
 	.  error
 
-	lista_variables  goto 59
+	lista_variables  goto 69
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 60
+	prefijado  goto 70
 
 
 state 17
-	lista_variables : lista_variables . ',' var  (17)
-	errorlista_variables : lista_variables . var  (19)
+	lista_variables : lista_variables . ',' var  (18)
+	lista_variables : lista_variables . var  (19)
 	asignacion : lista_variables . '=' lista_constantes ';'  (52)
 	asignacion : lista_variables . '=' lista_constantes error  (53)
 
-	IDENTIFICADOR  shift 61
-	','  shift 62
-	'='  shift 63
+	IDENTIFICADOR  shift 71
+	','  shift 72
+	'='  shift 73
 	.  error
 
-	var  goto 64
-	prefijado  goto 60
+	var  goto 74
+	prefijado  goto 70
 
 
 state 18
-	declarativa : funcion .  (13)
+	declarativa : funcion . ';'  (13)
+	declarativa : funcion . error  (15)
 
-	.  reduce 13
+	error  shift 75
+	';'  shift 76
+	.  error
 
 
 state 19
-	lista_variables : var .  (16)
+	lista_variables : var .  (17)
 
-	.  reduce 16
+	.  reduce 17
 
 
 state 20
-	lista_variables : errorlista_variables .  (18)
-
-	.  reduce 18
-
-
-state 21
 	var : prefijado .  (21)
 	asignacion : prefijado . ASIGN_DOBLE expresion ';'  (50)
 	asignacion : prefijado . ASIGN_DOBLE expresion error  (51)
 
-	ASIGN_DOBLE  shift 65
+	ASIGN_DOBLE  shift 77
 	IDENTIFICADOR  reduce 21
 	','  reduce 21
 	'='  reduce 21
 
 
+state 21
+	funcion : error_funcion .  (28)
+
+	.  reduce 28
+
+
 state 22
-	funcion : error_funcion .  (29)
-
-	.  reduce 29
-
-
-state 23
 	ejecutable : asignacion .  (43)
 
 	.  reduce 43
 
 
-state 24
+state 23
 	ejecutable : seleccion .  (44)
 
 	.  reduce 44
 
 
-state 25
+state 24
 	ejecutable : iteracion .  (45)
 
 	.  reduce 45
 
 
-state 26
+state 25
 	ejecutable : impresion .  (46)
 
 	.  reduce 46
 
 
-state 27
+state 26
 	ejecutable : retorno .  (47)
 
 	.  reduce 47
 
 
-state 28
+state 27
 	seleccion : seleccion_error .  (60)
 
 	.  reduce 60
 
 
+state 28
+	impresion : error_impresion .  (83)
+
+	.  reduce 83
+
+
 state 29
-	impresion : error_impresion .  (80)
-
-	.  reduce 80
-
-
-state 30
 	error_programa : '{' lista_sentencias . '}'  (4)
 	lista_sentencias : lista_sentencias . sentencia  (8)
 
@@ -532,73 +571,106 @@ state 30
 	PRINT  shift 8
 	RETURN  shift 9
 	INT  shift 10
-	'}'  shift 66
+	'}'  shift 78
 	.  error
 
-	sentencia  goto 56
+	sentencia  goto 66
 	declarativa  goto 14
 	ejecutable  goto 15
 	tipo  goto 16
 	lista_variables  goto 17
 	funcion  goto 18
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
 
 
-state 31
+state 30
 	var : IDENTIFICADOR ASIGN_DOBLE . expresion  (22)
 	asignacion : IDENTIFICADOR ASIGN_DOBLE . expresion ';'  (48)
 	asignacion : IDENTIFICADOR ASIGN_DOBLE . expresion error  (49)
 
-	IDENTIFICADOR  shift 36
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	TRUNC  shift 39
-	'-'  shift 40
-	'('  shift 67
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
 	.  error
 
-	prefijado  goto 42
-	expresion  goto 68
-	constante  goto 44
-	termino  goto 47
-	factor  goto 48
-	llamada_funcion  goto 49
-	lambda_expr  goto 50
+	prefijado  goto 47
+	expresion  goto 81
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 31
+	prefijado : IDENTIFICADOR '.' . IDENTIFICADOR  (23)
+
+	IDENTIFICADOR  shift 82
+	.  error
 
 
 state 32
-	prefijado : IDENTIFICADOR '.' . IDENTIFICADOR  (23)
+	error_funcion : IDENTIFICADOR '(' . lista_parametros ')' '{' lista_sentencias '}'  (30)
 
-	IDENTIFICADOR  shift 69
+	IDENTIFICADOR  shift 83
+	LAMBDA  shift 84
+	CR  shift 85
+	INT  shift 10
 	.  error
+
+	tipo  goto 86
+	lista_parametros  goto 87
+	parametro  goto 88
+	parametro_error  goto 89
+	parametro_sin_tipo  goto 90
 
 
 state 33
-	encabezado_for : '(' . IDENTIFICADOR FROM constante TO constante ')'  (68)
-	error_encabezado_for : '(' . FROM constante TO constante ')'  (70)
-	error_encabezado_for : '(' . IDENTIFICADOR constante TO constante ')'  (71)
-	error_encabezado_for : '(' . IDENTIFICADOR FROM TO constante ')'  (72)
-	error_encabezado_for : '(' . IDENTIFICADOR FROM constante constante ')'  (73)
-	error_encabezado_for : '(' . IDENTIFICADOR FROM constante TO ')'  (74)
-	error_encabezado_for : '(' . error ')'  (75)
+	encabezado_for : IDENTIFICADOR . FROM constante TO constante  (69)
+	encabezado_for : IDENTIFICADOR . FROM constante TO constante ')'  (71)
 
-	error  shift 70
-	IDENTIFICADOR  shift 71
-	FROM  shift 72
+	FROM  shift 91
 	.  error
 
 
 state 34
+	encabezado_for : '(' . IDENTIFICADOR FROM constante TO constante ')'  (68)
+	encabezado_for : '(' . IDENTIFICADOR FROM constante TO constante  (70)
+	error_encabezado_for : '(' . FROM constante TO constante ')'  (73)
+	error_encabezado_for : '(' . IDENTIFICADOR constante TO constante ')'  (74)
+	error_encabezado_for : '(' . IDENTIFICADOR FROM TO constante ')'  (75)
+	error_encabezado_for : '(' . IDENTIFICADOR FROM constante constante ')'  (76)
+	error_encabezado_for : '(' . IDENTIFICADOR FROM constante TO ')'  (77)
+	error_encabezado_for : '(' . error ')'  (78)
+
+	error  shift 92
+	IDENTIFICADOR  shift 93
+	FROM  shift 94
+	.  error
+
+
+state 35
 	iteracion : FOR encabezado_for . bloque ';'  (66)
 	iteracion : FOR encabezado_for . bloque error  (67)
 
@@ -608,43 +680,1734 @@ state 34
 	PRINT  shift 8
 	RETURN  shift 9
 	INT  shift 10
-	'{'  shift 73
+	'{'  shift 95
 	.  error
 
-	sentencia  goto 74
+	sentencia  goto 96
 	declarativa  goto 14
 	ejecutable  goto 15
 	tipo  goto 16
 	lista_variables  goto 17
 	funcion  goto 18
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	bloque  goto 75
-	seleccion_error  goto 28
-	error_impresion  goto 29
-	error_bloque  goto 76
-
-
-state 35
-	encabezado_for : error_encabezado_for .  (69)
-
-	.  reduce 69
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	bloque  goto 97
+	seleccion_error  goto 27
+	error_impresion  goto 28
+	error_bloque  goto 98
 
 
 state 36
-	prefijado : IDENTIFICADOR . '.' IDENTIFICADOR  (23)
-	factor : IDENTIFICADOR .  (90)
-	llamada_funcion : IDENTIFICADOR . '(' lista_argumentos ')'  (97)
+	encabezado_for : error_encabezado_for .  (72)
 
-	'.'  shift 32
-	'('  shift 77
+	.  reduce 72
+
+
+state 37
+	expresion : error . '-' termino  (90)
+	expresion : error . '+' termino  (91)
+	termino : error . '*' factor  (98)
+	termino : error . '/' factor  (99)
+	lambda_error : error . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (132)
+	condicion : error . operador expresion  (137)
+
+	IGUAL  shift 99
+	DISTINTO  shift 100
+	MAYOR_IGUAL  shift 101
+	MENOR_IGUAL  shift 102
+	INT  shift 10
+	'+'  shift 103
+	'-'  shift 104
+	'*'  shift 105
+	'/'  shift 106
+	'>'  shift 107
+	'<'  shift 108
+	.  error
+
+	tipo  goto 109
+	operador  goto 110
+
+
+state 38
+	prefijado : IDENTIFICADOR . '.' IDENTIFICADOR  (23)
+	factor : IDENTIFICADOR .  (103)
+	llamada_funcion : IDENTIFICADOR . '(' lista_argumentos ')'  (110)
+
+	'.'  shift 31
+	'('  shift 111
+	error  reduce 103
+	IDENTIFICADOR  reduce 103
+	FOR  reduce 103
+	IGUAL  reduce 103
+	DISTINTO  reduce 103
+	MAYOR_IGUAL  reduce 103
+	MENOR_IGUAL  reduce 103
+	FLECHA  reduce 103
+	IF  reduce 103
+	PRINT  reduce 103
+	RETURN  reduce 103
+	INT  reduce 103
+	'+'  reduce 103
+	'-'  reduce 103
+	'*'  reduce 103
+	'/'  reduce 103
+	'>'  reduce 103
+	'<'  reduce 103
+	'{'  reduce 103
+	';'  reduce 103
+	','  reduce 103
+	')'  reduce 103
+	'='  reduce 103
+
+
+state 39
+	constante : ENTERO_I .  (148)
+
+	.  reduce 148
+
+
+state 40
+	constante : FLOAT_F .  (149)
+
+	.  reduce 149
+
+
+state 41
+	trunc : TRUNC . '(' expresion ')'  (117)
+	trunc : TRUNC . '(' expresion error  (118)
+	trunc : TRUNC . '(' ')'  (119)
+	trunc : TRUNC . expresion ')'  (120)
+	trunc : TRUNC . '(' error ')'  (121)
+	error_trunc : TRUNC . ';'  (123)
+
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	';'  shift 112
+	'('  shift 113
+	.  error
+
+	prefijado  goto 47
+	expresion  goto 114
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 42
+	error_expresion : '+' .  (93)
+
+	.  reduce 93
+
+
+state 43
+	error_expresion : '-' .  (94)
+	factor : '-' . constante  (105)
+
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	error  reduce 94
+	IDENTIFICADOR  reduce 94
+	FOR  reduce 94
+	IGUAL  reduce 94
+	DISTINTO  reduce 94
+	MAYOR_IGUAL  reduce 94
+	MENOR_IGUAL  reduce 94
+	FLECHA  reduce 94
+	IF  reduce 94
+	PRINT  reduce 94
+	RETURN  reduce 94
+	INT  reduce 94
+	'+'  reduce 94
+	'-'  reduce 94
+	'>'  reduce 94
+	'<'  reduce 94
+	'{'  reduce 94
+	';'  reduce 94
+	','  reduce 94
+	')'  reduce 94
+	'='  reduce 94
+
+	constante  goto 115
+
+
+state 44
+	termino_error : '*' .  (101)
+
+	.  reduce 101
+
+
+state 45
+	termino_error : '/' .  (102)
+
+	.  reduce 102
+
+
+state 46
+	bloque_condicion_if : '(' . condicion ')'  (61)
+	bloque_condicion_if : '(' . condicion  (63)
+	lambda_expr : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (124)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento error  (126)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' argumento ')'  (127)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '(' argumento ')'  (128)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' lista_sentencias '}' '(' argumento ')'  (129)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' '{' '}' '(' argumento ')'  (130)
+	lambda_error : '(' . tipo IDENTIFICADOR '{' lista_sentencias '}' '(' argumento ')'  (131)
+	lambda_error : '(' . tipo ')' '{' lista_sentencias '}' '(' argumento ')'  (133)
+	lambda_error : '(' . error IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (134)
+
+	error  shift 116
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	INT  shift 10
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	tipo  goto 117
+	prefijado  goto 47
+	expresion  goto 48
+	constante  goto 49
+	condicion  goto 118
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 47
+	factor : prefijado .  (107)
+
+	.  reduce 107
+
+
+state 48
+	expresion : expresion . '+' termino  (88)
+	expresion : expresion . '-' termino  (89)
+	condicion : expresion . operador expresion  (135)
+	condicion : expresion . error expresion  (136)
+
+	error  shift 119
+	IGUAL  shift 99
+	DISTINTO  shift 100
+	MAYOR_IGUAL  shift 101
+	MENOR_IGUAL  shift 102
+	'+'  shift 120
+	'-'  shift 121
+	'>'  shift 107
+	'<'  shift 108
+	.  error
+
+	operador  goto 122
+
+
+state 49
+	factor : constante .  (104)
+
+	.  reduce 104
+
+
+state 50
+	seleccion : IF bloque_condicion_if . bloque ELSE bloque ENDIF ';'  (56)
+	seleccion : IF bloque_condicion_if . bloque ENDIF ';'  (57)
+	seleccion : IF bloque_condicion_if . bloque ELSE bloque ENDIF error  (58)
+	seleccion : IF bloque_condicion_if . bloque ENDIF error  (59)
+	seleccion_error : IF bloque_condicion_if . bloque ELSE bloque ';'  (64)
+	seleccion_error : IF bloque_condicion_if . bloque ';'  (65)
+
+	IDENTIFICADOR  shift 5
+	FOR  shift 6
+	IF  shift 7
+	PRINT  shift 8
+	RETURN  shift 9
+	INT  shift 10
+	'{'  shift 95
+	.  error
+
+	sentencia  goto 96
+	declarativa  goto 14
+	ejecutable  goto 15
+	tipo  goto 16
+	lista_variables  goto 17
+	funcion  goto 18
+	var  goto 19
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	bloque  goto 123
+	seleccion_error  goto 27
+	error_impresion  goto 28
+	error_bloque  goto 98
+
+
+state 51
+	bloque_condicion_if : condicion . ')'  (62)
+
+	')'  shift 124
+	.  error
+
+
+state 52
+	expresion : termino .  (87)
+	termino : termino . '*' factor  (96)
+	termino : termino . '/' factor  (97)
+
+	'*'  shift 125
+	'/'  shift 126
+	error  reduce 87
+	IDENTIFICADOR  reduce 87
+	FOR  reduce 87
+	IGUAL  reduce 87
+	DISTINTO  reduce 87
+	MAYOR_IGUAL  reduce 87
+	MENOR_IGUAL  reduce 87
+	FLECHA  reduce 87
+	IF  reduce 87
+	PRINT  reduce 87
+	RETURN  reduce 87
+	INT  reduce 87
+	'+'  reduce 87
+	'-'  reduce 87
+	'>'  reduce 87
+	'<'  reduce 87
+	'{'  reduce 87
+	';'  reduce 87
+	','  reduce 87
+	')'  reduce 87
+	'='  reduce 87
+
+
+state 53
+	expresion : error_expresion .  (92)
+
+	.  reduce 92
+
+
+state 54
+	termino : factor .  (95)
+
+	.  reduce 95
+
+
+state 55
+	termino : termino_error .  (100)
+
+	.  reduce 100
+
+
+state 56
+	factor : llamada_funcion .  (106)
+
+	.  reduce 106
+
+
+state 57
+	factor : lambda_expr .  (108)
+
+	.  reduce 108
+
+
+state 58
+	factor : trunc .  (109)
+
+	.  reduce 109
+
+
+state 59
+	trunc : error_trunc .  (122)
+
+	.  reduce 122
+
+
+state 60
+	lambda_expr : lambda_error .  (125)
+
+	.  reduce 125
+
+
+state 61
+	impresion : PRINT '(' . CADENA ')' ';'  (79)
+	impresion : PRINT '(' . expresion ')' ';'  (80)
+	impresion : PRINT '(' . CADENA ')' error  (81)
+	impresion : PRINT '(' . expresion ')' error  (82)
+	error_impresion : PRINT '(' . ')' ';'  (84)
+
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	CADENA  shift 127
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	')'  shift 128
+	.  error
+
+	prefijado  goto 47
+	expresion  goto 129
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 62
+	retorno : RETURN '(' . expresion ')' ';'  (85)
+	retorno : RETURN '(' . expresion ')' error  (86)
+
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	expresion  goto 130
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 63
+	programa : IDENTIFICADOR '{' '}' .  (2)
+
+	.  reduce 2
+
+
+state 64
+	programa : IDENTIFICADOR '{' lista_sentencias . '}'  (1)
+	error_programa : IDENTIFICADOR '{' lista_sentencias .  (6)
+	lista_sentencias : lista_sentencias . sentencia  (8)
+
+	IDENTIFICADOR  shift 5
+	FOR  shift 6
+	IF  shift 7
+	PRINT  shift 8
+	RETURN  shift 9
+	INT  shift 10
+	'}'  shift 131
+	$end  reduce 6
+
+	sentencia  goto 66
+	declarativa  goto 14
+	ejecutable  goto 15
+	tipo  goto 16
+	lista_variables  goto 17
+	funcion  goto 18
+	var  goto 19
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
+
+
+state 65
+	error_programa : IDENTIFICADOR lista_sentencias '}' .  (5)
+
+	.  reduce 5
+
+
+state 66
+	lista_sentencias : lista_sentencias sentencia .  (8)
+
+	.  reduce 8
+
+
+state 67
+	var : IDENTIFICADOR .  (20)
+	var : IDENTIFICADOR . ASIGN_DOBLE expresion  (22)
+	prefijado : IDENTIFICADOR . '.' IDENTIFICADOR  (23)
+	funcion : tipo IDENTIFICADOR . '(' lista_parametros ')' '{' lista_sentencias '}'  (24)
+	funcion : tipo IDENTIFICADOR . '(' lista_parametros error '{' lista_sentencias '}'  (25)
+	funcion : tipo IDENTIFICADOR . '(' lista_parametros ')' error lista_sentencias '}'  (26)
+	funcion : tipo IDENTIFICADOR . '(' lista_parametros ')' '{' lista_sentencias error  (27)
+
+	ASIGN_DOBLE  shift 132
+	'.'  shift 31
+	'('  shift 133
+	error  reduce 20
+	IDENTIFICADOR  reduce 20
+	';'  reduce 20
+	','  reduce 20
+
+
+state 68
+	error_funcion : tipo '(' . lista_parametros ')' '{' lista_sentencias '}'  (29)
+
+	IDENTIFICADOR  shift 83
+	LAMBDA  shift 84
+	CR  shift 85
+	INT  shift 10
+	.  error
+
+	tipo  goto 86
+	lista_parametros  goto 134
+	parametro  goto 88
+	parametro_error  goto 89
+	parametro_sin_tipo  goto 90
+
+
+state 69
+	declarativa : tipo lista_variables . ';'  (12)
+	declarativa : tipo lista_variables . error  (14)
+	lista_variables : lista_variables . ',' var  (18)
+	lista_variables : lista_variables . var  (19)
+
+	error  shift 135
+	IDENTIFICADOR  shift 71
+	';'  shift 136
+	','  shift 72
+	.  error
+
+	var  goto 74
+	prefijado  goto 70
+
+
+state 70
+	var : prefijado .  (21)
+
+	.  reduce 21
+
+
+state 71
+	var : IDENTIFICADOR .  (20)
+	var : IDENTIFICADOR . ASIGN_DOBLE expresion  (22)
+	prefijado : IDENTIFICADOR . '.' IDENTIFICADOR  (23)
+
+	ASIGN_DOBLE  shift 132
+	'.'  shift 31
+	error  reduce 20
+	IDENTIFICADOR  reduce 20
+	';'  reduce 20
+	','  reduce 20
+	'='  reduce 20
+
+
+state 72
+	lista_variables : lista_variables ',' . var  (18)
+
+	IDENTIFICADOR  shift 71
+	.  error
+
+	var  goto 137
+	prefijado  goto 70
+
+
+state 73
+	asignacion : lista_variables '=' . lista_constantes ';'  (52)
+	asignacion : lista_variables '=' . lista_constantes error  (53)
+
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	.  error
+
+	lista_constantes  goto 138
+	constante  goto 139
+
+
+state 74
+	lista_variables : lista_variables var .  (19)
+
+	.  reduce 19
+
+
+state 75
+	declarativa : funcion error .  (15)
+
+	.  reduce 15
+
+
+state 76
+	declarativa : funcion ';' .  (13)
+
+	.  reduce 13
+
+
+state 77
+	asignacion : prefijado ASIGN_DOBLE . expresion ';'  (50)
+	asignacion : prefijado ASIGN_DOBLE . expresion error  (51)
+
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	expresion  goto 140
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 78
+	error_programa : '{' lista_sentencias '}' .  (4)
+
+	.  reduce 4
+
+
+state 79
+	expresion : error . '-' termino  (90)
+	expresion : error . '+' termino  (91)
+	termino : error . '*' factor  (98)
+	termino : error . '/' factor  (99)
+	lambda_error : error . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (132)
+
+	INT  shift 10
+	'+'  shift 103
+	'-'  shift 104
+	'*'  shift 105
+	'/'  shift 106
+	.  error
+
+	tipo  goto 109
+
+
+state 80
+	lambda_expr : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (124)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento error  (126)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' argumento ')'  (127)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '(' argumento ')'  (128)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' lista_sentencias '}' '(' argumento ')'  (129)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' '{' '}' '(' argumento ')'  (130)
+	lambda_error : '(' . tipo IDENTIFICADOR '{' lista_sentencias '}' '(' argumento ')'  (131)
+	lambda_error : '(' . tipo ')' '{' lista_sentencias '}' '(' argumento ')'  (133)
+	lambda_error : '(' . error IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (134)
+
+	error  shift 141
+	INT  shift 10
+	.  error
+
+	tipo  goto 117
+
+
+state 81
+	var : IDENTIFICADOR ASIGN_DOBLE expresion .  (22)
+	asignacion : IDENTIFICADOR ASIGN_DOBLE expresion . ';'  (48)
+	asignacion : IDENTIFICADOR ASIGN_DOBLE expresion . error  (49)
+	expresion : expresion . '+' termino  (88)
+	expresion : expresion . '-' termino  (89)
+
+	error  shift 142
+	'+'  shift 120
+	'-'  shift 121
+	';'  shift 143
+	IDENTIFICADOR  reduce 22
+	','  reduce 22
+	'='  reduce 22
+
+
+state 82
+	prefijado : IDENTIFICADOR '.' IDENTIFICADOR .  (23)
+
+	.  reduce 23
+
+
+state 83
+	parametro_sin_tipo : IDENTIFICADOR .  (41)
+	parametro_sin_tipo : IDENTIFICADOR . '('  (42)
+
+	'('  shift 144
+	error  reduce 41
+	','  reduce 41
+	')'  reduce 41
+
+
+state 84
+	parametro : LAMBDA . IDENTIFICADOR  (35)
+	parametro_error : LAMBDA .  (40)
+
+	IDENTIFICADOR  shift 145
+	error  reduce 40
+	','  reduce 40
+	')'  reduce 40
+
+
+state 85
+	parametro : CR . tipo IDENTIFICADOR  (34)
+	parametro_error : CR . tipo  (39)
+
+	INT  shift 10
+	.  error
+
+	tipo  goto 146
+
+
+state 86
+	parametro : tipo . IDENTIFICADOR  (33)
+	parametro_error : tipo .  (38)
+
+	IDENTIFICADOR  shift 147
+	error  reduce 38
+	','  reduce 38
+	')'  reduce 38
+
+
+state 87
+	error_funcion : IDENTIFICADOR '(' lista_parametros . ')' '{' lista_sentencias '}'  (30)
+	lista_parametros : lista_parametros . ',' parametro  (32)
+
+	','  shift 148
+	')'  shift 149
+	.  error
+
+
+state 88
+	lista_parametros : parametro .  (31)
+
+	.  reduce 31
+
+
+state 89
+	parametro : parametro_error .  (36)
+
+	.  reduce 36
+
+
+state 90
+	parametro : parametro_sin_tipo .  (37)
+
+	.  reduce 37
+
+
+state 91
+	encabezado_for : IDENTIFICADOR FROM . constante TO constante  (69)
+	encabezado_for : IDENTIFICADOR FROM . constante TO constante ')'  (71)
+
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	.  error
+
+	constante  goto 150
+
+
+state 92
+	error_encabezado_for : '(' error . ')'  (78)
+
+	')'  shift 151
+	.  error
+
+
+state 93
+	encabezado_for : '(' IDENTIFICADOR . FROM constante TO constante ')'  (68)
+	encabezado_for : '(' IDENTIFICADOR . FROM constante TO constante  (70)
+	error_encabezado_for : '(' IDENTIFICADOR . constante TO constante ')'  (74)
+	error_encabezado_for : '(' IDENTIFICADOR . FROM TO constante ')'  (75)
+	error_encabezado_for : '(' IDENTIFICADOR . FROM constante constante ')'  (76)
+	error_encabezado_for : '(' IDENTIFICADOR . FROM constante TO ')'  (77)
+
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	FROM  shift 152
+	.  error
+
+	constante  goto 153
+
+
+state 94
+	error_encabezado_for : '(' FROM . constante TO constante ')'  (73)
+
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	.  error
+
+	constante  goto 154
+
+
+state 95
+	bloque : '{' . lista_sentencias '}'  (145)
+	error_bloque : '{' . '}'  (147)
+
+	IDENTIFICADOR  shift 5
+	FOR  shift 6
+	IF  shift 7
+	PRINT  shift 8
+	RETURN  shift 9
+	INT  shift 10
+	'}'  shift 155
+	.  error
+
+	lista_sentencias  goto 156
+	sentencia  goto 13
+	declarativa  goto 14
+	ejecutable  goto 15
+	tipo  goto 16
+	lista_variables  goto 17
+	funcion  goto 18
+	var  goto 19
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
+
+
+state 96
+	bloque : sentencia .  (144)
+
+	.  reduce 144
+
+
+state 97
+	iteracion : FOR encabezado_for bloque . ';'  (66)
+	iteracion : FOR encabezado_for bloque . error  (67)
+
+	error  shift 157
+	';'  shift 158
+	.  error
+
+
+state 98
+	bloque : error_bloque .  (146)
+
+	.  reduce 146
+
+
+state 99
+	operador : IGUAL .  (140)
+
+	.  reduce 140
+
+
+state 100
+	operador : DISTINTO .  (141)
+
+	.  reduce 141
+
+
+state 101
+	operador : MAYOR_IGUAL .  (142)
+
+	.  reduce 142
+
+
+state 102
+	operador : MENOR_IGUAL .  (143)
+
+	.  reduce 143
+
+
+state 103
+	expresion : error '+' . termino  (91)
+
+	error  shift 159
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'-'  shift 160
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	constante  goto 49
+	termino  goto 161
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 104
+	expresion : error '-' . termino  (90)
+
+	error  shift 159
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'-'  shift 160
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	constante  goto 49
+	termino  goto 162
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 105
+	termino : error '*' . factor  (98)
+
+	error  shift 163
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'-'  shift 160
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	constante  goto 49
+	factor  goto 164
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 106
+	termino : error '/' . factor  (99)
+
+	error  shift 163
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'-'  shift 160
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	constante  goto 49
+	factor  goto 165
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 107
+	operador : '>' .  (138)
+
+	.  reduce 138
+
+
+state 108
+	operador : '<' .  (139)
+
+	.  reduce 139
+
+
+state 109
+	lambda_error : error tipo . IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (132)
+
+	IDENTIFICADOR  shift 166
+	.  error
+
+
+state 110
+	condicion : error operador . expresion  (137)
+
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	expresion  goto 167
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 111
+	llamada_funcion : IDENTIFICADOR '(' . lista_argumentos ')'  (110)
+
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	expresion  goto 168
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	lista_argumentos  goto 169
+	argumento  goto 170
+	error_argumento  goto 171
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 112
+	error_trunc : TRUNC ';' .  (123)
+
+	.  reduce 123
+
+
+state 113
+	trunc : TRUNC '(' . expresion ')'  (117)
+	trunc : TRUNC '(' . expresion error  (118)
+	trunc : TRUNC '(' . ')'  (119)
+	trunc : TRUNC '(' . error ')'  (121)
+	lambda_expr : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (124)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento error  (126)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' argumento ')'  (127)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '(' argumento ')'  (128)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' lista_sentencias '}' '(' argumento ')'  (129)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' '{' '}' '(' argumento ')'  (130)
+	lambda_error : '(' . tipo IDENTIFICADOR '{' lista_sentencias '}' '(' argumento ')'  (131)
+	lambda_error : '(' . tipo ')' '{' lista_sentencias '}' '(' argumento ')'  (133)
+	lambda_error : '(' . error IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (134)
+
+	error  shift 172
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	INT  shift 10
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	')'  shift 173
+	.  error
+
+	tipo  goto 117
+	prefijado  goto 47
+	expresion  goto 174
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 114
+	expresion : expresion . '+' termino  (88)
+	expresion : expresion . '-' termino  (89)
+	trunc : TRUNC expresion . ')'  (120)
+
+	'+'  shift 120
+	'-'  shift 121
+	')'  shift 175
+	.  error
+
+
+state 115
+	factor : '-' constante .  (105)
+
+	.  reduce 105
+
+
+state 116
+	expresion : error . '-' termino  (90)
+	expresion : error . '+' termino  (91)
+	termino : error . '*' factor  (98)
+	termino : error . '/' factor  (99)
+	lambda_error : error . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (132)
+	lambda_error : '(' error . IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (134)
+	condicion : error . operador expresion  (137)
+
+	IDENTIFICADOR  shift 176
+	IGUAL  shift 99
+	DISTINTO  shift 100
+	MAYOR_IGUAL  shift 101
+	MENOR_IGUAL  shift 102
+	INT  shift 10
+	'+'  shift 103
+	'-'  shift 104
+	'*'  shift 105
+	'/'  shift 106
+	'>'  shift 107
+	'<'  shift 108
+	.  error
+
+	tipo  goto 109
+	operador  goto 110
+
+
+state 117
+	lambda_expr : '(' tipo . IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (124)
+	lambda_error : '(' tipo . IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento error  (126)
+	lambda_error : '(' tipo . IDENTIFICADOR ')' '{' lista_sentencias '}' argumento ')'  (127)
+	lambda_error : '(' tipo . IDENTIFICADOR ')' '{' lista_sentencias '(' argumento ')'  (128)
+	lambda_error : '(' tipo . IDENTIFICADOR ')' lista_sentencias '}' '(' argumento ')'  (129)
+	lambda_error : '(' tipo . IDENTIFICADOR ')' '{' '}' '(' argumento ')'  (130)
+	lambda_error : '(' tipo . IDENTIFICADOR '{' lista_sentencias '}' '(' argumento ')'  (131)
+	lambda_error : '(' tipo . ')' '{' lista_sentencias '}' '(' argumento ')'  (133)
+
+	IDENTIFICADOR  shift 177
+	')'  shift 178
+	.  error
+
+
+state 118
+	bloque_condicion_if : '(' condicion . ')'  (61)
+	bloque_condicion_if : '(' condicion .  (63)
+
+	')'  shift 179
+	IDENTIFICADOR  reduce 63
+	FOR  reduce 63
+	IF  reduce 63
+	PRINT  reduce 63
+	RETURN  reduce 63
+	INT  reduce 63
+	'{'  reduce 63
+
+
+state 119
+	condicion : expresion error . expresion  (136)
+
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	expresion  goto 180
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 120
+	expresion : expresion '+' . termino  (88)
+
+	error  shift 159
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'-'  shift 160
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	constante  goto 49
+	termino  goto 181
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 121
+	expresion : expresion '-' . termino  (89)
+
+	error  shift 159
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'-'  shift 160
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	constante  goto 49
+	termino  goto 182
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 122
+	condicion : expresion operador . expresion  (135)
+
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	expresion  goto 183
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 123
+	seleccion : IF bloque_condicion_if bloque . ELSE bloque ENDIF ';'  (56)
+	seleccion : IF bloque_condicion_if bloque . ENDIF ';'  (57)
+	seleccion : IF bloque_condicion_if bloque . ELSE bloque ENDIF error  (58)
+	seleccion : IF bloque_condicion_if bloque . ENDIF error  (59)
+	seleccion_error : IF bloque_condicion_if bloque . ELSE bloque ';'  (64)
+	seleccion_error : IF bloque_condicion_if bloque . ';'  (65)
+
+	ELSE  shift 184
+	ENDIF  shift 185
+	';'  shift 186
+	.  error
+
+
+state 124
+	bloque_condicion_if : condicion ')' .  (62)
+
+	.  reduce 62
+
+
+state 125
+	termino : termino '*' . factor  (96)
+
+	error  shift 163
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'-'  shift 160
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	constante  goto 49
+	factor  goto 187
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 126
+	termino : termino '/' . factor  (97)
+
+	error  shift 163
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'-'  shift 160
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	constante  goto 49
+	factor  goto 188
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 127
+	impresion : PRINT '(' CADENA . ')' ';'  (79)
+	impresion : PRINT '(' CADENA . ')' error  (81)
+
+	')'  shift 189
+	.  error
+
+
+state 128
+	error_impresion : PRINT '(' ')' . ';'  (84)
+
+	';'  shift 190
+	.  error
+
+
+state 129
+	impresion : PRINT '(' expresion . ')' ';'  (80)
+	impresion : PRINT '(' expresion . ')' error  (82)
+	expresion : expresion . '+' termino  (88)
+	expresion : expresion . '-' termino  (89)
+
+	'+'  shift 120
+	'-'  shift 121
+	')'  shift 191
+	.  error
+
+
+state 130
+	retorno : RETURN '(' expresion . ')' ';'  (85)
+	retorno : RETURN '(' expresion . ')' error  (86)
+	expresion : expresion . '+' termino  (88)
+	expresion : expresion . '-' termino  (89)
+
+	'+'  shift 120
+	'-'  shift 121
+	')'  shift 192
+	.  error
+
+
+state 131
+	programa : IDENTIFICADOR '{' lista_sentencias '}' .  (1)
+
+	.  reduce 1
+
+
+state 132
+	var : IDENTIFICADOR ASIGN_DOBLE . expresion  (22)
+
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	expresion  goto 193
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 133
+	funcion : tipo IDENTIFICADOR '(' . lista_parametros ')' '{' lista_sentencias '}'  (24)
+	funcion : tipo IDENTIFICADOR '(' . lista_parametros error '{' lista_sentencias '}'  (25)
+	funcion : tipo IDENTIFICADOR '(' . lista_parametros ')' error lista_sentencias '}'  (26)
+	funcion : tipo IDENTIFICADOR '(' . lista_parametros ')' '{' lista_sentencias error  (27)
+
+	IDENTIFICADOR  shift 83
+	LAMBDA  shift 84
+	CR  shift 85
+	INT  shift 10
+	.  error
+
+	tipo  goto 86
+	lista_parametros  goto 194
+	parametro  goto 88
+	parametro_error  goto 89
+	parametro_sin_tipo  goto 90
+
+
+state 134
+	error_funcion : tipo '(' lista_parametros . ')' '{' lista_sentencias '}'  (29)
+	lista_parametros : lista_parametros . ',' parametro  (32)
+
+	','  shift 148
+	')'  shift 195
+	.  error
+
+
+state 135
+	declarativa : tipo lista_variables error .  (14)
+
+	.  reduce 14
+
+
+state 136
+	declarativa : tipo lista_variables ';' .  (12)
+
+	.  reduce 12
+
+
+state 137
+	lista_variables : lista_variables ',' var .  (18)
+
+	.  reduce 18
+
+
+state 138
+	asignacion : lista_variables '=' lista_constantes . ';'  (52)
+	asignacion : lista_variables '=' lista_constantes . error  (53)
+	lista_constantes : lista_constantes . ',' constante  (55)
+
+	error  shift 196
+	';'  shift 197
+	','  shift 198
+	.  error
+
+
+state 139
+	lista_constantes : constante .  (54)
+
+	.  reduce 54
+
+
+state 140
+	asignacion : prefijado ASIGN_DOBLE expresion . ';'  (50)
+	asignacion : prefijado ASIGN_DOBLE expresion . error  (51)
+	expresion : expresion . '+' termino  (88)
+	expresion : expresion . '-' termino  (89)
+
+	error  shift 199
+	'+'  shift 120
+	'-'  shift 121
+	';'  shift 200
+	.  error
+
+
+state 141
+	lambda_error : '(' error . IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (134)
+
+	IDENTIFICADOR  shift 176
+	.  error
+
+
+state 142
+	asignacion : IDENTIFICADOR ASIGN_DOBLE expresion error .  (49)
+
+	.  reduce 49
+
+
+state 143
+	asignacion : IDENTIFICADOR ASIGN_DOBLE expresion ';' .  (48)
+
+	.  reduce 48
+
+
+state 144
+	parametro_sin_tipo : IDENTIFICADOR '(' .  (42)
+
+	.  reduce 42
+
+
+state 145
+	parametro : LAMBDA IDENTIFICADOR .  (35)
+
+	.  reduce 35
+
+
+state 146
+	parametro : CR tipo . IDENTIFICADOR  (34)
+	parametro_error : CR tipo .  (39)
+
+	IDENTIFICADOR  shift 201
+	error  reduce 39
+	','  reduce 39
+	')'  reduce 39
+
+
+state 147
+	parametro : tipo IDENTIFICADOR .  (33)
+
+	.  reduce 33
+
+
+state 148
+	lista_parametros : lista_parametros ',' . parametro  (32)
+
+	IDENTIFICADOR  shift 83
+	LAMBDA  shift 84
+	CR  shift 85
+	INT  shift 10
+	.  error
+
+	tipo  goto 86
+	parametro  goto 202
+	parametro_error  goto 89
+	parametro_sin_tipo  goto 90
+
+
+state 149
+	error_funcion : IDENTIFICADOR '(' lista_parametros ')' . '{' lista_sentencias '}'  (30)
+
+	'{'  shift 203
+	.  error
+
+
+state 150
+	encabezado_for : IDENTIFICADOR FROM constante . TO constante  (69)
+	encabezado_for : IDENTIFICADOR FROM constante . TO constante ')'  (71)
+
+	TO  shift 204
+	.  error
+
+
+state 151
+	error_encabezado_for : '(' error ')' .  (78)
+
+	.  reduce 78
+
+
+state 152
+	encabezado_for : '(' IDENTIFICADOR FROM . constante TO constante ')'  (68)
+	encabezado_for : '(' IDENTIFICADOR FROM . constante TO constante  (70)
+	error_encabezado_for : '(' IDENTIFICADOR FROM . TO constante ')'  (75)
+	error_encabezado_for : '(' IDENTIFICADOR FROM . constante constante ')'  (76)
+	error_encabezado_for : '(' IDENTIFICADOR FROM . constante TO ')'  (77)
+
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TO  shift 205
+	.  error
+
+	constante  goto 206
+
+
+state 153
+	error_encabezado_for : '(' IDENTIFICADOR constante . TO constante ')'  (74)
+
+	TO  shift 207
+	.  error
+
+
+state 154
+	error_encabezado_for : '(' FROM constante . TO constante ')'  (73)
+
+	TO  shift 208
+	.  error
+
+
+state 155
+	error_bloque : '{' '}' .  (147)
+
+	.  reduce 147
+
+
+state 156
+	lista_sentencias : lista_sentencias . sentencia  (8)
+	bloque : '{' lista_sentencias . '}'  (145)
+
+	IDENTIFICADOR  shift 5
+	FOR  shift 6
+	IF  shift 7
+	PRINT  shift 8
+	RETURN  shift 9
+	INT  shift 10
+	'}'  shift 209
+	.  error
+
+	sentencia  goto 66
+	declarativa  goto 14
+	ejecutable  goto 15
+	tipo  goto 16
+	lista_variables  goto 17
+	funcion  goto 18
+	var  goto 19
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
+
+
+state 157
+	iteracion : FOR encabezado_for bloque error .  (67)
+
+	.  reduce 67
+
+
+state 158
+	iteracion : FOR encabezado_for bloque ';' .  (66)
+
+	.  reduce 66
+
+
+state 159
+	termino : error . '*' factor  (98)
+	termino : error . '/' factor  (99)
+	lambda_error : error . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (132)
+
+	INT  shift 10
+	'*'  shift 105
+	'/'  shift 106
+	.  error
+
+	tipo  goto 109
+
+
+state 160
+	factor : '-' . constante  (105)
+
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	.  error
+
+	constante  goto 115
+
+
+state 161
+	expresion : error '+' termino .  (91)
+	termino : termino . '*' factor  (96)
+	termino : termino . '/' factor  (97)
+
+	'*'  shift 125
+	'/'  shift 126
+	error  reduce 91
+	IDENTIFICADOR  reduce 91
+	FOR  reduce 91
+	IGUAL  reduce 91
+	DISTINTO  reduce 91
+	MAYOR_IGUAL  reduce 91
+	MENOR_IGUAL  reduce 91
+	FLECHA  reduce 91
+	IF  reduce 91
+	PRINT  reduce 91
+	RETURN  reduce 91
+	INT  reduce 91
+	'+'  reduce 91
+	'-'  reduce 91
+	'>'  reduce 91
+	'<'  reduce 91
+	'{'  reduce 91
+	';'  reduce 91
+	','  reduce 91
+	')'  reduce 91
+	'='  reduce 91
+
+
+state 162
+	expresion : error '-' termino .  (90)
+	termino : termino . '*' factor  (96)
+	termino : termino . '/' factor  (97)
+
+	'*'  shift 125
+	'/'  shift 126
 	error  reduce 90
 	IDENTIFICADOR  reduce 90
 	FOR  reduce 90
@@ -659,8 +2422,6 @@ state 36
 	INT  reduce 90
 	'+'  reduce 90
 	'-'  reduce 90
-	'*'  reduce 90
-	'/'  reduce 90
 	'>'  reduce 90
 	'<'  reduce 90
 	'{'  reduce 90
@@ -670,1177 +2431,262 @@ state 36
 	'='  reduce 90
 
 
-state 37
-	constante : ENTERO_I .  (116)
-
-	.  reduce 116
-
-
-state 38
-	constante : FLOAT_F .  (117)
-
-	.  reduce 117
-
-
-state 39
-	factor : TRUNC . '(' expresion ')'  (95)
-
-	'('  shift 78
-	.  error
-
-
-state 40
-	factor : '-' . constante  (92)
-
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	.  error
-
-	constante  goto 79
-
-
-state 41
-	bloque_condicion_if : '(' . condicion ')'  (61)
-	bloque_condicion_if : '(' . condicion  (63)
-	lambda_expr : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (104)
-
-	IDENTIFICADOR  shift 36
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	TRUNC  shift 39
-	INT  shift 10
-	'-'  shift 40
-	'('  shift 67
-	.  error
-
-	tipo  goto 80
-	prefijado  goto 42
-	expresion  goto 43
-	constante  goto 44
-	condicion  goto 81
-	termino  goto 47
-	factor  goto 48
-	llamada_funcion  goto 49
-	lambda_expr  goto 50
-
-
-state 42
-	factor : prefijado .  (94)
-
-	.  reduce 94
-
-
-state 43
-	expresion : expresion . '+' termino  (85)
-	expresion : expresion . '-' termino  (86)
-	condicion : expresion . operador expresion  (105)
-
-	IGUAL  shift 82
-	DISTINTO  shift 83
-	MAYOR_IGUAL  shift 84
-	MENOR_IGUAL  shift 85
-	'+'  shift 86
-	'-'  shift 87
-	'>'  shift 88
-	'<'  shift 89
-	.  error
-
-	operador  goto 90
-
-
-state 44
-	factor : constante .  (91)
-
-	.  reduce 91
-
-
-state 45
-	seleccion : IF bloque_condicion_if . bloque ELSE bloque ENDIF ';'  (56)
-	seleccion : IF bloque_condicion_if . bloque ENDIF ';'  (57)
-	seleccion : IF bloque_condicion_if . bloque ELSE bloque ENDIF error  (58)
-	seleccion : IF bloque_condicion_if . bloque ENDIF error  (59)
-	seleccion_error : IF bloque_condicion_if . bloque ELSE bloque ';'  (64)
-	seleccion_error : IF bloque_condicion_if . bloque ';'  (65)
-
-	IDENTIFICADOR  shift 5
-	FOR  shift 6
-	IF  shift 7
-	PRINT  shift 8
-	RETURN  shift 9
-	INT  shift 10
-	'{'  shift 73
-	.  error
-
-	sentencia  goto 74
-	declarativa  goto 14
-	ejecutable  goto 15
-	tipo  goto 16
-	lista_variables  goto 17
-	funcion  goto 18
-	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	bloque  goto 91
-	seleccion_error  goto 28
-	error_impresion  goto 29
-	error_bloque  goto 76
-
-
-state 46
-	bloque_condicion_if : condicion . ')'  (62)
-
-	')'  shift 92
-	.  error
-
-
-state 47
-	expresion : termino .  (84)
-	termino : termino . '*' factor  (88)
-	termino : termino . '/' factor  (89)
-
-	'*'  shift 93
-	'/'  shift 94
-	error  reduce 84
-	IDENTIFICADOR  reduce 84
-	FOR  reduce 84
-	IGUAL  reduce 84
-	DISTINTO  reduce 84
-	MAYOR_IGUAL  reduce 84
-	MENOR_IGUAL  reduce 84
-	FLECHA  reduce 84
-	IF  reduce 84
-	PRINT  reduce 84
-	RETURN  reduce 84
-	INT  reduce 84
-	'+'  reduce 84
-	'-'  reduce 84
-	'>'  reduce 84
-	'<'  reduce 84
-	'{'  reduce 84
-	';'  reduce 84
-	','  reduce 84
-	')'  reduce 84
-	'='  reduce 84
-
-
-state 48
-	termino : factor .  (87)
-
-	.  reduce 87
-
-
-state 49
-	factor : llamada_funcion .  (93)
-
-	.  reduce 93
-
-
-state 50
-	factor : lambda_expr .  (96)
-
-	.  reduce 96
-
-
-state 51
-	impresion : PRINT '(' . CADENA ')' ';'  (76)
-	impresion : PRINT '(' . expresion ')' ';'  (77)
-	impresion : PRINT '(' . CADENA ')' error  (78)
-	impresion : PRINT '(' . expresion ')' error  (79)
-	error_impresion : PRINT '(' . ')' ';'  (81)
-
-	IDENTIFICADOR  shift 36
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	CADENA  shift 95
-	TRUNC  shift 39
-	'-'  shift 40
-	'('  shift 67
-	')'  shift 96
-	.  error
-
-	prefijado  goto 42
-	expresion  goto 97
-	constante  goto 44
-	termino  goto 47
-	factor  goto 48
-	llamada_funcion  goto 49
-	lambda_expr  goto 50
-
-
-state 52
-	retorno : RETURN '(' . expresion ')' ';'  (82)
-	retorno : RETURN '(' . expresion ')' error  (83)
-
-	IDENTIFICADOR  shift 36
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	TRUNC  shift 39
-	'-'  shift 40
-	'('  shift 67
-	.  error
-
-	prefijado  goto 42
-	expresion  goto 98
-	constante  goto 44
-	termino  goto 47
-	factor  goto 48
-	llamada_funcion  goto 49
-	lambda_expr  goto 50
-
-
-state 53
-	programa : IDENTIFICADOR '{' '}' .  (2)
-
-	.  reduce 2
-
-
-state 54
-	programa : IDENTIFICADOR '{' lista_sentencias . '}'  (1)
-	error_programa : IDENTIFICADOR '{' lista_sentencias .  (6)
-	lista_sentencias : lista_sentencias . sentencia  (8)
-
-	IDENTIFICADOR  shift 5
-	FOR  shift 6
-	IF  shift 7
-	PRINT  shift 8
-	RETURN  shift 9
-	INT  shift 10
-	'}'  shift 99
-	$end  reduce 6
-
-	sentencia  goto 56
-	declarativa  goto 14
-	ejecutable  goto 15
-	tipo  goto 16
-	lista_variables  goto 17
-	funcion  goto 18
-	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
-
-
-state 55
-	error_programa : IDENTIFICADOR lista_sentencias '}' .  (5)
-
-	.  reduce 5
-
-
-state 56
-	lista_sentencias : lista_sentencias sentencia .  (8)
-
-	.  reduce 8
-
-
-state 57
-	var : IDENTIFICADOR .  (20)
-	var : IDENTIFICADOR . ASIGN_DOBLE expresion  (22)
-	prefijado : IDENTIFICADOR . '.' IDENTIFICADOR  (23)
-	funcion : tipo IDENTIFICADOR . '(' lista_parametros ')' '{' lista_sentencias '}' ';'  (24)
-	funcion : tipo IDENTIFICADOR . '(' lista_parametros ')' '{' lista_sentencias '}' error  (25)
-	funcion : tipo IDENTIFICADOR . '(' lista_parametros error '{' lista_sentencias '}' ';'  (26)
-	funcion : tipo IDENTIFICADOR . '(' lista_parametros ')' error lista_sentencias '}' ';'  (27)
-	funcion : tipo IDENTIFICADOR . '(' lista_parametros ')' '{' lista_sentencias error ';'  (28)
-
-	ASIGN_DOBLE  shift 100
-	'.'  shift 32
-	'('  shift 101
-	error  reduce 20
-	IDENTIFICADOR  reduce 20
-	';'  reduce 20
-	','  reduce 20
-
-
-state 58
-	error_funcion : tipo '(' . lista_parametros ')' '{' lista_sentencias '}' ';'  (30)
-
-	IDENTIFICADOR  shift 102
-	LAMBDA  shift 103
-	CR  shift 104
-	INT  shift 10
-	.  error
-
-	tipo  goto 105
-	lista_parametros  goto 106
-	parametro  goto 107
-	parametro_error  goto 108
-	parametro_sin_tipo  goto 109
-
-
-state 59
-	declarativa : tipo lista_variables . ';'  (12)
-	declarativa : tipo lista_variables . error  (14)
-	lista_variables : lista_variables . ',' var  (17)
-	errorlista_variables : lista_variables . var  (19)
-
-	error  shift 110
-	IDENTIFICADOR  shift 61
-	';'  shift 111
-	','  shift 62
-	.  error
-
-	var  goto 64
-	prefijado  goto 60
-
-
-state 60
-	var : prefijado .  (21)
-
-	.  reduce 21
-
-
-state 61
-	var : IDENTIFICADOR .  (20)
-	var : IDENTIFICADOR . ASIGN_DOBLE expresion  (22)
-	prefijado : IDENTIFICADOR . '.' IDENTIFICADOR  (23)
-
-	ASIGN_DOBLE  shift 100
-	'.'  shift 32
-	error  reduce 20
-	IDENTIFICADOR  reduce 20
-	';'  reduce 20
-	','  reduce 20
-	'='  reduce 20
-
-
-state 62
-	lista_variables : lista_variables ',' . var  (17)
-
-	IDENTIFICADOR  shift 61
-	.  error
-
-	var  goto 112
-	prefijado  goto 60
-
-
-state 63
-	asignacion : lista_variables '=' . lista_constantes ';'  (52)
-	asignacion : lista_variables '=' . lista_constantes error  (53)
-
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	.  error
-
-	lista_constantes  goto 113
-	constante  goto 114
-
-
-state 64
-	errorlista_variables : lista_variables var .  (19)
-
-	.  reduce 19
-
-
-state 65
-	asignacion : prefijado ASIGN_DOBLE . expresion ';'  (50)
-	asignacion : prefijado ASIGN_DOBLE . expresion error  (51)
-
-	IDENTIFICADOR  shift 36
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	TRUNC  shift 39
-	'-'  shift 40
-	'('  shift 67
-	.  error
-
-	prefijado  goto 42
-	expresion  goto 115
-	constante  goto 44
-	termino  goto 47
-	factor  goto 48
-	llamada_funcion  goto 49
-	lambda_expr  goto 50
-
-
-state 66
-	error_programa : '{' lista_sentencias '}' .  (4)
-
-	.  reduce 4
-
-
-state 67
-	lambda_expr : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (104)
+state 163
+	lambda_error : error . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (132)
 
 	INT  shift 10
 	.  error
 
-	tipo  goto 80
+	tipo  goto 109
 
 
-state 68
-	var : IDENTIFICADOR ASIGN_DOBLE expresion .  (22)
-	asignacion : IDENTIFICADOR ASIGN_DOBLE expresion . ';'  (48)
-	asignacion : IDENTIFICADOR ASIGN_DOBLE expresion . error  (49)
-	expresion : expresion . '+' termino  (85)
-	expresion : expresion . '-' termino  (86)
-
-	error  shift 116
-	'+'  shift 86
-	'-'  shift 87
-	';'  shift 117
-	IDENTIFICADOR  reduce 22
-	','  reduce 22
-	'='  reduce 22
-
-
-state 69
-	prefijado : IDENTIFICADOR '.' IDENTIFICADOR .  (23)
-
-	.  reduce 23
-
-
-state 70
-	error_encabezado_for : '(' error . ')'  (75)
-
-	')'  shift 118
-	.  error
-
-
-state 71
-	encabezado_for : '(' IDENTIFICADOR . FROM constante TO constante ')'  (68)
-	error_encabezado_for : '(' IDENTIFICADOR . constante TO constante ')'  (71)
-	error_encabezado_for : '(' IDENTIFICADOR . FROM TO constante ')'  (72)
-	error_encabezado_for : '(' IDENTIFICADOR . FROM constante constante ')'  (73)
-	error_encabezado_for : '(' IDENTIFICADOR . FROM constante TO ')'  (74)
-
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	FROM  shift 119
-	.  error
-
-	constante  goto 120
-
-
-state 72
-	error_encabezado_for : '(' FROM . constante TO constante ')'  (70)
-
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	.  error
-
-	constante  goto 121
-
-
-state 73
-	bloque : '{' . lista_sentencias '}'  (113)
-	error_bloque : '{' . '}'  (115)
-
-	IDENTIFICADOR  shift 5
-	FOR  shift 6
-	IF  shift 7
-	PRINT  shift 8
-	RETURN  shift 9
-	INT  shift 10
-	'}'  shift 122
-	.  error
-
-	lista_sentencias  goto 123
-	sentencia  goto 13
-	declarativa  goto 14
-	ejecutable  goto 15
-	tipo  goto 16
-	lista_variables  goto 17
-	funcion  goto 18
-	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
-
-
-state 74
-	bloque : sentencia .  (112)
-
-	.  reduce 112
-
-
-state 75
-	iteracion : FOR encabezado_for bloque . ';'  (66)
-	iteracion : FOR encabezado_for bloque . error  (67)
-
-	error  shift 124
-	';'  shift 125
-	.  error
-
-
-state 76
-	bloque : error_bloque .  (114)
-
-	.  reduce 114
-
-
-state 77
-	llamada_funcion : IDENTIFICADOR '(' . lista_argumentos ')'  (97)
-
-	IDENTIFICADOR  shift 36
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	TRUNC  shift 39
-	'-'  shift 40
-	'('  shift 67
-	.  error
-
-	prefijado  goto 42
-	expresion  goto 126
-	constante  goto 44
-	termino  goto 47
-	factor  goto 48
-	llamada_funcion  goto 49
-	lambda_expr  goto 50
-	lista_argumentos  goto 127
-	argumento  goto 128
-	error_argumento  goto 129
-
-
-state 78
-	factor : TRUNC '(' . expresion ')'  (95)
-
-	IDENTIFICADOR  shift 36
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	TRUNC  shift 39
-	'-'  shift 40
-	'('  shift 67
-	.  error
-
-	prefijado  goto 42
-	expresion  goto 130
-	constante  goto 44
-	termino  goto 47
-	factor  goto 48
-	llamada_funcion  goto 49
-	lambda_expr  goto 50
-
-
-state 79
-	factor : '-' constante .  (92)
-
-	.  reduce 92
-
-
-state 80
-	lambda_expr : '(' tipo . IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (104)
-
-	IDENTIFICADOR  shift 131
-	.  error
-
-
-state 81
-	bloque_condicion_if : '(' condicion . ')'  (61)
-	bloque_condicion_if : '(' condicion .  (63)
-
-	')'  shift 132
-	IDENTIFICADOR  reduce 63
-	FOR  reduce 63
-	IF  reduce 63
-	PRINT  reduce 63
-	RETURN  reduce 63
-	INT  reduce 63
-	'{'  reduce 63
-
-
-state 82
-	operador : IGUAL .  (108)
-
-	.  reduce 108
-
-
-state 83
-	operador : DISTINTO .  (109)
-
-	.  reduce 109
-
-
-state 84
-	operador : MAYOR_IGUAL .  (110)
-
-	.  reduce 110
-
-
-state 85
-	operador : MENOR_IGUAL .  (111)
-
-	.  reduce 111
-
-
-state 86
-	expresion : expresion '+' . termino  (85)
-
-	IDENTIFICADOR  shift 36
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	TRUNC  shift 39
-	'-'  shift 40
-	'('  shift 67
-	.  error
-
-	prefijado  goto 42
-	constante  goto 44
-	termino  goto 133
-	factor  goto 48
-	llamada_funcion  goto 49
-	lambda_expr  goto 50
-
-
-state 87
-	expresion : expresion '-' . termino  (86)
-
-	IDENTIFICADOR  shift 36
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	TRUNC  shift 39
-	'-'  shift 40
-	'('  shift 67
-	.  error
-
-	prefijado  goto 42
-	constante  goto 44
-	termino  goto 134
-	factor  goto 48
-	llamada_funcion  goto 49
-	lambda_expr  goto 50
-
-
-state 88
-	operador : '>' .  (106)
-
-	.  reduce 106
-
-
-state 89
-	operador : '<' .  (107)
-
-	.  reduce 107
-
-
-state 90
-	condicion : expresion operador . expresion  (105)
-
-	IDENTIFICADOR  shift 36
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	TRUNC  shift 39
-	'-'  shift 40
-	'('  shift 67
-	.  error
-
-	prefijado  goto 42
-	expresion  goto 135
-	constante  goto 44
-	termino  goto 47
-	factor  goto 48
-	llamada_funcion  goto 49
-	lambda_expr  goto 50
-
-
-state 91
-	seleccion : IF bloque_condicion_if bloque . ELSE bloque ENDIF ';'  (56)
-	seleccion : IF bloque_condicion_if bloque . ENDIF ';'  (57)
-	seleccion : IF bloque_condicion_if bloque . ELSE bloque ENDIF error  (58)
-	seleccion : IF bloque_condicion_if bloque . ENDIF error  (59)
-	seleccion_error : IF bloque_condicion_if bloque . ELSE bloque ';'  (64)
-	seleccion_error : IF bloque_condicion_if bloque . ';'  (65)
-
-	ELSE  shift 136
-	ENDIF  shift 137
-	';'  shift 138
-	.  error
-
-
-state 92
-	bloque_condicion_if : condicion ')' .  (62)
-
-	.  reduce 62
-
-
-state 93
-	termino : termino '*' . factor  (88)
-
-	IDENTIFICADOR  shift 36
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	TRUNC  shift 39
-	'-'  shift 40
-	'('  shift 67
-	.  error
-
-	prefijado  goto 42
-	constante  goto 44
-	factor  goto 139
-	llamada_funcion  goto 49
-	lambda_expr  goto 50
-
-
-state 94
-	termino : termino '/' . factor  (89)
-
-	IDENTIFICADOR  shift 36
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	TRUNC  shift 39
-	'-'  shift 40
-	'('  shift 67
-	.  error
-
-	prefijado  goto 42
-	constante  goto 44
-	factor  goto 140
-	llamada_funcion  goto 49
-	lambda_expr  goto 50
-
-
-state 95
-	impresion : PRINT '(' CADENA . ')' ';'  (76)
-	impresion : PRINT '(' CADENA . ')' error  (78)
-
-	')'  shift 141
-	.  error
-
-
-state 96
-	error_impresion : PRINT '(' ')' . ';'  (81)
-
-	';'  shift 142
-	.  error
-
-
-state 97
-	impresion : PRINT '(' expresion . ')' ';'  (77)
-	impresion : PRINT '(' expresion . ')' error  (79)
-	expresion : expresion . '+' termino  (85)
-	expresion : expresion . '-' termino  (86)
-
-	'+'  shift 86
-	'-'  shift 87
-	')'  shift 143
-	.  error
-
-
-state 98
-	retorno : RETURN '(' expresion . ')' ';'  (82)
-	retorno : RETURN '(' expresion . ')' error  (83)
-	expresion : expresion . '+' termino  (85)
-	expresion : expresion . '-' termino  (86)
-
-	'+'  shift 86
-	'-'  shift 87
-	')'  shift 144
-	.  error
-
-
-state 99
-	programa : IDENTIFICADOR '{' lista_sentencias '}' .  (1)
-
-	.  reduce 1
-
-
-state 100
-	var : IDENTIFICADOR ASIGN_DOBLE . expresion  (22)
-
-	IDENTIFICADOR  shift 36
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	TRUNC  shift 39
-	'-'  shift 40
-	'('  shift 67
-	.  error
-
-	prefijado  goto 42
-	expresion  goto 145
-	constante  goto 44
-	termino  goto 47
-	factor  goto 48
-	llamada_funcion  goto 49
-	lambda_expr  goto 50
-
-
-state 101
-	funcion : tipo IDENTIFICADOR '(' . lista_parametros ')' '{' lista_sentencias '}' ';'  (24)
-	funcion : tipo IDENTIFICADOR '(' . lista_parametros ')' '{' lista_sentencias '}' error  (25)
-	funcion : tipo IDENTIFICADOR '(' . lista_parametros error '{' lista_sentencias '}' ';'  (26)
-	funcion : tipo IDENTIFICADOR '(' . lista_parametros ')' error lista_sentencias '}' ';'  (27)
-	funcion : tipo IDENTIFICADOR '(' . lista_parametros ')' '{' lista_sentencias error ';'  (28)
-
-	IDENTIFICADOR  shift 102
-	LAMBDA  shift 103
-	CR  shift 104
-	INT  shift 10
-	.  error
-
-	tipo  goto 105
-	lista_parametros  goto 146
-	parametro  goto 107
-	parametro_error  goto 108
-	parametro_sin_tipo  goto 109
-
-
-state 102
-	parametro_sin_tipo : IDENTIFICADOR .  (41)
-	parametro_sin_tipo : IDENTIFICADOR . '('  (42)
-
-	'('  shift 147
-	error  reduce 41
-	','  reduce 41
-	')'  reduce 41
-
-
-state 103
-	parametro : LAMBDA . IDENTIFICADOR  (35)
-	parametro_error : LAMBDA .  (40)
-
-	IDENTIFICADOR  shift 148
-	error  reduce 40
-	','  reduce 40
-	')'  reduce 40
-
-
-state 104
-	parametro : CR . tipo IDENTIFICADOR  (34)
-	parametro_error : CR . tipo  (39)
-
-	INT  shift 10
-	.  error
-
-	tipo  goto 149
-
-
-state 105
-	parametro : tipo . IDENTIFICADOR  (33)
-	parametro_error : tipo .  (38)
-
-	IDENTIFICADOR  shift 150
-	error  reduce 38
-	','  reduce 38
-	')'  reduce 38
-
-
-state 106
-	error_funcion : tipo '(' lista_parametros . ')' '{' lista_sentencias '}' ';'  (30)
-	lista_parametros : lista_parametros . ',' parametro  (32)
-
-	','  shift 151
-	')'  shift 152
-	.  error
-
-
-state 107
-	lista_parametros : parametro .  (31)
-
-	.  reduce 31
-
-
-state 108
-	parametro : parametro_error .  (36)
-
-	.  reduce 36
-
-
-state 109
-	parametro : parametro_sin_tipo .  (37)
-
-	.  reduce 37
-
-
-state 110
-	declarativa : tipo lista_variables error .  (14)
-
-	.  reduce 14
-
-
-state 111
-	declarativa : tipo lista_variables ';' .  (12)
-
-	.  reduce 12
-
-
-state 112
-	lista_variables : lista_variables ',' var .  (17)
-
-	.  reduce 17
-
-
-state 113
-	asignacion : lista_variables '=' lista_constantes . ';'  (52)
-	asignacion : lista_variables '=' lista_constantes . error  (53)
-	lista_constantes : lista_constantes . ',' constante  (55)
-
-	error  shift 153
-	';'  shift 154
-	','  shift 155
-	.  error
-
-
-state 114
-	lista_constantes : constante .  (54)
-
-	.  reduce 54
-
-
-state 115
-	asignacion : prefijado ASIGN_DOBLE expresion . ';'  (50)
-	asignacion : prefijado ASIGN_DOBLE expresion . error  (51)
-	expresion : expresion . '+' termino  (85)
-	expresion : expresion . '-' termino  (86)
-
-	error  shift 156
-	'+'  shift 86
-	'-'  shift 87
-	';'  shift 157
-	.  error
-
-
-state 116
-	asignacion : IDENTIFICADOR ASIGN_DOBLE expresion error .  (49)
-
-	.  reduce 49
-
-
-state 117
-	asignacion : IDENTIFICADOR ASIGN_DOBLE expresion ';' .  (48)
-
-	.  reduce 48
-
-
-state 118
-	error_encabezado_for : '(' error ')' .  (75)
-
-	.  reduce 75
-
-
-state 119
-	encabezado_for : '(' IDENTIFICADOR FROM . constante TO constante ')'  (68)
-	error_encabezado_for : '(' IDENTIFICADOR FROM . TO constante ')'  (72)
-	error_encabezado_for : '(' IDENTIFICADOR FROM . constante constante ')'  (73)
-	error_encabezado_for : '(' IDENTIFICADOR FROM . constante TO ')'  (74)
-
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	TO  shift 158
-	.  error
-
-	constante  goto 159
-
-
-state 120
-	error_encabezado_for : '(' IDENTIFICADOR constante . TO constante ')'  (71)
-
-	TO  shift 160
-	.  error
-
-
-state 121
-	error_encabezado_for : '(' FROM constante . TO constante ')'  (70)
-
-	TO  shift 161
-	.  error
-
-
-state 122
-	error_bloque : '{' '}' .  (115)
-
-	.  reduce 115
-
-
-state 123
-	lista_sentencias : lista_sentencias . sentencia  (8)
-	bloque : '{' lista_sentencias . '}'  (113)
-
-	IDENTIFICADOR  shift 5
-	FOR  shift 6
-	IF  shift 7
-	PRINT  shift 8
-	RETURN  shift 9
-	INT  shift 10
-	'}'  shift 162
-	.  error
-
-	sentencia  goto 56
-	declarativa  goto 14
-	ejecutable  goto 15
-	tipo  goto 16
-	lista_variables  goto 17
-	funcion  goto 18
-	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
-
-
-state 124
-	iteracion : FOR encabezado_for bloque error .  (67)
-
-	.  reduce 67
-
-
-state 125
-	iteracion : FOR encabezado_for bloque ';' .  (66)
-
-	.  reduce 66
-
-
-state 126
-	expresion : expresion . '+' termino  (85)
-	expresion : expresion . '-' termino  (86)
-	argumento : expresion . FLECHA IDENTIFICADOR  (100)
-	error_argumento : expresion . FLECHA  (102)
-	error_argumento : expresion .  (103)
-
-	FLECHA  shift 163
-	'+'  shift 86
-	'-'  shift 87
-	','  reduce 103
-	')'  reduce 103
-
-
-state 127
-	llamada_funcion : IDENTIFICADOR '(' lista_argumentos . ')'  (97)
-	lista_argumentos : lista_argumentos . ',' argumento  (99)
-
-	','  shift 164
-	')'  shift 165
-	.  error
-
-
-state 128
-	lista_argumentos : argumento .  (98)
+state 164
+	termino : error '*' factor .  (98)
 
 	.  reduce 98
 
 
-state 129
-	argumento : error_argumento .  (101)
+state 165
+	termino : error '/' factor .  (99)
 
-	.  reduce 101
+	.  reduce 99
 
 
-state 130
-	expresion : expresion . '+' termino  (85)
-	expresion : expresion . '-' termino  (86)
-	factor : TRUNC '(' expresion . ')'  (95)
+state 166
+	lambda_error : error tipo IDENTIFICADOR . ')' '{' lista_sentencias '}' '(' argumento ')'  (132)
 
-	'+'  shift 86
-	'-'  shift 87
-	')'  shift 166
+	')'  shift 210
 	.  error
 
 
-state 131
-	lambda_expr : '(' tipo IDENTIFICADOR . ')' '{' lista_sentencias '}' '(' argumento ')'  (104)
+state 167
+	expresion : expresion . '+' termino  (88)
+	expresion : expresion . '-' termino  (89)
+	condicion : error operador expresion .  (137)
 
-	')'  shift 167
+	'+'  shift 120
+	'-'  shift 121
+	IDENTIFICADOR  reduce 137
+	FOR  reduce 137
+	IF  reduce 137
+	PRINT  reduce 137
+	RETURN  reduce 137
+	INT  reduce 137
+	'{'  reduce 137
+	')'  reduce 137
+
+
+state 168
+	expresion : expresion . '+' termino  (88)
+	expresion : expresion . '-' termino  (89)
+	argumento : expresion . FLECHA IDENTIFICADOR  (113)
+	error_argumento : expresion . FLECHA  (115)
+	error_argumento : expresion .  (116)
+
+	FLECHA  shift 211
+	'+'  shift 120
+	'-'  shift 121
+	error  reduce 116
+	','  reduce 116
+	')'  reduce 116
+
+
+state 169
+	llamada_funcion : IDENTIFICADOR '(' lista_argumentos . ')'  (110)
+	lista_argumentos : lista_argumentos . ',' argumento  (112)
+
+	','  shift 212
+	')'  shift 213
 	.  error
 
 
-state 132
+state 170
+	lista_argumentos : argumento .  (111)
+
+	.  reduce 111
+
+
+state 171
+	argumento : error_argumento .  (114)
+
+	.  reduce 114
+
+
+state 172
+	expresion : error . '-' termino  (90)
+	expresion : error . '+' termino  (91)
+	termino : error . '*' factor  (98)
+	termino : error . '/' factor  (99)
+	trunc : TRUNC '(' error . ')'  (121)
+	lambda_error : error . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (132)
+	lambda_error : '(' error . IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (134)
+
+	IDENTIFICADOR  shift 176
+	INT  shift 10
+	'+'  shift 103
+	'-'  shift 104
+	'*'  shift 105
+	'/'  shift 106
+	')'  shift 214
+	.  error
+
+	tipo  goto 109
+
+
+state 173
+	trunc : TRUNC '(' ')' .  (119)
+
+	.  reduce 119
+
+
+state 174
+	expresion : expresion . '+' termino  (88)
+	expresion : expresion . '-' termino  (89)
+	trunc : TRUNC '(' expresion . ')'  (117)
+	trunc : TRUNC '(' expresion . error  (118)
+
+	error  shift 215
+	'+'  shift 120
+	'-'  shift 121
+	')'  shift 216
+	.  error
+
+
+state 175
+	trunc : TRUNC expresion ')' .  (120)
+
+	.  reduce 120
+
+
+state 176
+	lambda_error : '(' error IDENTIFICADOR . ')' '{' lista_sentencias '}' '(' argumento ')'  (134)
+
+	')'  shift 217
+	.  error
+
+
+state 177
+	lambda_expr : '(' tipo IDENTIFICADOR . ')' '{' lista_sentencias '}' '(' argumento ')'  (124)
+	lambda_error : '(' tipo IDENTIFICADOR . ')' '{' lista_sentencias '}' '(' argumento error  (126)
+	lambda_error : '(' tipo IDENTIFICADOR . ')' '{' lista_sentencias '}' argumento ')'  (127)
+	lambda_error : '(' tipo IDENTIFICADOR . ')' '{' lista_sentencias '(' argumento ')'  (128)
+	lambda_error : '(' tipo IDENTIFICADOR . ')' lista_sentencias '}' '(' argumento ')'  (129)
+	lambda_error : '(' tipo IDENTIFICADOR . ')' '{' '}' '(' argumento ')'  (130)
+	lambda_error : '(' tipo IDENTIFICADOR . '{' lista_sentencias '}' '(' argumento ')'  (131)
+
+	'{'  shift 218
+	')'  shift 219
+	.  error
+
+
+state 178
+	lambda_error : '(' tipo ')' . '{' lista_sentencias '}' '(' argumento ')'  (133)
+
+	'{'  shift 220
+	.  error
+
+
+state 179
 	bloque_condicion_if : '(' condicion ')' .  (61)
 
 	.  reduce 61
 
 
-state 133
-	expresion : expresion '+' termino .  (85)
-	termino : termino . '*' factor  (88)
-	termino : termino . '/' factor  (89)
+state 180
+	expresion : expresion . '+' termino  (88)
+	expresion : expresion . '-' termino  (89)
+	condicion : expresion error expresion .  (136)
 
-	'*'  shift 93
-	'/'  shift 94
-	error  reduce 85
-	IDENTIFICADOR  reduce 85
-	FOR  reduce 85
-	IGUAL  reduce 85
-	DISTINTO  reduce 85
-	MAYOR_IGUAL  reduce 85
-	MENOR_IGUAL  reduce 85
-	FLECHA  reduce 85
-	IF  reduce 85
-	PRINT  reduce 85
-	RETURN  reduce 85
-	INT  reduce 85
-	'+'  reduce 85
-	'-'  reduce 85
-	'>'  reduce 85
-	'<'  reduce 85
-	'{'  reduce 85
-	';'  reduce 85
-	','  reduce 85
-	')'  reduce 85
-	'='  reduce 85
+	'+'  shift 120
+	'-'  shift 121
+	IDENTIFICADOR  reduce 136
+	FOR  reduce 136
+	IF  reduce 136
+	PRINT  reduce 136
+	RETURN  reduce 136
+	INT  reduce 136
+	'{'  reduce 136
+	')'  reduce 136
 
 
-state 134
-	expresion : expresion '-' termino .  (86)
-	termino : termino . '*' factor  (88)
-	termino : termino . '/' factor  (89)
+state 181
+	expresion : expresion '+' termino .  (88)
+	termino : termino . '*' factor  (96)
+	termino : termino . '/' factor  (97)
 
-	'*'  shift 93
-	'/'  shift 94
-	error  reduce 86
-	IDENTIFICADOR  reduce 86
-	FOR  reduce 86
-	IGUAL  reduce 86
-	DISTINTO  reduce 86
-	MAYOR_IGUAL  reduce 86
-	MENOR_IGUAL  reduce 86
-	FLECHA  reduce 86
-	IF  reduce 86
-	PRINT  reduce 86
-	RETURN  reduce 86
-	INT  reduce 86
-	'+'  reduce 86
-	'-'  reduce 86
-	'>'  reduce 86
-	'<'  reduce 86
-	'{'  reduce 86
-	';'  reduce 86
-	','  reduce 86
-	')'  reduce 86
-	'='  reduce 86
-
-
-state 135
-	expresion : expresion . '+' termino  (85)
-	expresion : expresion . '-' termino  (86)
-	condicion : expresion operador expresion .  (105)
-
-	'+'  shift 86
-	'-'  shift 87
-	IDENTIFICADOR  reduce 105
-	FOR  reduce 105
-	IF  reduce 105
-	PRINT  reduce 105
-	RETURN  reduce 105
-	INT  reduce 105
-	'{'  reduce 105
-	')'  reduce 105
+	'*'  shift 125
+	'/'  shift 126
+	error  reduce 88
+	IDENTIFICADOR  reduce 88
+	FOR  reduce 88
+	IGUAL  reduce 88
+	DISTINTO  reduce 88
+	MAYOR_IGUAL  reduce 88
+	MENOR_IGUAL  reduce 88
+	FLECHA  reduce 88
+	IF  reduce 88
+	PRINT  reduce 88
+	RETURN  reduce 88
+	INT  reduce 88
+	'+'  reduce 88
+	'-'  reduce 88
+	'>'  reduce 88
+	'<'  reduce 88
+	'{'  reduce 88
+	';'  reduce 88
+	','  reduce 88
+	')'  reduce 88
+	'='  reduce 88
 
 
-state 136
+state 182
+	expresion : expresion '-' termino .  (89)
+	termino : termino . '*' factor  (96)
+	termino : termino . '/' factor  (97)
+
+	'*'  shift 125
+	'/'  shift 126
+	error  reduce 89
+	IDENTIFICADOR  reduce 89
+	FOR  reduce 89
+	IGUAL  reduce 89
+	DISTINTO  reduce 89
+	MAYOR_IGUAL  reduce 89
+	MENOR_IGUAL  reduce 89
+	FLECHA  reduce 89
+	IF  reduce 89
+	PRINT  reduce 89
+	RETURN  reduce 89
+	INT  reduce 89
+	'+'  reduce 89
+	'-'  reduce 89
+	'>'  reduce 89
+	'<'  reduce 89
+	'{'  reduce 89
+	';'  reduce 89
+	','  reduce 89
+	')'  reduce 89
+	'='  reduce 89
+
+
+state 183
+	expresion : expresion . '+' termino  (88)
+	expresion : expresion . '-' termino  (89)
+	condicion : expresion operador expresion .  (135)
+
+	'+'  shift 120
+	'-'  shift 121
+	IDENTIFICADOR  reduce 135
+	FOR  reduce 135
+	IF  reduce 135
+	PRINT  reduce 135
+	RETURN  reduce 135
+	INT  reduce 135
+	'{'  reduce 135
+	')'  reduce 135
+
+
+state 184
 	seleccion : IF bloque_condicion_if bloque ELSE . bloque ENDIF ';'  (56)
 	seleccion : IF bloque_condicion_if bloque ELSE . bloque ENDIF error  (58)
 	seleccion_error : IF bloque_condicion_if bloque ELSE . bloque ';'  (64)
@@ -1851,97 +2697,96 @@ state 136
 	PRINT  shift 8
 	RETURN  shift 9
 	INT  shift 10
-	'{'  shift 73
+	'{'  shift 95
 	.  error
 
-	sentencia  goto 74
+	sentencia  goto 96
 	declarativa  goto 14
 	ejecutable  goto 15
 	tipo  goto 16
 	lista_variables  goto 17
 	funcion  goto 18
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	bloque  goto 168
-	seleccion_error  goto 28
-	error_impresion  goto 29
-	error_bloque  goto 76
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	bloque  goto 221
+	seleccion_error  goto 27
+	error_impresion  goto 28
+	error_bloque  goto 98
 
 
-state 137
+state 185
 	seleccion : IF bloque_condicion_if bloque ENDIF . ';'  (57)
 	seleccion : IF bloque_condicion_if bloque ENDIF . error  (59)
 
-	error  shift 169
-	';'  shift 170
+	error  shift 222
+	';'  shift 223
 	.  error
 
 
-state 138
+state 186
 	seleccion_error : IF bloque_condicion_if bloque ';' .  (65)
 
 	.  reduce 65
 
 
-state 139
-	termino : termino '*' factor .  (88)
+state 187
+	termino : termino '*' factor .  (96)
 
-	.  reduce 88
-
-
-state 140
-	termino : termino '/' factor .  (89)
-
-	.  reduce 89
+	.  reduce 96
 
 
-state 141
-	impresion : PRINT '(' CADENA ')' . ';'  (76)
-	impresion : PRINT '(' CADENA ')' . error  (78)
+state 188
+	termino : termino '/' factor .  (97)
 
-	error  shift 171
-	';'  shift 172
+	.  reduce 97
+
+
+state 189
+	impresion : PRINT '(' CADENA ')' . ';'  (79)
+	impresion : PRINT '(' CADENA ')' . error  (81)
+
+	error  shift 224
+	';'  shift 225
 	.  error
 
 
-state 142
-	error_impresion : PRINT '(' ')' ';' .  (81)
+state 190
+	error_impresion : PRINT '(' ')' ';' .  (84)
 
-	.  reduce 81
+	.  reduce 84
 
 
-state 143
-	impresion : PRINT '(' expresion ')' . ';'  (77)
-	impresion : PRINT '(' expresion ')' . error  (79)
+state 191
+	impresion : PRINT '(' expresion ')' . ';'  (80)
+	impresion : PRINT '(' expresion ')' . error  (82)
 
-	error  shift 173
-	';'  shift 174
+	error  shift 226
+	';'  shift 227
 	.  error
 
 
-state 144
-	retorno : RETURN '(' expresion ')' . ';'  (82)
-	retorno : RETURN '(' expresion ')' . error  (83)
+state 192
+	retorno : RETURN '(' expresion ')' . ';'  (85)
+	retorno : RETURN '(' expresion ')' . error  (86)
 
-	error  shift 175
-	';'  shift 176
+	error  shift 228
+	';'  shift 229
 	.  error
 
 
-state 145
+state 193
 	var : IDENTIFICADOR ASIGN_DOBLE expresion .  (22)
-	expresion : expresion . '+' termino  (85)
-	expresion : expresion . '-' termino  (86)
+	expresion : expresion . '+' termino  (88)
+	expresion : expresion . '-' termino  (89)
 
-	'+'  shift 86
-	'-'  shift 87
+	'+'  shift 120
+	'-'  shift 121
 	error  reduce 22
 	IDENTIFICADOR  reduce 22
 	';'  reduce 22
@@ -1949,293 +2794,74 @@ state 145
 	'='  reduce 22
 
 
-state 146
-	funcion : tipo IDENTIFICADOR '(' lista_parametros . ')' '{' lista_sentencias '}' ';'  (24)
-	funcion : tipo IDENTIFICADOR '(' lista_parametros . ')' '{' lista_sentencias '}' error  (25)
-	funcion : tipo IDENTIFICADOR '(' lista_parametros . error '{' lista_sentencias '}' ';'  (26)
-	funcion : tipo IDENTIFICADOR '(' lista_parametros . ')' error lista_sentencias '}' ';'  (27)
-	funcion : tipo IDENTIFICADOR '(' lista_parametros . ')' '{' lista_sentencias error ';'  (28)
+state 194
+	funcion : tipo IDENTIFICADOR '(' lista_parametros . ')' '{' lista_sentencias '}'  (24)
+	funcion : tipo IDENTIFICADOR '(' lista_parametros . error '{' lista_sentencias '}'  (25)
+	funcion : tipo IDENTIFICADOR '(' lista_parametros . ')' error lista_sentencias '}'  (26)
+	funcion : tipo IDENTIFICADOR '(' lista_parametros . ')' '{' lista_sentencias error  (27)
 	lista_parametros : lista_parametros . ',' parametro  (32)
 
-	error  shift 177
-	','  shift 151
-	')'  shift 178
+	error  shift 230
+	','  shift 148
+	')'  shift 231
 	.  error
 
 
-state 147
-	parametro_sin_tipo : IDENTIFICADOR '(' .  (42)
+state 195
+	error_funcion : tipo '(' lista_parametros ')' . '{' lista_sentencias '}'  (29)
 
-	.  reduce 42
-
-
-state 148
-	parametro : LAMBDA IDENTIFICADOR .  (35)
-
-	.  reduce 35
-
-
-state 149
-	parametro : CR tipo . IDENTIFICADOR  (34)
-	parametro_error : CR tipo .  (39)
-
-	IDENTIFICADOR  shift 179
-	error  reduce 39
-	','  reduce 39
-	')'  reduce 39
-
-
-state 150
-	parametro : tipo IDENTIFICADOR .  (33)
-
-	.  reduce 33
-
-
-state 151
-	lista_parametros : lista_parametros ',' . parametro  (32)
-
-	IDENTIFICADOR  shift 102
-	LAMBDA  shift 103
-	CR  shift 104
-	INT  shift 10
-	.  error
-
-	tipo  goto 105
-	parametro  goto 180
-	parametro_error  goto 108
-	parametro_sin_tipo  goto 109
-
-
-state 152
-	error_funcion : tipo '(' lista_parametros ')' . '{' lista_sentencias '}' ';'  (30)
-
-	'{'  shift 181
+	'{'  shift 232
 	.  error
 
 
-state 153
+state 196
 	asignacion : lista_variables '=' lista_constantes error .  (53)
 
 	.  reduce 53
 
 
-state 154
+state 197
 	asignacion : lista_variables '=' lista_constantes ';' .  (52)
 
 	.  reduce 52
 
 
-state 155
+state 198
 	lista_constantes : lista_constantes ',' . constante  (55)
 
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
 	.  error
 
-	constante  goto 182
+	constante  goto 233
 
 
-state 156
+state 199
 	asignacion : prefijado ASIGN_DOBLE expresion error .  (51)
 
 	.  reduce 51
 
 
-state 157
+state 200
 	asignacion : prefijado ASIGN_DOBLE expresion ';' .  (50)
 
 	.  reduce 50
 
 
-state 158
-	error_encabezado_for : '(' IDENTIFICADOR FROM TO . constante ')'  (72)
-
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	.  error
-
-	constante  goto 183
-
-
-state 159
-	encabezado_for : '(' IDENTIFICADOR FROM constante . TO constante ')'  (68)
-	error_encabezado_for : '(' IDENTIFICADOR FROM constante . constante ')'  (73)
-	error_encabezado_for : '(' IDENTIFICADOR FROM constante . TO ')'  (74)
-
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	TO  shift 184
-	.  error
-
-	constante  goto 185
-
-
-state 160
-	error_encabezado_for : '(' IDENTIFICADOR constante TO . constante ')'  (71)
-
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	.  error
-
-	constante  goto 186
-
-
-state 161
-	error_encabezado_for : '(' FROM constante TO . constante ')'  (70)
-
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	.  error
-
-	constante  goto 187
-
-
-state 162
-	bloque : '{' lista_sentencias '}' .  (113)
-
-	.  reduce 113
-
-
-state 163
-	argumento : expresion FLECHA . IDENTIFICADOR  (100)
-	error_argumento : expresion FLECHA .  (102)
-
-	IDENTIFICADOR  shift 188
-	','  reduce 102
-	')'  reduce 102
-
-
-state 164
-	lista_argumentos : lista_argumentos ',' . argumento  (99)
-
-	IDENTIFICADOR  shift 36
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	TRUNC  shift 39
-	'-'  shift 40
-	'('  shift 67
-	.  error
-
-	prefijado  goto 42
-	expresion  goto 126
-	constante  goto 44
-	termino  goto 47
-	factor  goto 48
-	llamada_funcion  goto 49
-	lambda_expr  goto 50
-	argumento  goto 189
-	error_argumento  goto 129
-
-
-state 165
-	llamada_funcion : IDENTIFICADOR '(' lista_argumentos ')' .  (97)
-
-	.  reduce 97
-
-
-state 166
-	factor : TRUNC '(' expresion ')' .  (95)
-
-	.  reduce 95
-
-
-state 167
-	lambda_expr : '(' tipo IDENTIFICADOR ')' . '{' lista_sentencias '}' '(' argumento ')'  (104)
-
-	'{'  shift 190
-	.  error
-
-
-state 168
-	seleccion : IF bloque_condicion_if bloque ELSE bloque . ENDIF ';'  (56)
-	seleccion : IF bloque_condicion_if bloque ELSE bloque . ENDIF error  (58)
-	seleccion_error : IF bloque_condicion_if bloque ELSE bloque . ';'  (64)
-
-	ENDIF  shift 191
-	';'  shift 192
-	.  error
-
-
-state 169
-	seleccion : IF bloque_condicion_if bloque ENDIF error .  (59)
-
-	.  reduce 59
-
-
-state 170
-	seleccion : IF bloque_condicion_if bloque ENDIF ';' .  (57)
-
-	.  reduce 57
-
-
-state 171
-	impresion : PRINT '(' CADENA ')' error .  (78)
-
-	.  reduce 78
-
-
-state 172
-	impresion : PRINT '(' CADENA ')' ';' .  (76)
-
-	.  reduce 76
-
-
-state 173
-	impresion : PRINT '(' expresion ')' error .  (79)
-
-	.  reduce 79
-
-
-state 174
-	impresion : PRINT '(' expresion ')' ';' .  (77)
-
-	.  reduce 77
-
-
-state 175
-	retorno : RETURN '(' expresion ')' error .  (83)
-
-	.  reduce 83
-
-
-state 176
-	retorno : RETURN '(' expresion ')' ';' .  (82)
-
-	.  reduce 82
-
-
-state 177
-	funcion : tipo IDENTIFICADOR '(' lista_parametros error . '{' lista_sentencias '}' ';'  (26)
-
-	'{'  shift 193
-	.  error
-
-
-state 178
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' . '{' lista_sentencias '}' ';'  (24)
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' . '{' lista_sentencias '}' error  (25)
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' . error lista_sentencias '}' ';'  (27)
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' . '{' lista_sentencias error ';'  (28)
-
-	error  shift 194
-	'{'  shift 195
-	.  error
-
-
-state 179
+state 201
 	parametro : CR tipo IDENTIFICADOR .  (34)
 
 	.  reduce 34
 
 
-state 180
+state 202
 	lista_parametros : lista_parametros ',' parametro .  (32)
 
 	.  reduce 32
 
 
-state 181
-	error_funcion : tipo '(' lista_parametros ')' '{' . lista_sentencias '}' ';'  (30)
+state 203
+	error_funcion : IDENTIFICADOR '(' lista_parametros ')' '{' . lista_sentencias '}'  (30)
 
 	IDENTIFICADOR  shift 5
 	FOR  shift 6
@@ -2245,7 +2871,7 @@ state 181
 	INT  shift 10
 	.  error
 
-	lista_sentencias  goto 196
+	lista_sentencias  goto 234
 	sentencia  goto 13
 	declarativa  goto 14
 	ejecutable  goto 15
@@ -2253,78 +2879,452 @@ state 181
 	lista_variables  goto 17
 	funcion  goto 18
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
 
 
-state 182
+state 204
+	encabezado_for : IDENTIFICADOR FROM constante TO . constante  (69)
+	encabezado_for : IDENTIFICADOR FROM constante TO . constante ')'  (71)
+
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	.  error
+
+	constante  goto 235
+
+
+state 205
+	error_encabezado_for : '(' IDENTIFICADOR FROM TO . constante ')'  (75)
+
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	.  error
+
+	constante  goto 236
+
+
+state 206
+	encabezado_for : '(' IDENTIFICADOR FROM constante . TO constante ')'  (68)
+	encabezado_for : '(' IDENTIFICADOR FROM constante . TO constante  (70)
+	error_encabezado_for : '(' IDENTIFICADOR FROM constante . constante ')'  (76)
+	error_encabezado_for : '(' IDENTIFICADOR FROM constante . TO ')'  (77)
+
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TO  shift 237
+	.  error
+
+	constante  goto 238
+
+
+state 207
+	error_encabezado_for : '(' IDENTIFICADOR constante TO . constante ')'  (74)
+
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	.  error
+
+	constante  goto 239
+
+
+state 208
+	error_encabezado_for : '(' FROM constante TO . constante ')'  (73)
+
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	.  error
+
+	constante  goto 240
+
+
+state 209
+	bloque : '{' lista_sentencias '}' .  (145)
+
+	.  reduce 145
+
+
+state 210
+	lambda_error : error tipo IDENTIFICADOR ')' . '{' lista_sentencias '}' '(' argumento ')'  (132)
+
+	'{'  shift 241
+	.  error
+
+
+state 211
+	argumento : expresion FLECHA . IDENTIFICADOR  (113)
+	error_argumento : expresion FLECHA .  (115)
+
+	IDENTIFICADOR  shift 242
+	error  reduce 115
+	','  reduce 115
+	')'  reduce 115
+
+
+state 212
+	lista_argumentos : lista_argumentos ',' . argumento  (112)
+
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	expresion  goto 168
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	argumento  goto 243
+	error_argumento  goto 171
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 213
+	llamada_funcion : IDENTIFICADOR '(' lista_argumentos ')' .  (110)
+
+	.  reduce 110
+
+
+state 214
+	trunc : TRUNC '(' error ')' .  (121)
+
+	.  reduce 121
+
+
+state 215
+	trunc : TRUNC '(' expresion error .  (118)
+
+	.  reduce 118
+
+
+state 216
+	trunc : TRUNC '(' expresion ')' .  (117)
+
+	.  reduce 117
+
+
+state 217
+	lambda_error : '(' error IDENTIFICADOR ')' . '{' lista_sentencias '}' '(' argumento ')'  (134)
+
+	'{'  shift 244
+	.  error
+
+
+state 218
+	lambda_error : '(' tipo IDENTIFICADOR '{' . lista_sentencias '}' '(' argumento ')'  (131)
+
+	IDENTIFICADOR  shift 5
+	FOR  shift 6
+	IF  shift 7
+	PRINT  shift 8
+	RETURN  shift 9
+	INT  shift 10
+	.  error
+
+	lista_sentencias  goto 245
+	sentencia  goto 13
+	declarativa  goto 14
+	ejecutable  goto 15
+	tipo  goto 16
+	lista_variables  goto 17
+	funcion  goto 18
+	var  goto 19
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
+
+
+state 219
+	lambda_expr : '(' tipo IDENTIFICADOR ')' . '{' lista_sentencias '}' '(' argumento ')'  (124)
+	lambda_error : '(' tipo IDENTIFICADOR ')' . '{' lista_sentencias '}' '(' argumento error  (126)
+	lambda_error : '(' tipo IDENTIFICADOR ')' . '{' lista_sentencias '}' argumento ')'  (127)
+	lambda_error : '(' tipo IDENTIFICADOR ')' . '{' lista_sentencias '(' argumento ')'  (128)
+	lambda_error : '(' tipo IDENTIFICADOR ')' . lista_sentencias '}' '(' argumento ')'  (129)
+	lambda_error : '(' tipo IDENTIFICADOR ')' . '{' '}' '(' argumento ')'  (130)
+
+	IDENTIFICADOR  shift 5
+	FOR  shift 6
+	IF  shift 7
+	PRINT  shift 8
+	RETURN  shift 9
+	INT  shift 10
+	'{'  shift 246
+	.  error
+
+	lista_sentencias  goto 247
+	sentencia  goto 13
+	declarativa  goto 14
+	ejecutable  goto 15
+	tipo  goto 16
+	lista_variables  goto 17
+	funcion  goto 18
+	var  goto 19
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
+
+
+state 220
+	lambda_error : '(' tipo ')' '{' . lista_sentencias '}' '(' argumento ')'  (133)
+
+	IDENTIFICADOR  shift 5
+	FOR  shift 6
+	IF  shift 7
+	PRINT  shift 8
+	RETURN  shift 9
+	INT  shift 10
+	.  error
+
+	lista_sentencias  goto 248
+	sentencia  goto 13
+	declarativa  goto 14
+	ejecutable  goto 15
+	tipo  goto 16
+	lista_variables  goto 17
+	funcion  goto 18
+	var  goto 19
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
+
+
+state 221
+	seleccion : IF bloque_condicion_if bloque ELSE bloque . ENDIF ';'  (56)
+	seleccion : IF bloque_condicion_if bloque ELSE bloque . ENDIF error  (58)
+	seleccion_error : IF bloque_condicion_if bloque ELSE bloque . ';'  (64)
+
+	ENDIF  shift 249
+	';'  shift 250
+	.  error
+
+
+state 222
+	seleccion : IF bloque_condicion_if bloque ENDIF error .  (59)
+
+	.  reduce 59
+
+
+state 223
+	seleccion : IF bloque_condicion_if bloque ENDIF ';' .  (57)
+
+	.  reduce 57
+
+
+state 224
+	impresion : PRINT '(' CADENA ')' error .  (81)
+
+	.  reduce 81
+
+
+state 225
+	impresion : PRINT '(' CADENA ')' ';' .  (79)
+
+	.  reduce 79
+
+
+state 226
+	impresion : PRINT '(' expresion ')' error .  (82)
+
+	.  reduce 82
+
+
+state 227
+	impresion : PRINT '(' expresion ')' ';' .  (80)
+
+	.  reduce 80
+
+
+state 228
+	retorno : RETURN '(' expresion ')' error .  (86)
+
+	.  reduce 86
+
+
+state 229
+	retorno : RETURN '(' expresion ')' ';' .  (85)
+
+	.  reduce 85
+
+
+state 230
+	funcion : tipo IDENTIFICADOR '(' lista_parametros error . '{' lista_sentencias '}'  (25)
+
+	'{'  shift 251
+	.  error
+
+
+state 231
+	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' . '{' lista_sentencias '}'  (24)
+	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' . error lista_sentencias '}'  (26)
+	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' . '{' lista_sentencias error  (27)
+
+	error  shift 252
+	'{'  shift 253
+	.  error
+
+
+state 232
+	error_funcion : tipo '(' lista_parametros ')' '{' . lista_sentencias '}'  (29)
+
+	IDENTIFICADOR  shift 5
+	FOR  shift 6
+	IF  shift 7
+	PRINT  shift 8
+	RETURN  shift 9
+	INT  shift 10
+	.  error
+
+	lista_sentencias  goto 254
+	sentencia  goto 13
+	declarativa  goto 14
+	ejecutable  goto 15
+	tipo  goto 16
+	lista_variables  goto 17
+	funcion  goto 18
+	var  goto 19
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
+
+
+state 233
 	lista_constantes : lista_constantes ',' constante .  (55)
 
 	.  reduce 55
 
 
-state 183
-	error_encabezado_for : '(' IDENTIFICADOR FROM TO constante . ')'  (72)
+state 234
+	lista_sentencias : lista_sentencias . sentencia  (8)
+	error_funcion : IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias . '}'  (30)
 
-	')'  shift 197
+	IDENTIFICADOR  shift 5
+	FOR  shift 6
+	IF  shift 7
+	PRINT  shift 8
+	RETURN  shift 9
+	INT  shift 10
+	'}'  shift 255
+	.  error
+
+	sentencia  goto 66
+	declarativa  goto 14
+	ejecutable  goto 15
+	tipo  goto 16
+	lista_variables  goto 17
+	funcion  goto 18
+	var  goto 19
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
+
+
+state 235
+	encabezado_for : IDENTIFICADOR FROM constante TO constante .  (69)
+	encabezado_for : IDENTIFICADOR FROM constante TO constante . ')'  (71)
+
+	')'  shift 256
+	IDENTIFICADOR  reduce 69
+	FOR  reduce 69
+	IF  reduce 69
+	PRINT  reduce 69
+	RETURN  reduce 69
+	INT  reduce 69
+	'{'  reduce 69
+
+
+state 236
+	error_encabezado_for : '(' IDENTIFICADOR FROM TO constante . ')'  (75)
+
+	')'  shift 257
 	.  error
 
 
-state 184
+state 237
 	encabezado_for : '(' IDENTIFICADOR FROM constante TO . constante ')'  (68)
-	error_encabezado_for : '(' IDENTIFICADOR FROM constante TO . ')'  (74)
+	encabezado_for : '(' IDENTIFICADOR FROM constante TO . constante  (70)
+	error_encabezado_for : '(' IDENTIFICADOR FROM constante TO . ')'  (77)
 
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	')'  shift 198
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	')'  shift 258
 	.  error
 
-	constante  goto 199
+	constante  goto 259
 
 
-state 185
-	error_encabezado_for : '(' IDENTIFICADOR FROM constante constante . ')'  (73)
+state 238
+	error_encabezado_for : '(' IDENTIFICADOR FROM constante constante . ')'  (76)
 
-	')'  shift 200
-	.  error
-
-
-state 186
-	error_encabezado_for : '(' IDENTIFICADOR constante TO constante . ')'  (71)
-
-	')'  shift 201
+	')'  shift 260
 	.  error
 
 
-state 187
-	error_encabezado_for : '(' FROM constante TO constante . ')'  (70)
+state 239
+	error_encabezado_for : '(' IDENTIFICADOR constante TO constante . ')'  (74)
 
-	')'  shift 202
+	')'  shift 261
 	.  error
 
 
-state 188
-	argumento : expresion FLECHA IDENTIFICADOR .  (100)
+state 240
+	error_encabezado_for : '(' FROM constante TO constante . ')'  (73)
 
-	.  reduce 100
-
-
-state 189
-	lista_argumentos : lista_argumentos ',' argumento .  (99)
-
-	.  reduce 99
+	')'  shift 262
+	.  error
 
 
-state 190
-	lambda_expr : '(' tipo IDENTIFICADOR ')' '{' . lista_sentencias '}' '(' argumento ')'  (104)
+state 241
+	lambda_error : error tipo IDENTIFICADOR ')' '{' . lista_sentencias '}' '(' argumento ')'  (132)
 
 	IDENTIFICADOR  shift 5
 	FOR  shift 6
@@ -2334,7 +3334,7 @@ state 190
 	INT  shift 10
 	.  error
 
-	lista_sentencias  goto 203
+	lista_sentencias  goto 263
 	sentencia  goto 13
 	declarativa  goto 14
 	ejecutable  goto 15
@@ -2342,35 +3342,204 @@ state 190
 	lista_variables  goto 17
 	funcion  goto 18
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
 
 
-state 191
+state 242
+	argumento : expresion FLECHA IDENTIFICADOR .  (113)
+
+	.  reduce 113
+
+
+state 243
+	lista_argumentos : lista_argumentos ',' argumento .  (112)
+
+	.  reduce 112
+
+
+state 244
+	lambda_error : '(' error IDENTIFICADOR ')' '{' . lista_sentencias '}' '(' argumento ')'  (134)
+
+	IDENTIFICADOR  shift 5
+	FOR  shift 6
+	IF  shift 7
+	PRINT  shift 8
+	RETURN  shift 9
+	INT  shift 10
+	.  error
+
+	lista_sentencias  goto 264
+	sentencia  goto 13
+	declarativa  goto 14
+	ejecutable  goto 15
+	tipo  goto 16
+	lista_variables  goto 17
+	funcion  goto 18
+	var  goto 19
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
+
+
+state 245
+	lista_sentencias : lista_sentencias . sentencia  (8)
+	lambda_error : '(' tipo IDENTIFICADOR '{' lista_sentencias . '}' '(' argumento ')'  (131)
+
+	IDENTIFICADOR  shift 5
+	FOR  shift 6
+	IF  shift 7
+	PRINT  shift 8
+	RETURN  shift 9
+	INT  shift 10
+	'}'  shift 265
+	.  error
+
+	sentencia  goto 66
+	declarativa  goto 14
+	ejecutable  goto 15
+	tipo  goto 16
+	lista_variables  goto 17
+	funcion  goto 18
+	var  goto 19
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
+
+
+state 246
+	lambda_expr : '(' tipo IDENTIFICADOR ')' '{' . lista_sentencias '}' '(' argumento ')'  (124)
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' . lista_sentencias '}' '(' argumento error  (126)
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' . lista_sentencias '}' argumento ')'  (127)
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' . lista_sentencias '(' argumento ')'  (128)
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' . '}' '(' argumento ')'  (130)
+
+	IDENTIFICADOR  shift 5
+	FOR  shift 6
+	IF  shift 7
+	PRINT  shift 8
+	RETURN  shift 9
+	INT  shift 10
+	'}'  shift 266
+	.  error
+
+	lista_sentencias  goto 267
+	sentencia  goto 13
+	declarativa  goto 14
+	ejecutable  goto 15
+	tipo  goto 16
+	lista_variables  goto 17
+	funcion  goto 18
+	var  goto 19
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
+
+
+state 247
+	lista_sentencias : lista_sentencias . sentencia  (8)
+	lambda_error : '(' tipo IDENTIFICADOR ')' lista_sentencias . '}' '(' argumento ')'  (129)
+
+	IDENTIFICADOR  shift 5
+	FOR  shift 6
+	IF  shift 7
+	PRINT  shift 8
+	RETURN  shift 9
+	INT  shift 10
+	'}'  shift 268
+	.  error
+
+	sentencia  goto 66
+	declarativa  goto 14
+	ejecutable  goto 15
+	tipo  goto 16
+	lista_variables  goto 17
+	funcion  goto 18
+	var  goto 19
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
+
+
+state 248
+	lista_sentencias : lista_sentencias . sentencia  (8)
+	lambda_error : '(' tipo ')' '{' lista_sentencias . '}' '(' argumento ')'  (133)
+
+	IDENTIFICADOR  shift 5
+	FOR  shift 6
+	IF  shift 7
+	PRINT  shift 8
+	RETURN  shift 9
+	INT  shift 10
+	'}'  shift 269
+	.  error
+
+	sentencia  goto 66
+	declarativa  goto 14
+	ejecutable  goto 15
+	tipo  goto 16
+	lista_variables  goto 17
+	funcion  goto 18
+	var  goto 19
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
+
+
+state 249
 	seleccion : IF bloque_condicion_if bloque ELSE bloque ENDIF . ';'  (56)
 	seleccion : IF bloque_condicion_if bloque ELSE bloque ENDIF . error  (58)
 
-	error  shift 204
-	';'  shift 205
+	error  shift 270
+	';'  shift 271
 	.  error
 
 
-state 192
+state 250
 	seleccion_error : IF bloque_condicion_if bloque ELSE bloque ';' .  (64)
 
 	.  reduce 64
 
 
-state 193
-	funcion : tipo IDENTIFICADOR '(' lista_parametros error '{' . lista_sentencias '}' ';'  (26)
+state 251
+	funcion : tipo IDENTIFICADOR '(' lista_parametros error '{' . lista_sentencias '}'  (25)
 
 	IDENTIFICADOR  shift 5
 	FOR  shift 6
@@ -2380,7 +3549,7 @@ state 193
 	INT  shift 10
 	.  error
 
-	lista_sentencias  goto 206
+	lista_sentencias  goto 272
 	sentencia  goto 13
 	declarativa  goto 14
 	ejecutable  goto 15
@@ -2388,20 +3557,19 @@ state 193
 	lista_variables  goto 17
 	funcion  goto 18
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
 
 
-state 194
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' error . lista_sentencias '}' ';'  (27)
+state 252
+	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' error . lista_sentencias '}'  (26)
 
 	IDENTIFICADOR  shift 5
 	FOR  shift 6
@@ -2411,7 +3579,7 @@ state 194
 	INT  shift 10
 	.  error
 
-	lista_sentencias  goto 207
+	lista_sentencias  goto 273
 	sentencia  goto 13
 	declarativa  goto 14
 	ejecutable  goto 15
@@ -2419,22 +3587,20 @@ state 194
 	lista_variables  goto 17
 	funcion  goto 18
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
 
 
-state 195
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' . lista_sentencias '}' ';'  (24)
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' . lista_sentencias '}' error  (25)
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' . lista_sentencias error ';'  (28)
+state 253
+	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' . lista_sentencias '}'  (24)
+	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' . lista_sentencias error  (27)
 
 	IDENTIFICADOR  shift 5
 	FOR  shift 6
@@ -2444,7 +3610,7 @@ state 195
 	INT  shift 10
 	.  error
 
-	lista_sentencias  goto 208
+	lista_sentencias  goto 274
 	sentencia  goto 13
 	declarativa  goto 14
 	ejecutable  goto 15
@@ -2452,21 +3618,20 @@ state 195
 	lista_variables  goto 17
 	funcion  goto 18
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
 
 
-state 196
+state 254
 	lista_sentencias : lista_sentencias . sentencia  (8)
-	error_funcion : tipo '(' lista_parametros ')' '{' lista_sentencias . '}' ';'  (30)
+	error_funcion : tipo '(' lista_parametros ')' '{' lista_sentencias . '}'  (29)
 
 	IDENTIFICADOR  shift 5
 	FOR  shift 6
@@ -2474,68 +3639,86 @@ state 196
 	PRINT  shift 8
 	RETURN  shift 9
 	INT  shift 10
-	'}'  shift 209
+	'}'  shift 275
 	.  error
 
-	sentencia  goto 56
+	sentencia  goto 66
 	declarativa  goto 14
 	ejecutable  goto 15
 	tipo  goto 16
 	lista_variables  goto 17
 	funcion  goto 18
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
 
 
-state 197
-	error_encabezado_for : '(' IDENTIFICADOR FROM TO constante ')' .  (72)
+state 255
+	error_funcion : IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}' .  (30)
 
-	.  reduce 72
-
-
-state 198
-	error_encabezado_for : '(' IDENTIFICADOR FROM constante TO ')' .  (74)
-
-	.  reduce 74
+	.  reduce 30
 
 
-state 199
-	encabezado_for : '(' IDENTIFICADOR FROM constante TO constante . ')'  (68)
-
-	')'  shift 210
-	.  error
-
-
-state 200
-	error_encabezado_for : '(' IDENTIFICADOR FROM constante constante ')' .  (73)
-
-	.  reduce 73
-
-
-state 201
-	error_encabezado_for : '(' IDENTIFICADOR constante TO constante ')' .  (71)
+state 256
+	encabezado_for : IDENTIFICADOR FROM constante TO constante ')' .  (71)
 
 	.  reduce 71
 
 
-state 202
-	error_encabezado_for : '(' FROM constante TO constante ')' .  (70)
+state 257
+	error_encabezado_for : '(' IDENTIFICADOR FROM TO constante ')' .  (75)
 
-	.  reduce 70
+	.  reduce 75
 
 
-state 203
+state 258
+	error_encabezado_for : '(' IDENTIFICADOR FROM constante TO ')' .  (77)
+
+	.  reduce 77
+
+
+state 259
+	encabezado_for : '(' IDENTIFICADOR FROM constante TO constante . ')'  (68)
+	encabezado_for : '(' IDENTIFICADOR FROM constante TO constante .  (70)
+
+	')'  shift 276
+	IDENTIFICADOR  reduce 70
+	FOR  reduce 70
+	IF  reduce 70
+	PRINT  reduce 70
+	RETURN  reduce 70
+	INT  reduce 70
+	'{'  reduce 70
+
+
+state 260
+	error_encabezado_for : '(' IDENTIFICADOR FROM constante constante ')' .  (76)
+
+	.  reduce 76
+
+
+state 261
+	error_encabezado_for : '(' IDENTIFICADOR constante TO constante ')' .  (74)
+
+	.  reduce 74
+
+
+state 262
+	error_encabezado_for : '(' FROM constante TO constante ')' .  (73)
+
+	.  reduce 73
+
+
+state 263
 	lista_sentencias : lista_sentencias . sentencia  (8)
-	lambda_expr : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias . '}' '(' argumento ')'  (104)
+	lambda_error : error tipo IDENTIFICADOR ')' '{' lista_sentencias . '}' '(' argumento ')'  (132)
 
 	IDENTIFICADOR  shift 5
 	FOR  shift 6
@@ -2543,43 +3726,136 @@ state 203
 	PRINT  shift 8
 	RETURN  shift 9
 	INT  shift 10
-	'}'  shift 211
+	'}'  shift 277
 	.  error
 
-	sentencia  goto 56
+	sentencia  goto 66
 	declarativa  goto 14
 	ejecutable  goto 15
 	tipo  goto 16
 	lista_variables  goto 17
 	funcion  goto 18
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
 
 
-state 204
+state 264
+	lista_sentencias : lista_sentencias . sentencia  (8)
+	lambda_error : '(' error IDENTIFICADOR ')' '{' lista_sentencias . '}' '(' argumento ')'  (134)
+
+	IDENTIFICADOR  shift 5
+	FOR  shift 6
+	IF  shift 7
+	PRINT  shift 8
+	RETURN  shift 9
+	INT  shift 10
+	'}'  shift 278
+	.  error
+
+	sentencia  goto 66
+	declarativa  goto 14
+	ejecutable  goto 15
+	tipo  goto 16
+	lista_variables  goto 17
+	funcion  goto 18
+	var  goto 19
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
+
+
+state 265
+	lambda_error : '(' tipo IDENTIFICADOR '{' lista_sentencias '}' . '(' argumento ')'  (131)
+
+	'('  shift 279
+	.  error
+
+
+state 266
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' '}' . '(' argumento ')'  (130)
+
+	'('  shift 280
+	.  error
+
+
+state 267
+	lista_sentencias : lista_sentencias . sentencia  (8)
+	lambda_expr : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias . '}' '(' argumento ')'  (124)
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias . '}' '(' argumento error  (126)
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias . '}' argumento ')'  (127)
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias . '(' argumento ')'  (128)
+
+	IDENTIFICADOR  shift 5
+	FOR  shift 6
+	IF  shift 7
+	PRINT  shift 8
+	RETURN  shift 9
+	INT  shift 10
+	'}'  shift 281
+	'('  shift 282
+	.  error
+
+	sentencia  goto 66
+	declarativa  goto 14
+	ejecutable  goto 15
+	tipo  goto 16
+	lista_variables  goto 17
+	funcion  goto 18
+	var  goto 19
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
+
+
+state 268
+	lambda_error : '(' tipo IDENTIFICADOR ')' lista_sentencias '}' . '(' argumento ')'  (129)
+
+	'('  shift 283
+	.  error
+
+
+state 269
+	lambda_error : '(' tipo ')' '{' lista_sentencias '}' . '(' argumento ')'  (133)
+
+	'('  shift 284
+	.  error
+
+
+state 270
 	seleccion : IF bloque_condicion_if bloque ELSE bloque ENDIF error .  (58)
 
 	.  reduce 58
 
 
-state 205
+state 271
 	seleccion : IF bloque_condicion_if bloque ELSE bloque ENDIF ';' .  (56)
 
 	.  reduce 56
 
 
-state 206
+state 272
 	lista_sentencias : lista_sentencias . sentencia  (8)
-	funcion : tipo IDENTIFICADOR '(' lista_parametros error '{' lista_sentencias . '}' ';'  (26)
+	funcion : tipo IDENTIFICADOR '(' lista_parametros error '{' lista_sentencias . '}'  (25)
 
 	IDENTIFICADOR  shift 5
 	FOR  shift 6
@@ -2587,31 +3863,30 @@ state 206
 	PRINT  shift 8
 	RETURN  shift 9
 	INT  shift 10
-	'}'  shift 212
+	'}'  shift 285
 	.  error
 
-	sentencia  goto 56
+	sentencia  goto 66
 	declarativa  goto 14
 	ejecutable  goto 15
 	tipo  goto 16
 	lista_variables  goto 17
 	funcion  goto 18
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
 
 
-state 207
+state 273
 	lista_sentencias : lista_sentencias . sentencia  (8)
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' error lista_sentencias . '}' ';'  (27)
+	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' error lista_sentencias . '}'  (26)
 
 	IDENTIFICADOR  shift 5
 	FOR  shift 6
@@ -2619,183 +3894,546 @@ state 207
 	PRINT  shift 8
 	RETURN  shift 9
 	INT  shift 10
-	'}'  shift 213
+	'}'  shift 286
 	.  error
 
-	sentencia  goto 56
+	sentencia  goto 66
 	declarativa  goto 14
 	ejecutable  goto 15
 	tipo  goto 16
 	lista_variables  goto 17
 	funcion  goto 18
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
 
 
-state 208
+state 274
 	lista_sentencias : lista_sentencias . sentencia  (8)
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias . '}' ';'  (24)
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias . '}' error  (25)
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias . error ';'  (28)
+	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias . '}'  (24)
+	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias . error  (27)
 
-	error  shift 214
+	error  shift 287
 	IDENTIFICADOR  shift 5
 	FOR  shift 6
 	IF  shift 7
 	PRINT  shift 8
 	RETURN  shift 9
 	INT  shift 10
-	'}'  shift 215
+	'}'  shift 288
 	.  error
 
-	sentencia  goto 56
+	sentencia  goto 66
 	declarativa  goto 14
 	ejecutable  goto 15
 	tipo  goto 16
 	lista_variables  goto 17
 	funcion  goto 18
 	var  goto 19
-	errorlista_variables  goto 20
-	prefijado  goto 21
-	error_funcion  goto 22
-	asignacion  goto 23
-	seleccion  goto 24
-	iteracion  goto 25
-	impresion  goto 26
-	retorno  goto 27
-	seleccion_error  goto 28
-	error_impresion  goto 29
+	prefijado  goto 20
+	error_funcion  goto 21
+	asignacion  goto 22
+	seleccion  goto 23
+	iteracion  goto 24
+	impresion  goto 25
+	retorno  goto 26
+	seleccion_error  goto 27
+	error_impresion  goto 28
 
 
-state 209
-	error_funcion : tipo '(' lista_parametros ')' '{' lista_sentencias '}' . ';'  (30)
+state 275
+	error_funcion : tipo '(' lista_parametros ')' '{' lista_sentencias '}' .  (29)
 
-	';'  shift 216
-	.  error
+	.  reduce 29
 
 
-state 210
+state 276
 	encabezado_for : '(' IDENTIFICADOR FROM constante TO constante ')' .  (68)
 
 	.  reduce 68
 
 
-state 211
-	lambda_expr : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' . '(' argumento ')'  (104)
+state 277
+	lambda_error : error tipo IDENTIFICADOR ')' '{' lista_sentencias '}' . '(' argumento ')'  (132)
 
-	'('  shift 217
+	'('  shift 289
 	.  error
 
 
-state 212
-	funcion : tipo IDENTIFICADOR '(' lista_parametros error '{' lista_sentencias '}' . ';'  (26)
+state 278
+	lambda_error : '(' error IDENTIFICADOR ')' '{' lista_sentencias '}' . '(' argumento ')'  (134)
 
-	';'  shift 218
+	'('  shift 290
 	.  error
 
 
-state 213
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' error lista_sentencias '}' . ';'  (27)
+state 279
+	lambda_error : '(' tipo IDENTIFICADOR '{' lista_sentencias '}' '(' . argumento ')'  (131)
 
-	';'  shift 219
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
 	.  error
 
+	prefijado  goto 47
+	expresion  goto 168
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	argumento  goto 291
+	error_argumento  goto 171
+	error_trunc  goto 59
+	lambda_error  goto 60
 
-state 214
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias error . ';'  (28)
 
-	';'  shift 220
+state 280
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' '}' '(' . argumento ')'  (130)
+
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
 	.  error
 
+	prefijado  goto 47
+	expresion  goto 168
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	argumento  goto 292
+	error_argumento  goto 171
+	error_trunc  goto 59
+	lambda_error  goto 60
 
-state 215
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}' . ';'  (24)
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}' . error  (25)
 
-	error  shift 221
-	';'  shift 222
+state 281
+	lambda_expr : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' . '(' argumento ')'  (124)
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' . '(' argumento error  (126)
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' . argumento ')'  (127)
+
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 293
 	.  error
 
+	prefijado  goto 47
+	expresion  goto 168
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	argumento  goto 294
+	error_argumento  goto 171
+	error_trunc  goto 59
+	lambda_error  goto 60
 
-state 216
-	error_funcion : tipo '(' lista_parametros ')' '{' lista_sentencias '}' ';' .  (30)
 
-	.  reduce 30
+state 282
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '(' . argumento ')'  (128)
 
-
-state 217
-	lambda_expr : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' . argumento ')'  (104)
-
-	IDENTIFICADOR  shift 36
-	ENTERO_I  shift 37
-	FLOAT_F  shift 38
-	TRUNC  shift 39
-	'-'  shift 40
-	'('  shift 67
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
 	.  error
 
-	prefijado  goto 42
-	expresion  goto 126
-	constante  goto 44
-	termino  goto 47
-	factor  goto 48
-	llamada_funcion  goto 49
-	lambda_expr  goto 50
-	argumento  goto 223
-	error_argumento  goto 129
+	prefijado  goto 47
+	expresion  goto 168
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	argumento  goto 295
+	error_argumento  goto 171
+	error_trunc  goto 59
+	lambda_error  goto 60
 
 
-state 218
-	funcion : tipo IDENTIFICADOR '(' lista_parametros error '{' lista_sentencias '}' ';' .  (26)
+state 283
+	lambda_error : '(' tipo IDENTIFICADOR ')' lista_sentencias '}' '(' . argumento ')'  (129)
 
-	.  reduce 26
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	expresion  goto 168
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	argumento  goto 296
+	error_argumento  goto 171
+	error_trunc  goto 59
+	lambda_error  goto 60
 
 
-state 219
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' error lista_sentencias '}' ';' .  (27)
+state 284
+	lambda_error : '(' tipo ')' '{' lista_sentencias '}' '(' . argumento ')'  (133)
 
-	.  reduce 27
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	expresion  goto 168
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	argumento  goto 297
+	error_argumento  goto 171
+	error_trunc  goto 59
+	lambda_error  goto 60
 
 
-state 220
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias error ';' .  (28)
-
-	.  reduce 28
-
-
-state 221
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}' error .  (25)
+state 285
+	funcion : tipo IDENTIFICADOR '(' lista_parametros error '{' lista_sentencias '}' .  (25)
 
 	.  reduce 25
 
 
-state 222
-	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}' ';' .  (24)
+state 286
+	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' error lista_sentencias '}' .  (26)
+
+	.  reduce 26
+
+
+state 287
+	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias error .  (27)
+
+	.  reduce 27
+
+
+state 288
+	funcion : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}' .  (24)
 
 	.  reduce 24
 
 
-state 223
-	lambda_expr : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento . ')'  (104)
+state 289
+	lambda_error : error tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' . argumento ')'  (132)
 
-	')'  shift 224
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	expresion  goto 168
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	argumento  goto 298
+	error_argumento  goto 171
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 290
+	lambda_error : '(' error IDENTIFICADOR ')' '{' lista_sentencias '}' '(' . argumento ')'  (134)
+
+	error  shift 79
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	prefijado  goto 47
+	expresion  goto 168
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	argumento  goto 299
+	error_argumento  goto 171
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 291
+	lambda_error : '(' tipo IDENTIFICADOR '{' lista_sentencias '}' '(' argumento . ')'  (131)
+
+	')'  shift 300
 	.  error
 
 
-state 224
-	lambda_expr : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')' .  (104)
+state 292
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' '}' '(' argumento . ')'  (130)
 
-	.  reduce 104
+	')'  shift 301
+	.  error
 
 
-48 terminals, 42 nonterminals
-118 grammar rules, 225 states
+state 293
+	lambda_expr : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (124)
+	lambda_expr : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' . argumento ')'  (124)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento error  (126)
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' . argumento error  (126)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' argumento ')'  (127)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' '{' lista_sentencias '(' argumento ')'  (128)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' lista_sentencias '}' '(' argumento ')'  (129)
+	lambda_error : '(' . tipo IDENTIFICADOR ')' '{' '}' '(' argumento ')'  (130)
+	lambda_error : '(' . tipo IDENTIFICADOR '{' lista_sentencias '}' '(' argumento ')'  (131)
+	lambda_error : '(' . tipo ')' '{' lista_sentencias '}' '(' argumento ')'  (133)
+	lambda_error : '(' . error IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (134)
+
+	error  shift 302
+	IDENTIFICADOR  shift 38
+	ENTERO_I  shift 39
+	FLOAT_F  shift 40
+	TRUNC  shift 41
+	INT  shift 10
+	'+'  shift 42
+	'-'  shift 43
+	'*'  shift 44
+	'/'  shift 45
+	'('  shift 80
+	.  error
+
+	tipo  goto 117
+	prefijado  goto 47
+	expresion  goto 168
+	constante  goto 49
+	termino  goto 52
+	error_expresion  goto 53
+	factor  goto 54
+	termino_error  goto 55
+	llamada_funcion  goto 56
+	lambda_expr  goto 57
+	trunc  goto 58
+	argumento  goto 303
+	error_argumento  goto 171
+	error_trunc  goto 59
+	lambda_error  goto 60
+
+
+state 294
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' argumento . ')'  (127)
+
+	')'  shift 304
+	.  error
+
+
+state 295
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '(' argumento . ')'  (128)
+
+	')'  shift 305
+	.  error
+
+
+state 296
+	lambda_error : '(' tipo IDENTIFICADOR ')' lista_sentencias '}' '(' argumento . ')'  (129)
+
+	')'  shift 306
+	.  error
+
+
+state 297
+	lambda_error : '(' tipo ')' '{' lista_sentencias '}' '(' argumento . ')'  (133)
+
+	')'  shift 307
+	.  error
+
+
+state 298
+	lambda_error : error tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento . ')'  (132)
+
+	')'  shift 308
+	.  error
+
+
+state 299
+	lambda_error : '(' error IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento . ')'  (134)
+
+	')'  shift 309
+	.  error
+
+
+state 300
+	lambda_error : '(' tipo IDENTIFICADOR '{' lista_sentencias '}' '(' argumento ')' .  (131)
+
+	.  reduce 131
+
+
+state 301
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' '}' '(' argumento ')' .  (130)
+
+	.  reduce 130
+
+
+state 302
+	expresion : error . '-' termino  (90)
+	expresion : error . '+' termino  (91)
+	termino : error . '*' factor  (98)
+	termino : error . '/' factor  (99)
+	lambda_error : error . tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (132)
+	lambda_error : '(' error . IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'  (134)
+
+	IDENTIFICADOR  shift 176
+	INT  shift 10
+	'+'  shift 103
+	'-'  shift 104
+	'*'  shift 105
+	'/'  shift 106
+	.  error
+
+	tipo  goto 109
+
+
+state 303
+	lambda_expr : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento . ')'  (124)
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento . error  (126)
+
+	error  shift 310
+	')'  shift 311
+	.  error
+
+
+state 304
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' argumento ')' .  (127)
+
+	.  reduce 127
+
+
+state 305
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '(' argumento ')' .  (128)
+
+	.  reduce 128
+
+
+state 306
+	lambda_error : '(' tipo IDENTIFICADOR ')' lista_sentencias '}' '(' argumento ')' .  (129)
+
+	.  reduce 129
+
+
+state 307
+	lambda_error : '(' tipo ')' '{' lista_sentencias '}' '(' argumento ')' .  (133)
+
+	.  reduce 133
+
+
+state 308
+	lambda_error : error tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')' .  (132)
+
+	.  reduce 132
+
+
+state 309
+	lambda_error : '(' error IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')' .  (134)
+
+	.  reduce 134
+
+
+state 310
+	lambda_error : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento error .  (126)
+
+	.  reduce 126
+
+
+state 311
+	lambda_expr : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')' .  (124)
+
+	.  reduce 124
+
+
+48 terminals, 46 nonterminals
+150 grammar rules, 312 states
