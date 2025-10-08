@@ -92,10 +92,6 @@ var
     {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion Prefija detectada");
     }
-    | IDENTIFICADOR ASIGN_DOBLE expresion
-    {
-        System.out.println("asignacion con identificador");
-    }
     ;
 
 prefijado
@@ -251,11 +247,7 @@ retorno
 
 /* ----------- EXPRESIONES ----------- */
 expresion
-    : termino
-    {
-        $$.obj.setValor($1.obj.getValor());
-    }
-    | expresion '+' termino
+    : expresion '+' termino
     {
         $$ = new ParseVal(new EntradaTablaSimbolos("Entero",null,"constante",0));
         $$.obj.setValor((int)$1.obj.getValor()+(int)$3.obj.getValor());
@@ -266,28 +258,26 @@ expresion
         $$.obj.setValor((int)$1.obj.getValor()-(int)$3.obj.getValor());
         System.out.println("Se restaron los valores "+$1.obj.getValor()+ " y "+$3.obj.getValor());
     }
-    | error '-' termino         { System.err.println("Error sintactico : Falta la expresion en el - ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | error '+' termino         { System.err.println("Error sintactico : Falta la expresion en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | error_expresion
-    ;
-error_expresion
-    : '+'                       { System.err.println("Error sintactico : Falta la expresion en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | '-'                       { System.err.println("Error sintactico : Falta la expresion en el -( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | termino
+        {
+            $$.obj.setValor($1.obj.getValor());
+        }
+    | error '+' error                       { System.err.println("Error sintactico : Falta alguna expresion en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | error '-' error                       { System.err.println("Error sintactico : Falta alguna expresion en el - ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | expresion '+' error                   { System.err.println("Error sintactico : Falta la expresion de la derecha en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | expresion '-' error                   { System.err.println("Error sintactico : Falta la expresion de la derecha en el - ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
 termino
-    : factor
+    :termino '*' factor
+    | termino '/' factor
+    | factor
     {
         $$.obj.setValor($1.obj.getValor());
     }
-    | termino '*' factor
-    | termino '/' factor
-    | error '*' factor          { System.err.println("Error sintactico : Falta el termino en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | error '/' factor          { System.err.println("Error sintactico : Falta el termino en el / ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | termino_error
-    ;
-termino_error
-    : '*'                       { System.err.println("Error sintactico : Falta el termino en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | '/'                       { System.err.println("Error sintactico : Falta el termino en el / ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | error '*' error                       { System.err.println("Error sintactico : Falta el termino en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | error '/'  error                      { System.err.println("Error sintactico : Falta el termino en el / ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | termino '*' error                     { System.err.println("Error sintactico : Falta el termino en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | termino '/'  error                    { System.err.println("Error sintactico : Falta el termino en el / ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
 
 factor
@@ -335,25 +325,18 @@ error_trunc
 /* ----------- LAMBDA ----------- */
 lambda_expr
     : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'
-    | lambda_error
     ;
-lambda_error
-    : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento error       { System.err.println("Error sintactico : Falta ')' en la funcion lambda( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}'  argumento ')'            { System.err.println("Error sintactico : Falta '(' en la funcion lambda( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '(' argumento ')'             { System.err.println("Error sintactico : Falta '}' en el cuerpo lambda( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | '(' tipo IDENTIFICADOR ')' lista_sentencias '}' '(' argumento ')'             { System.err.println("Error sintactico : Falta '{' en el cuerpo lambda( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | '(' tipo IDENTIFICADOR ')' '{' '}' '(' argumento ')'                          { System.err.println("Error sintactico : Falta el cuerpo lambda( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | '(' tipo IDENTIFICADOR '{' lista_sentencias '}' '(' argumento ')'             { System.err.println("Error sintactico : Falta el ')' en el parametro lambda( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | error tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'       { System.err.println("Error sintactico : Falta el '(' en el parametro lambda( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | '(' tipo ')' '{' lista_sentencias '}' '(' argumento ')'                       { System.err.println("Error sintactico : Falta el IDENTIFICADOR en el parametro lambda( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | '(' error IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'        { System.err.println("Error sintactico : Falta el tipo en el parametro lambda( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    ;
+
 
 /* ----------- CONDICIONES ----------- */
 condicion
     : expresion operador expresion
+    | error_condicion
+    ;
+error_condicion
+    : operador expresion                                        { System.err.println("Error sintactico : Falta una expresion en la condicion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | expresion error expresion                                 { System.err.println("Error sintactico : Falta el comparador en la condicion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | error operador expresion                                  { System.err.println("Error sintactico : Falta la primera expresion en la condicion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | error operador error                                      { System.err.println("Error sintactico : Falta el comparador en la condicion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
 
 operador
