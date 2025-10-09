@@ -35,6 +35,7 @@
 %token MAYOR '>'
 %token MENOR '<'
 
+
 /* ---- Precedencia y asociatividad ---- */
 %left MAS MENOS          /* + y - asociativos a la izquierda */
 %left POR DIV            /* * y / asociativos a la izquierda */
@@ -61,15 +62,16 @@ lista_sentencias
     ;
 
 sentencia
-    : declarativa ';'
+    : declarativa
     | ejecutable
-    | declarativa error                         { System.err.println("Error sintáctico: falta ';' en la declaracion (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
 
 /* ----------- DECLARATIVAS ----------- */
 declarativa
-    : tipo lista_variables       /* Tema 1 */
-    | funcion
+    : tipo lista_variables ';'
+    | tipo lista_variables error                            { System.err.println("Error sintáctico: falta ';' en la declaracion (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | funcion ';'
+    | funcion error                                         { System.err.println("Error sintáctico: falta ';' en la declaracion de funcion (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
 
 tipo
@@ -79,7 +81,7 @@ tipo
 lista_variables
     : var
     | lista_variables ',' var
-    | lista_variables var                       { System.err.println("Error sintáctico: falta la ',' y/o ';' en la declaración de variables (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | lista_variables var error                       { System.err.println("Error sintáctico: falta la ',' y/o ';' en la declaración de variables (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
 
 var
@@ -156,18 +158,20 @@ asignacion
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
         $$.obj.setValor($3.obj.getValor());
       }
-    | IDENTIFICADOR ASIGN_DOBLE expresion error                 { System.err.println("Error sintactico : Falta el ';' en la asignacion( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | IDENTIFICADOR ASIGN_DOBLE expresion error                     { System.err.println("Error sintactico : Falta el ';' en la asignacion( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | prefijado ASIGN_DOBLE expresion ';'
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación prefijada detectada: ");
       }
-    | prefijado ASIGN_DOBLE expresion error                     { System.err.println("Error sintactico : Falta el ';' en la asignacion( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | prefijado ASIGN_DOBLE expresion error                         { System.err.println("Error sintactico : Falta el ';' en la asignacion( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | lista_variables '=' lista_constantes ';'
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación múltiple detectada");
       }
-    | lista_variables '=' lista_constantes error                { System.err.println("Error sintactico : Falta el ';' en la asignacion( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | IDENTIFICADOR ASIGN_DOBLE ';'                       { System.err.println("Error sintáctico: falta la expresión en la asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
+    | lista_variables '=' lista_constantes error                    { System.err.println("Error sintactico : Falta el ';' en la asignacion( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | IDENTIFICADOR ASIGN_DOBLE ';'                                 { System.err.println("Error sintáctico: falta la expresión en la asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
+    | ASIGN_DOBLE expresion ';'                                     { System.err.println("Error sintáctico: falta el IDENTIFICADOR en la asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
+    | IDENTIFICADOR ASIGN_DOBLE error ';'                           { System.err.println("Error sintáctico: hay un error del lado derecho de la asignacion (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
     ;
 
 lista_constantes
@@ -251,13 +255,21 @@ expresion
     : expresion '+' termino
     | expresion '-' termino
     | termino
-    | expresion '+' error                   { System.err.println("Error sintactico : Falta la expresion de la derecha en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | expresion '-' error                   { System.err.println("Error sintactico : Falta la expresion de la derecha en el - ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | error '+' termino                     { System.err.println("Error sintáctico: falta la expresión a la izquierda del '+' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | error '-' termino                     { System.err.println("Error sintáctico: falta la expresión a la izquierda del '-' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | '+'                                   { System.err.println("Error sintáctico: falta toda la expresión del operador '+' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | '-'                                   { System.err.println("Error sintáctico: falta toda la expresión del operador '-' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+//    | expresion error termino                   { System.err.println("Error sintáctico: falta el operador entre expresiones (ej. '+' o '-') (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | expresion '+' fin_expr            { System.err.println("Error sintactico : Falta la expresion de la derecha en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | expresion '-' fin_expr                { System.err.println("Error sintactico : Falta la expresion de la derecha en el - ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | '+' termino                     { System.err.println("Error sintáctico: falta la expresión a la izquierda del '+' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+ // | error '-' termino                     { System.err.println("Error sintáctico: falta la expresión a la izquierda del '-' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+ // | '+'                                   { System.err.println("Error sintáctico: falta toda la expresión del operador '+' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+ // | '-'                                   { System.err.println("Error sintáctico: falta toda la expresión del operador '-' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+ // | expresion error termino          { System.err.println("Error sintáctico: falta  operador  (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
+fin_expr
+    : ';'
+    | ')'
+    | ','
+    ;
+
 termino
     :termino '*' factor
     | termino '/' factor
