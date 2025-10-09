@@ -24,4 +24,10 @@ A la clase ParserVal se le cambia:
 - Tambien se cambia el atributo public Object obj a public EntradaTablaSimbolo obj
 
 
-A := + ;  --> anda
+primero -> cuerpo o algo de encabezado
+luego -> parentesis y demas.
+luego -> detalles especificos -> otativo
+
+a lo ultimo hacer ;
+
+agregar en sentencia = expresion

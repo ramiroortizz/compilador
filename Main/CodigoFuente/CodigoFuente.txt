@@ -1,5 +1,7 @@
 PROGRAMA2{
-    int A;
-    A := 10I + 10I;
-    A,B,C = 10I, 10I, 10I;
+    int F1(int A){
+        int A;
+        A := 10I;
+    };
+    int A:= 10I;
 }
