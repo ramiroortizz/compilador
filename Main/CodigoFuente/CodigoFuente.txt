@@ -1,4 +1,4 @@
 PROGRAMA2{
     int A;
-    A:=  * ;
+    A :=  10I 10I;
 }

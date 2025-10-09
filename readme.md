@@ -9,12 +9,6 @@ int F8(lambda X, int Y) {
     int Y:= F0(X->X,4I->Y);--> Esta bien que solo la invocacion se pueda asignar? tiene sentido porque siempre devuelve un int
 };
 
-DE GINO: 
-error_stmt
-    : error ';' { Main.errores.add("Linea: " + AnalizadorLexico.getcontador_lineas() + " | sentencia inválida."); }
-    ;
-System.err.println("Error sintáctico en línea " +
-            AnalizadorLexico.getcontador_lineas().get());
 
 
 Al la clase parser se le cambia:

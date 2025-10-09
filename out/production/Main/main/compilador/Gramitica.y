@@ -167,6 +167,7 @@ asignacion
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación múltiple detectada");
       }
     | lista_variables '=' lista_constantes error                { System.err.println("Error sintactico : Falta el ';' en la asignacion( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | IDENTIFICADOR ASIGN_DOBLE ';'                       { System.err.println("Error sintáctico: falta la expresión en la asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
     ;
 
 lista_constantes
@@ -248,44 +249,30 @@ retorno
 /* ----------- EXPRESIONES ----------- */
 expresion
     : expresion '+' termino
-    {
-        $$ = new ParseVal(new EntradaTablaSimbolos("Entero",null,"constante",0));
-        $$.obj.setValor((int)$1.obj.getValor()+(int)$3.obj.getValor());
-        System.out.println("Se sumaron los valores "+$1.obj.getValor()+" y "+$3.obj.getValor());
-    }
     | expresion '-' termino
-    {
-        $$.obj.setValor((int)$1.obj.getValor()-(int)$3.obj.getValor());
-        System.out.println("Se restaron los valores "+$1.obj.getValor()+ " y "+$3.obj.getValor());
-    }
     | termino
-        {
-            $$.obj.setValor($1.obj.getValor());
-        }
-    | error '+' error                       { System.err.println("Error sintactico : Falta alguna expresion en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | error '-' error                       { System.err.println("Error sintactico : Falta alguna expresion en el - ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | expresion '+' error                   { System.err.println("Error sintactico : Falta la expresion de la derecha en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | expresion '-' error                   { System.err.println("Error sintactico : Falta la expresion de la derecha en el - ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | error '+' termino                     { System.err.println("Error sintáctico: falta la expresión a la izquierda del '+' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | error '-' termino                     { System.err.println("Error sintáctico: falta la expresión a la izquierda del '-' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | '+'                                   { System.err.println("Error sintáctico: falta toda la expresión del operador '+' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | '-'                                   { System.err.println("Error sintáctico: falta toda la expresión del operador '-' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
 termino
     :termino '*' factor
     | termino '/' factor
     | factor
-    {
-        $$.obj.setValor($1.obj.getValor());
-    }
-    | error '*' error                       { System.err.println("Error sintactico : Falta el termino en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | error '/'  error                      { System.err.println("Error sintactico : Falta el termino en el / ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | termino '*' error                     { System.err.println("Error sintactico : Falta el termino en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | termino '/'  error                    { System.err.println("Error sintactico : Falta el termino en el / ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | error '*' factor                      { System.err.println("Error sintáctico: falta el término a la izquierda del '*' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | error '/' factor                      { System.err.println("Error sintáctico: falta el término a la izquierda del '/' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | '*'                                   { System.err.println("Error sintactico : Faltan los terminos en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | '/'                                   { System.err.println("Error sintactico : Faltan los terminos en el / ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
 
 factor
     : IDENTIFICADOR
     | constante
-    {
-        $$.obj.setValor($1.obj.getValor());
-    }
     | '-' constante
     | llamada_funcion
     | prefijado
