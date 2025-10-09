@@ -290,8 +290,8 @@ factor
     | prefijado
     | lambda_expr               /* Tema 28 */
     | trunc
+    | constante constante { System.err.println("Error sintactico : Faltan operador entre las constantes ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
-
 llamada_funcion
     : IDENTIFICADOR '(' lista_argumentos ')'
     ;

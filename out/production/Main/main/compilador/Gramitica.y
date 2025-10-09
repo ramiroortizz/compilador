@@ -255,13 +255,15 @@ expresion
     : expresion '+' termino
     | expresion '-' termino
     | termino
+//    | expresion error termino                   { System.err.println("Error sintáctico: falta el operador entre expresiones (ej. '+' o '-') (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | expresion '+' fin_expr            { System.err.println("Error sintactico : Falta la expresion de la derecha en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | expresion '-' fin_expr                { System.err.println("Error sintactico : Falta la expresion de la derecha en el - ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | '+' termino                     { System.err.println("Error sintáctico: falta la expresión a la izquierda del '+' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-   // | error '-' termino                     { System.err.println("Error sintáctico: falta la expresión a la izquierda del '-' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    // | '+'                                   { System.err.println("Error sintáctico: falta toda la expresión del operador '+' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-   // | '-'                                   { System.err.println("Error sintáctico: falta toda la expresión del operador '-' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    //| expresion termino fin_expr          { System.err.println("Error sintáctico: falta  operador  (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+ // | error '-' termino                     { System.err.println("Error sintáctico: falta la expresión a la izquierda del '-' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+ // | '+'                                   { System.err.println("Error sintáctico: falta toda la expresión del operador '+' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+ // | '-'                                   { System.err.println("Error sintáctico: falta toda la expresión del operador '-' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+ // | expresion error termino          { System.err.println("Error sintáctico: falta  operador  (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+   // | error_operando
     ;
 fin_expr
     : ';'
@@ -289,8 +291,8 @@ factor
     | prefijado
     | lambda_expr               /* Tema 28 */
     | trunc
+    | constante constante { System.err.println("Error sintactico : Faltan operador entre las constantes ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
-
 llamada_funcion
     : IDENTIFICADOR '(' lista_argumentos ')'
     ;

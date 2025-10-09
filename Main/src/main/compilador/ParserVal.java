@@ -70,7 +70,7 @@ public ParserVal(String val)
  */
 public ParserVal(EntradaTablaSimbolos val)
 {
-  obj=val;
+  this.obj=val;
 }
 }//end class
 
