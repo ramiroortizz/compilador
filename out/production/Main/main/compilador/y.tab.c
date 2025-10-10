@@ -822,7 +822,7 @@ case 52:
 break;
 case 53:
 #line 175 "Gramitica.y"
-{ System.err.println("Error sintáctico: No se puede declarar en una asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
+{ System.err.println("Error sintáctico: No se puede asignar en una declaracion (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
 break;
 case 56:
 #line 185 "Gramitica.y"
