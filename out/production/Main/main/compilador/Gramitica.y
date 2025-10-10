@@ -172,7 +172,7 @@ asignacion
       }
     | IDENTIFICADOR ASIGN_DOBLE error                                   { System.err.println("Error sintáctico: falta la expresión en la asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
     | ASIGN_DOBLE expresion                                             { System.err.println("Error sintáctico: falta el IDENTIFICADOR en la asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
-    | tipo IDENTIFICADOR ASIGN_DOBLE expresion                          { System.err.println("Error sintáctico: No se puede declarar en una asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
+    | tipo IDENTIFICADOR ASIGN_DOBLE expresion                          { System.err.println("Error sintáctico: No se puede asignar en una declaracion (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
     ;
 
 lista_constantes
@@ -270,8 +270,8 @@ termino
     :termino '*' factor
     | termino '/' factor
     | factor
-    | termino '*' error                     { System.err.println("Error sintactico : Falta el termino en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-    | termino '/'  error                    { System.err.println("Error sintactico : Falta el termino en el / ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | termino '*' fin_expr                { System.err.println("Error sintactico : Falta el termino en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+    | termino '/'  fin_expr                  { System.err.println("Error sintactico : Falta el termino en el / ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | error '*' factor                      { System.err.println("Error sintáctico: falta el término a la izquierda del '*' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | error '/' factor                      { System.err.println("Error sintáctico: falta el término a la izquierda del '/' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | '*'                                   { System.err.println("Error sintactico : Faltan los terminos en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }

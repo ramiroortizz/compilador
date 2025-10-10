@@ -109,7 +109,7 @@ int i;
 
 String   yytext;//user variable to return contextual strings
 ParserVal yyval; //used to return semantic vals from action routines
-public static ParserVal yylval;//the 'lval' (result) I got from yylex()
+ParserVal yylval;//the 'lval' (result) I got from yylex()
 ParserVal valstk[];
 int valptr;
 //###############################################################
@@ -749,7 +749,7 @@ boolean doaction;
       if (yydebug) debug("yyn:"+yyn+"  state:"+yystate+"  yychar:"+yychar);
       if (yychar < 0)      //we want a char?
         {
-        yychar = a_lexico.yylex();  //get next token
+        yychar = yylex();  //get next token
         if (yydebug) debug(" next yychar:"+yychar);
         //#### ERROR CHECK ####
         if (yychar < 0)    //it it didn't work/error
@@ -789,7 +789,7 @@ boolean doaction;
       {
       if (yyerrflag==0)
         {
-            a_lexico.yyerror("syntax error");
+        yyerror("syntax error");
         yynerrs++;
         }
       if (yyerrflag < 3) //low error count?
@@ -799,7 +799,7 @@ boolean doaction;
           {
           if (stateptr<0)   //check for under & overflow here
             {
-                a_lexico.yyerror("stack underflow. aborting...");  //note lower case 's'
+            yyerror("stack underflow. aborting...");  //note lower case 's'
             return 1;
             }
           yyn = yysindex[state_peek(0)];
@@ -820,7 +820,7 @@ boolean doaction;
               debug("error recovery discarding state "+state_peek(0)+" ");
             if (stateptr<0)   //check for under & overflow here
               {
-                  a_lexico.yyerror("Stack underflow. aborting...");  //capital 'S'
+              yyerror("Stack underflow. aborting...");  //capital 'S'
               return 1;
               }
             state_pop();
@@ -972,7 +972,7 @@ case 52:
 break;
 case 53:
 //#line 175 "Gramitica.y"
-{ System.err.println("Error sintáctico: No se puede declarar en una asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
+{ System.err.println("Error sintáctico: No se puede asignar en una declaracion (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
 break;
 case 56:
 //#line 185 "Gramitica.y"
@@ -1173,7 +1173,7 @@ break;
       val_push(yyval);           //also save the semantic value of parsing
       if (yychar < 0)            //we want another character?
         {
-        yychar = a_lexico.yylex();        //get next character
+        yychar = yylex();        //get next character
         if (yychar<0) yychar=0;  //clean, if necessary
         if (yydebug)
           yylexdebug(yystate,yychar);
