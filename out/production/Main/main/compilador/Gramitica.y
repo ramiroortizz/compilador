@@ -170,7 +170,7 @@ asignacion
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación múltiple detectada");
       }
-    | IDENTIFICADOR ASIGN_DOBLE error                                   { System.err.println("Error sintáctico: falta la expresión en la asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
+    | IDENTIFICADOR ASIGN_DOBLE  ';'                                   { System.err.println("Error sintáctico: falta la expresión en la asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
     | ASIGN_DOBLE expresion                                             { System.err.println("Error sintáctico: falta el IDENTIFICADOR en la asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
     | tipo IDENTIFICADOR ASIGN_DOBLE expresion                          { System.err.println("Error sintáctico: No se puede asignar en una declaracion (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
     ;
@@ -178,6 +178,7 @@ asignacion
 lista_constantes
     : constante
     | lista_constantes ',' constante
+    | lista_constantes constante { System.err.println("Error sintactico : Faltan , entre las constantes( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
 
 seleccion
@@ -253,12 +254,6 @@ expresion
     | expresion '+' fin_expr                    { System.err.println("Error sintactico : Falta la expresion de la derecha en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | expresion '-' fin_expr                    { System.err.println("Error sintactico : Falta la expresion de la derecha en el - ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | '+' termino                                { System.err.println("Error sintáctico: falta la expresión a la izquierda del '+' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
-
-//  | expresion error factor                    { System.err.println("Error sintáctico: falta el operador entre expresiones (ej. '+' o '-') (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
- // | error '-' factor                          { System.err.println("Error sintáctico: falta la expresión a la izquierda del '-' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
- // | '+'                                       { System.err.println("Error sintáctico: falta toda la expresión del operador '+' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
- // | '-'                                       { System.err.println("Error sintáctico: falta toda la expresión del operador '-' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
- // | expresion error factor                    { System.err.println("Error sintáctico: falta  operador  (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
 fin_expr
     : ';'

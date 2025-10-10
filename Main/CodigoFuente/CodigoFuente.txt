@@ -1,7 +1,3 @@
 PROGRAMA2{
-    int F1(int A){
-        int A;
-        A := 10I / ;
-    };
-    @QUE PASA  / () sfajkafsjfkasj
+    10I;
 }
