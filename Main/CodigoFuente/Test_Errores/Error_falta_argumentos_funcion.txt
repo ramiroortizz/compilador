@@ -1,0 +1,5 @@
+PROGRAMA1{
+    int F1(){
+        print(&hola&);
+    };
+}
