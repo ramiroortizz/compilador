@@ -1,0 +1,5 @@
+PROGRAMA1{
+    int A;
+    A := 30I + F1(A->);
+
+}

@@ -22,7 +22,7 @@ public class AS4 extends AccionSemantica{
                     EntradaTablaSimbolos nuevaEntrada = new EntradaTablaSimbolos("Entero", Integer.parseInt(numeroStr), "constante", contadorLineas.get());
                     tablaSimbolo.agregarSimbolo(numeroStr,nuevaEntrada);
                 }
-                tablaSimbolo.mostrar();
+
                 Parser.yylval = new ParserVal(tablaSimbolo.get(numeroStr));
                 return new Token(257, valor, numeroStr, contadorLineas.get());
             }

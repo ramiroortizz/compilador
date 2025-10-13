@@ -1,0 +1,3 @@
+PROGRAMA1{
+    A := trunc(2.3;
+}

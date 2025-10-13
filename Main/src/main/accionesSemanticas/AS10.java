@@ -24,13 +24,12 @@ public class AS10 extends AccionSemantica{
             EntradaTablaSimbolos nuevaEntrada = new EntradaTablaSimbolos(null,null,null,contadorLineas.get());
             tablaSimbolo.agregarSimbolo(resultado,nuevaEntrada);
             Parser.yylval = new ParserVal(nuevaEntrada);
-            tablaSimbolo.mostrar();
+
             return new Token(Token.IDENTIFICADOR, 0,resultado, contadorLineas.get());
         }else{
             // Si esta en la tabla de simbolos hay que pasar el valor de la entrada que correspone con ese lexema ademas del token de identificador
             Token token = new Token(Token.IDENTIFICADOR,0,resultado, contadorLineas.get());
             Parser.yylval = new ParserVal(tablaSimbolo.get(resultado));
-            tablaSimbolo.mostrar();
             return token;
         }
     }

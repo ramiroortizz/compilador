@@ -1,6 +1,7 @@
 package main;
 
 import main.compilador.Compilador;
+import main.compilador.TablaSimbolo;
 
 public class Main {
     public static void main(String[] args) {
@@ -13,6 +14,7 @@ public class Main {
                     "         (•_•)\n" +
                     "         <)   )╯  Todo salió bien!\n" +
                     "         /   \\\n");
+            TablaSimbolo.getInstance().mostrar();
         }
     }
 }

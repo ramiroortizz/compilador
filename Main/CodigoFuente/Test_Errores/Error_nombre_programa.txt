@@ -1,4 +1,3 @@
 {
-    int A;                                                      @ Declaracion simple
-    
+    int A;
 }
