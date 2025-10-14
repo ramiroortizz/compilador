@@ -12,9 +12,9 @@ public class Error {
             "Error lexico : No se termino de leer el comentario",          //e8
             "Error lexico : No se termino de leer la palabra reservada",   //e9
             "Error lexico : No se termino de leer el simbolo -",           //e10
-            "Error lexico : Quede en el e11 no llegue al final",           //e11
-            "Error lexico : Quede en e12 no llegue al final",              //e12
-            "Error lexico : Quede en e13 no llegue al final",              //e13
+            "Error lexico : Error lexico",           //e11
+            "Error lexico : Falta =",              //e12
+            "Error lexico : Falta = o !",              //e13
             "Error lexico : Falta el = ",                                  //e14
             "Error lexico : Falta el digito despues del .",                //e15
             "Error lexico : Falta cerrar la cadena multilinea",            //e16
