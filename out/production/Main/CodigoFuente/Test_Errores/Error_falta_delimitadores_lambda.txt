@@ -1,0 +1,3 @@
+PROGRAMA1{
+    A := FUNCION1((int X) { return(X+1I);  (Y->B) -> B);
+}

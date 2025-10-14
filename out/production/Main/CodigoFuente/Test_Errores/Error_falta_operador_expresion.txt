@@ -1,0 +1,4 @@
+PROGRAMA1{
+    int A;
+    A := 10I 20I;
+}

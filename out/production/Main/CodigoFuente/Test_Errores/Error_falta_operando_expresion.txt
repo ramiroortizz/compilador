@@ -1,0 +1,9 @@
+PROGRAMA1{
+    int A;
+    A := 20I +;
+}
+
+PROGRAMA2{
+    int A;
+    A := + 30I;
+}

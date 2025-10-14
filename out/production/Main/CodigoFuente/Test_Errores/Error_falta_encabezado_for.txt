@@ -1,0 +1,5 @@
+PROGRAMA1{
+    for(A 20I to 30I){
+    print(&hola&);
+    };
+}

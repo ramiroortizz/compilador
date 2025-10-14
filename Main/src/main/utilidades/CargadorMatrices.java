@@ -1,6 +1,8 @@
 package main.utilidades;
+
 import java.io.BufferedReader;
-import java.io.FileReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -9,24 +11,29 @@ import main.accionesSemanticas.*;
 
 public class CargadorMatrices {
 
-    public static Map<Par, Integer> cargarMatrizEstados(String rutaCSV) {
+    public static Map<Par, Integer> cargarMatrizEstados(String recursoCSV) {
         Map<Par, Integer> tabla = new HashMap<>();
         List<String[]> filas = new ArrayList<>();
         Pattern regex = Pattern.compile("\"([^\"]*)\"");
 
-        try (BufferedReader br = new BufferedReader(new FileReader(rutaCSV))) {
+        try (InputStream is = CargadorMatrices.class.getResourceAsStream(recursoCSV);
+             BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
+
+            if (is == null) throw new RuntimeException("No se encontró el archivo de matriz de estados: " + recursoCSV);
+
             String linea;
             while ((linea = br.readLine()) != null) {
                 List<String> valores = new ArrayList<>();
                 Matcher m = regex.matcher(linea);
-                while (m.find()) {
-                    valores.add(m.group(1));
-                }
+                while (m.find()) valores.add(m.group(1));
                 filas.add(valores.toArray(new String[0]));
             }
+
         } catch (Exception e) {
-            System.out.println("No se encontro el archivo de matriz de estados");
+            throw new RuntimeException("Error leyendo CSV: " + recursoCSV, e);
         }
+
+        if(filas.size() <= 1) throw new RuntimeException("CSV de matriz de estados vacío: " + recursoCSV);
 
         String[] columnas = filas.get(1);
 
@@ -34,75 +41,60 @@ public class CargadorMatrices {
             String[] fila = filas.get(i);
             String estado = fila[0];
             for (int j = 1; j < columnas.length; j++) {
-                char simbolo = 'n';
-                //System.out.println(columnas[j]);
-                if (columnas[j].equals("salto")){
-                    simbolo = '\n';
-                }
+                char simbolo;
+                if ("salto".equals(columnas[j])) simbolo = '\n';
+                else if ("tabulacion".equals(columnas[j])) simbolo = '\t';
+                else simbolo = columnas[j].charAt(0);
 
-                if (columnas[j].equals("tabulacion")){
-                    simbolo = '\t';
-                }
-                if (!columnas[j].equals("salto") && !columnas[j].equals("tabulacion")){
-                simbolo = columnas[j].charAt(0);}
-
-                String valor = j < fila.length ? fila[j] : ""; // Si no hay valor, usa ""
+                String valor = j < fila.length ? fila[j] : "0";
 
                 Par nuevoPar = new Par();
-
                 nuevoPar.setEstado(estado);
                 nuevoPar.setValor_entrada(simbolo);
                 tabla.put(nuevoPar, Integer.parseInt(valor));
-                //System.out.println("se cargo el par ("+nuevoPar.toString()+") -> "+valor);
             }
-
         }
+
         return tabla;
     }
 
-
-    public static Map<Par, AccionSemantica> cargarMatrizAcciones(String rutaCSV) {
+    public static Map<Par, AccionSemantica> cargarMatrizAcciones(String recursoCSV) {
         Map<Par, AccionSemantica> tabla = new HashMap<>();
         List<String[]> filas = new ArrayList<>();
-        Pattern regex = Pattern.compile("\"([^\"]*)\""); // extrae contenido entre comillas
+        Pattern regex = Pattern.compile("\"([^\"]*)\"");
 
-        try (BufferedReader br = new BufferedReader(new FileReader(rutaCSV))) {
+        try (InputStream is = CargadorMatrices.class.getResourceAsStream(recursoCSV);
+             BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
+
+            if (is == null) throw new RuntimeException("No se encontró el archivo de acciones semánticas: " + recursoCSV);
+
             String linea;
             while ((linea = br.readLine()) != null) {
                 List<String> valores = new ArrayList<>();
                 Matcher m = regex.matcher(linea);
-                while (m.find()) {
-                    valores.add(m.group(1)); // limpia espacios
-                }
+                while (m.find()) valores.add(m.group(1));
                 filas.add(valores.toArray(new String[0]));
             }
+
         } catch (Exception e) {
-            System.out.println("Error leyendo CSV: " + e);
+            throw new RuntimeException("Error leyendo CSV: " + recursoCSV, e);
         }
 
-        // Encabezados (símbolos)
+        if(filas.size() <= 1) throw new RuntimeException("CSV de acciones semánticas vacío: " + recursoCSV);
+
         String[] columnas = filas.get(1);
 
-        // Recorremos filas de estados
         for (int i = 2; i < filas.size(); i++) {
             String[] fila = filas.get(i);
             String estado = fila[0];
 
             for (int j = 1; j < columnas.length; j++) {
-                char simbolo = 'n';
-                //System.out.println(columnas[j]);
-                if (columnas[j].equals("salto")){
-                    simbolo = '\n';
-                }
-
-                if (columnas[j].equals("tabulacion")){
-                    simbolo = '\t';
-                }
-                if (!columnas[j].equals("salto") && !columnas[j].equals("tabulacion")){
-                    simbolo = columnas[j].charAt(0);}
+                char simbolo;
+                if ("salto".equals(columnas[j])) simbolo = '\n';
+                else if ("tabulacion".equals(columnas[j])) simbolo = '\t';
+                else simbolo = columnas[j].charAt(0);
 
                 String valor = j < fila.length ? fila[j] : "";
-
 
                 Par nuevoPar = new Par();
                 nuevoPar.setEstado(estado);

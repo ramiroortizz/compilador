@@ -1,0 +1,9 @@
+PROGRAMA1{
+    int A;
+    int B;
+    A := 30I;
+    B := 20I;
+    if ( A B ){
+    print(&hola&);
+    }endif;
+}

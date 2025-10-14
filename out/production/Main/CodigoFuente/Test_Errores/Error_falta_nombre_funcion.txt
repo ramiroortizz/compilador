@@ -1,0 +1,5 @@
+PROGRAMA1{
+    int (int A){
+        print(&no tiene nombre la funcion&);
+    };
+}

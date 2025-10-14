@@ -1,0 +1,6 @@
+PROGRAMA1{
+    if (A>10I) {
+        print(&hola&);
+    }
+    else {}endif;
+}

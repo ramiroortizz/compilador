@@ -1,3 +1,0 @@
-PROGRAMA1{
-    A := 10I
-}
