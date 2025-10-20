@@ -1,0 +1,34 @@
+package main.compilador;
+
+import main.utilidades.Terceto;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ManejadorTerceto {
+    private final List<Terceto> tercetos = new ArrayList<Terceto>();
+    private static ManejadorTerceto instancia;
+    public static ManejadorTerceto getInstance() {
+        if (instancia == null) {
+            instancia = new ManejadorTerceto();
+        }
+        return instancia;
+    }
+    private ManejadorTerceto(){}
+    public int nuevo (String operador, String op1, String op2){
+        int numero = tercetos.size() + 1;
+        tercetos.add(new Terceto(numero, operador, op1, op2));
+        return numero;
+    }
+    public List<Terceto> getTercetos(){
+        List<Terceto> aux = new ArrayList<>();
+        aux.addAll(tercetos);
+        return aux;
+    }
+    public void imprimir(){
+        System.out.println("tercetos: ");
+        for (Terceto t: tercetos){
+            t.toString();
+        }
+    }
+}

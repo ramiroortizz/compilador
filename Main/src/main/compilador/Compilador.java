@@ -13,6 +13,7 @@ public class Compilador {
     private Parser a_sintactico;
     private ParserVal yylval;
     private TablaSimbolo tablaSimbolo;
+    private ManejadorTerceto tercetoManager;
 
     // Rutas de recursos dentro del JAR
     private final String recurso_CSV_matriz_estados = "/CSVs/transicion.csv";
@@ -24,7 +25,7 @@ public class Compilador {
         //Carga de matrices desde recursos
         this.matriz_transicion = CargadorMatrices.cargarMatrizEstados(recurso_CSV_matriz_estados);
         this.matriz_acciones = CargadorMatrices.cargarMatrizAcciones(recurso_CSV_matriz_accion_semantica);
-
+        this.tercetoManager = ManejadorTerceto.getInstance();
         //Instancias de A.Lexico y A.Sintactico
         this.a_lexico = new AnalizadorLexico(matriz_transicion, matriz_acciones, recurso_codigo_fuente);
         this.a_sintactico = new Parser(a_lexico);

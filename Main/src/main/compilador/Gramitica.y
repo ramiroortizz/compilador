@@ -161,10 +161,12 @@ asignacion
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
         $$.obj.setValor($3.obj.getValor());
+        ManejadorTerceto.getInstance().nuevo(':=',$1,$3);
       }
     | prefijado ASIGN_DOBLE expresion
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación prefijada detectada: ");
+        ManejadorTerceto.getInstance().nuevo(':=',$1,$3);
       }
     | lista_variables '=' lista_constantes
       {
@@ -227,10 +229,12 @@ impresion
     : PRINT '(' CADENA ')'
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de cadena detectada");
+        ManejadorTerceto.getInstance().nuevo('print',$3,null);
       }
     | PRINT '(' expresion ')'
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de expresión detectada");
+        ManejadorTerceto.getInstance().nuevo('print',$3,null);
       }
     | error_impresion
     ;
@@ -242,6 +246,7 @@ retorno
     : RETURN '(' expresion ')'
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia RETURN detectada");
+        ManejadorTerceto.getInstance().nuevo('return',$3,null);
       }
     | RETURN '(' ')'                                        { System.err.println("Error sintactico : Falta el argumento en el retorno( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
@@ -249,8 +254,8 @@ retorno
 
 /* ----------- EXPRESIONES ----------- */
 expresion
-    : expresion '+' termino
-    | expresion '-' termino
+    : expresion '+' termino                                 {ManejadorTerceto.getInstance().nuevo('+',$1,$3);}
+    | expresion '-' termino                                 {ManejadorTerceto.getInstance().nuevo('-',$1,$3);}
     | termino
     | expresion '+' fin_expr                                { System.err.println("Error sintactico : Falta la expresion de la derecha en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | expresion '-' fin_expr                                { System.err.println("Error sintactico : Falta la expresion de la derecha en el - ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
@@ -263,8 +268,8 @@ fin_expr
     ;
 
 termino
-    :termino '*' factor
-    | termino '/' factor
+    :termino '*' factor                                     { ManejadorTerceto.getInstance().nuevo('*',$1,$3);}
+    | termino '/' factor                                    { ManejadorTerceto.getInstance().nuevo('/',$1,$3);}
     | factor
     | termino '*' fin_expr                                  { System.err.println("Error sintactico : Falta el termino en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | termino '/'  fin_expr                                 { System.err.println("Error sintactico : Falta el termino en el / ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
