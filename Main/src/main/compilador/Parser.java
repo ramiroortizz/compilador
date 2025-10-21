@@ -960,14 +960,14 @@ case 48:
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
         yyval.obj.setValor(val_peek(0).obj.getValor());
-        ManejadorTerceto.getInstance().nuevo(":=", val_peek(2).toString(),val_peek(0).toString());
+        ManejadorTerceto.getInstance().nuevo(":=",val_peek(2).obj.toString(),val_peek(0).obj.toString());
       }
 break;
 case 49:
 //#line 167 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación prefijada detectada: ");
-        ManejadorTerceto.getInstance().nuevo(":=",val_peek(2).toString(),val_peek(0).toString());
+        ManejadorTerceto.getInstance().nuevo(":=",val_peek(2).obj.toString(),val_peek(0).obj.toString());
       }
 break;
 case 50:
@@ -1068,14 +1068,14 @@ case 78:
 //#line 230 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de cadena detectada");
-        ManejadorTerceto.getInstance().nuevo("print",val_peek(1).toString(),null);
+        ManejadorTerceto.getInstance().nuevo("print",val_peek(1).obj.toString(),null);
       }
 break;
 case 79:
 //#line 235 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de expresión detectada");
-        ManejadorTerceto.getInstance().nuevo("print",val_peek(1).toString(),null);
+        ManejadorTerceto.getInstance().nuevo("print",val_peek(1).obj.toString(),null);
       }
 break;
 case 81:
@@ -1086,7 +1086,7 @@ case 82:
 //#line 247 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia RETURN detectada");
-        ManejadorTerceto.getInstance().nuevo("return",val_peek(1).toString(),null);
+        ManejadorTerceto.getInstance().nuevo("return",val_peek(1).obj.toString(),null);
       }
 break;
 case 83:
@@ -1095,11 +1095,11 @@ case 83:
 break;
 case 84:
 //#line 257 "Gramitica.y"
-{ManejadorTerceto.getInstance().nuevo("+",val_peek(2).toString(),val_peek(0).toString());}
+{ManejadorTerceto.getInstance().nuevo("+",val_peek(2).obj.toString(),val_peek(0).obj.toString());}
 break;
 case 85:
 //#line 258 "Gramitica.y"
-{ManejadorTerceto.getInstance().nuevo("-",val_peek(2).toString(),val_peek(0).toString());}
+{ManejadorTerceto.getInstance().nuevo("-",val_peek(2).obj.toString(),val_peek(0).obj.toString());}
 break;
 case 87:
 //#line 260 "Gramitica.y"
@@ -1115,11 +1115,11 @@ case 89:
 break;
 case 93:
 //#line 271 "Gramitica.y"
-{ ManejadorTerceto.getInstance().nuevo("*",val_peek(2).toString(),val_peek(0).toString());}
+{ ManejadorTerceto.getInstance().nuevo("*",val_peek(2).obj.toString(),val_peek(0).obj.toString());}
 break;
 case 94:
 //#line 272 "Gramitica.y"
-{ ManejadorTerceto.getInstance().nuevo("/",val_peek(2).toString(),val_peek(0).toString());}
+{ ManejadorTerceto.getInstance().nuevo("/",val_peek(2).obj.toString(),val_peek(0).obj.toString());}
 break;
 case 96:
 //#line 274 "Gramitica.y"
