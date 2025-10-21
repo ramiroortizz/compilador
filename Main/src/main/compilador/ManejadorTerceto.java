@@ -2,6 +2,7 @@ package main.compilador;
 
 import main.utilidades.Terceto;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,14 +22,15 @@ public class ManejadorTerceto {
         return numero;
     }
     public List<Terceto> getTercetos(){
-        List<Terceto> aux = new ArrayList<>();
+        ArrayList<Terceto> aux = new ArrayList<>();
         aux.addAll(tercetos);
         return aux;
     }
-    public void imprimir(){
-        System.out.println("tercetos: ");
-        for (Terceto t: tercetos){
-            t.toString();
+    public void imprimir() {
+        System.out.println("Tercetos:");
+        for (Terceto t : tercetos) {
+            System.out.println(t.toString());
         }
     }
 }
+
