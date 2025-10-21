@@ -282,7 +282,37 @@ termino
 factor
     : IDENTIFICADOR
     | constante
-    | '-' constante
+    | '-' constante   {
+                          TablaSimbolo ts = TablaSimbolo.getInstance();
+
+                          // Obtenemos la constante positiva (la reconoció el analizador léxico)
+                          EntradaTablaSimbolos entradaPos = (EntradaTablaSimbolos) $2.obj;
+                          String lexemaPos = entradaPos.getValor().toString();
+                          String tipo = entradaPos.getTipo();
+
+                          // Validamos rango solo para negativos
+                          if (!UtilidadesConstantes.validarNegativo(lexemaPos)) {
+                              System.err.println(
+                                  "Error semántico: constante negativa -" + lexemaPos +
+                                  " fuera de rango (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"
+                              );
+                          } else {
+                              String lexemaNeg = "-" + lexemaPos;
+
+                              // Evitamos duplicados en la tabla
+                              if (!ts.contiene(lexemaNeg)) {
+                                  EntradaTablaSimbolos entradaNeg = new EntradaTablaSimbolos(
+                                      tipo,                      // mismo tipo (int o float)
+                                      lexemaNeg,                 // valor con el signo
+                                      "constante",               // uso
+                                      AnalizadorLexico.getcontador_lineas().get() // línea actual
+                                  );
+                                  ts.agregarSimbolo(lexemaNeg, entradaNeg);
+                              }
+
+                              $$.obj = ts.get(lexemaNeg); // devolvemos la referencia a la nueva entrada
+                          }
+                      }
     | llamada_funcion
     | prefijado
     | lambda_expr               /* Tema 28 */

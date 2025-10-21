@@ -1,7 +1,12 @@
 package main.accionesSemanticas;
 
 import java.util.concurrent.atomic.AtomicInteger;
+
+import main.compilador.Parser;
+import main.compilador.ParserVal;
+import main.compilador.TablaSimbolo;
 import main.compilador.Token;
+import main.utilidades.EntradaTablaSimbolos;
 
 public class AS5 extends AccionSemantica{
     public AS5() {
@@ -33,7 +38,13 @@ public class AS5 extends AccionSemantica{
         Float valor = verificarFloat(numeroStr); 
         buffer.setLength(0);
         buffer.append(entrada);
+        TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
         if (valor != null) {
+            if (!tablaSimbolo.contiene(numeroStr)){
+                EntradaTablaSimbolos nuevaEntrada = new EntradaTablaSimbolos("float", valor, "constante", contadorLineas.get());
+                tablaSimbolo.agregarSimbolo(numeroStr,nuevaEntrada);
+            }
+            Parser.yylval = new ParserVal(tablaSimbolo.get(numeroStr));
             return new Token(258,valor,numeroStr, contadorLineas.get());
         } else {
             return new Token(258,-18,numeroStr, contadorLineas.get());
