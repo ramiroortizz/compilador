@@ -161,12 +161,12 @@ asignacion
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
         $$.obj.setValor($3.obj.getValor());
-        ManejadorTerceto.getInstance().nuevo(':=',$1.obj,$3.obj);
+        ManejadorTerceto.getInstance().nuevo(":=",$1.obj.toString(),$3.obj.toString());
       }
     | prefijado ASIGN_DOBLE expresion
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación prefijada detectada: ");
-        ManejadorTerceto.getInstance().nuevo(':=',$1.obj,$3.obj);
+        ManejadorTerceto.getInstance().nuevo(":=",$1.obj.toString(),$3.obj.toString());
       }
     | lista_variables '=' lista_constantes
       {
@@ -229,12 +229,12 @@ impresion
     : PRINT '(' CADENA ')'
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de cadena detectada");
-        ManejadorTerceto.getInstance().nuevo('print',$3.obj,null);
+        ManejadorTerceto.getInstance().nuevo("print",$3.obj.toString(),null);
       }
     | PRINT '(' expresion ')'
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de expresión detectada");
-        ManejadorTerceto.getInstance().nuevo('print',$3.obj,null);
+        ManejadorTerceto.getInstance().nuevo("print",$3.obj.toString(),null);
       }
     | error_impresion
     ;
@@ -246,7 +246,7 @@ retorno
     : RETURN '(' expresion ')'
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia RETURN detectada");
-        ManejadorTerceto.getInstance().nuevo('return',$3.obj,null);
+        ManejadorTerceto.getInstance().nuevo("return",$3.obj.toString(),null);
       }
     | RETURN '(' ')'                                        { System.err.println("Error sintactico : Falta el argumento en el retorno( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
@@ -254,8 +254,8 @@ retorno
 
 /* ----------- EXPRESIONES ----------- */
 expresion
-    : expresion '+' termino                                 {ManejadorTerceto.getInstance().nuevo('+',$1.obj,$3.obj);}
-    | expresion '-' termino                                 {ManejadorTerceto.getInstance().nuevo('-',$1.obj,$3.obj);}
+    : expresion '+' termino                                 {ManejadorTerceto.getInstance().nuevo("+",$1.obj.toString(),$3.obj.toString());}
+    | expresion '-' termino                                 {ManejadorTerceto.getInstance().nuevo("-",$1.obj.toString(),$3.obj.toString());}
     | termino
     | expresion '+' fin_expr                                { System.err.println("Error sintactico : Falta la expresion de la derecha en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | expresion '-' fin_expr                                { System.err.println("Error sintactico : Falta la expresion de la derecha en el - ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
@@ -268,8 +268,8 @@ fin_expr
     ;
 
 termino
-    :termino '*' factor                                     { ManejadorTerceto.getInstance().nuevo('*',$1.obj,$3.obj);}
-    | termino '/' factor                                    { ManejadorTerceto.getInstance().nuevo('/',$1.obj,$3.obj);}
+    :termino '*' factor                                     { ManejadorTerceto.getInstance().nuevo("*",$1.obj.toString(),$3.obj.toString());}
+    | termino '/' factor                                    { ManejadorTerceto.getInstance().nuevo("/",$1.obj.toString(),$3.obj.toString());}
     | factor
     | termino '*' fin_expr                                  { System.err.println("Error sintactico : Falta el termino en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | termino '/'  fin_expr                                 { System.err.println("Error sintactico : Falta el termino en el / ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }

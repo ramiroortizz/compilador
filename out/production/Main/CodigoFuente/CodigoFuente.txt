@@ -1,3 +1,5 @@
 PROGRAMA2{
-    print (5.3);
+    print (-3.40282340F+38);
+    int A;
+    A := -32767I;
 }
