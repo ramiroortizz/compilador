@@ -1,5 +1,7 @@
 PROGRAMA2{
-    print (-3.40282340F+38);
     int A;
-    A := -32767I;
+    print(&ano&);
+    int HOLA( int J){
+        print(&Culo&);
+    };
 }

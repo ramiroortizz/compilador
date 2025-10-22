@@ -3,6 +3,7 @@
 	import main.compilador.AnalizadorLexico;
 	import java.io.*;
 	import main.utilidades.EntradaTablaSimbolos;
+	import main.utilidades.UtilidadesConstantes;
 
 %}
 /* ---- Declaración de tokens ---- */
@@ -91,8 +92,10 @@ lista_variables
 var
     : IDENTIFICADOR
     {
+
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada");
-        $$ = $1;
+        $$.obj.setTipo("int");
+        $$.obj.setUso("variable");
     }
     | prefijado
     {
@@ -108,7 +111,10 @@ prefijado
 /* ----------- FUNCIONES ----------- */
 
 funcion
-    : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}'                  { System.out.println("Linea "+ AnalizadorLexico.getcontador_lineas().get() + ": Funcion detectada");}
+    : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}'                  {
+    $2.obj.setTipo($1.obj.getTipo());
+    $2.obj.setUso("funcion");
+    System.out.println("Linea "+ AnalizadorLexico.getcontador_lineas().get() + ": Funcion detectada");}
     /* Falta el ')' */
     | tipo IDENTIFICADOR '(' lista_parametros error '{' lista_sentencias '}'                { System.err.println("Error sintáctico: falta ')' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     /* Falta la llave de apertura '{' */
@@ -130,9 +136,19 @@ lista_parametros
     ;
 
 parametro
-    : tipo IDENTIFICADOR
+    : tipo IDENTIFICADOR {
+    $2.obj.setTipo("int");
+    $2.obj.setUso("variable");
+    }
     | CR tipo IDENTIFICADOR        /* Tema 25 */
+    {
+    $3.obj.setTipo("int");
+    $3.obj.setUso("variable");
+    }
     | LAMBDA IDENTIFICADOR         /* Tema 28 */
+    {
+    $2.obj.setTipo("lambda");        /* PREGUNTAR ESTO */
+    $2.obj.setUso("lambda");}
     | parametro_error
     | parametro_sin_tipo
     ;
@@ -206,7 +222,7 @@ seleccion_error
     ;
 
 iteracion
-    : FOR encabezado_for bloque                                 { System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia FOR detectada"); }
+    : FOR encabezado_for bloque
     ;
  encabezado_for
     : '(' IDENTIFICADOR FROM constante TO constante ')'
@@ -281,7 +297,18 @@ termino
 
 factor
     : IDENTIFICADOR
-    | constante
+    | constante {
+                    TablaSimbolo ts = TablaSimbolo.getInstance();
+
+                    // Obtenemos la constante positiva (la reconoció el analizador léxico)
+                    EntradaTablaSimbolos entradaPos = $1.obj;
+                    String lexemaPos = entradaPos.getValor().toString();
+                    String tipo = entradaPos.getTipo();
+
+                    if (!UtilidadesConstantes.validarPositivo(lexemaPos)){
+                        System.err.println("Error semantico: constante positiva " + lexemaPos + " fuera de rango (linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                    }
+     }
     | '-' constante   {
                           TablaSimbolo ts = TablaSimbolo.getInstance();
 

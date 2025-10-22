@@ -1,0 +1,25 @@
+PROGRAMA2{
+    int A;                                                      @ Declaracion simple
+    int A,B;                                                    @ Declaracion multiple
+    int A.B;                                                    @ Declaracion prefijada
+    int FUNCION1(int A, int B, lambda X){                       @ Funcion detectada
+        print(B + 20I);                                         @ Impresion de expresion detectada
+        print(&probando probando&);                             @ Impresion de cadena detectada
+        return(A+B);                                            @ Retorno
+    };
+    int FUNCION2(cr int A){                                     @ Funcion detectada con copia resultado
+        return(10I);                                            @ Retorno
+    };
+    A := 10I;                                                   @ Asignacion simple
+    A := 10I + F(8I->A);                                        @ Asignacion con suma y llamada a funcion
+    A := 20I * 5I;                                              @ Asignacion con multiplicacion
+    X, Y = 2.10F+5;                                             @ Asignacion multiple
+    if (A > 10I){                                               @ Seleccion
+        B := trunc(A);                                          @ Trunc
+    }endif;
+    for (HOLA from 10I to 20I){                                 @ Iteracion
+        HOLA := HOLA + 1I;
+    };
+    @(int X) { return(X+1I); } (Y)
+    A := FUNCION1((int X) { return(X+1I); } (Y->B) -> B);       @ Expresion lambda en una llamada a funcion
+}

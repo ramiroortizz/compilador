@@ -47,7 +47,7 @@ public class AS5 extends AccionSemantica{
             Parser.yylval = new ParserVal(tablaSimbolo.get(numeroStr));
             return new Token(258,valor,numeroStr, contadorLineas.get());
         } else {
-            return new Token(258,-18,numeroStr, contadorLineas.get());
+            return new Token(300,-18,numeroStr, contadorLineas.get());
         }
     }
 }

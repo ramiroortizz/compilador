@@ -3,6 +3,7 @@
 	import main.compilador.AnalizadorLexico;
 	import java.io.*;
 	import main.utilidades.EntradaTablaSimbolos;
+	import main.utilidades.UtilidadesConstantes;
 
 %}
 /* ---- Declaración de tokens ---- */
@@ -91,8 +92,10 @@ lista_variables
 var
     : IDENTIFICADOR
     {
+
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada");
-        $$ = $1;
+        $$.obj.setTipo("int");
+        $$.obj.setUso("variable");
     }
     | prefijado
     {
@@ -108,7 +111,10 @@ prefijado
 /* ----------- FUNCIONES ----------- */
 
 funcion
-    : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}'                  { System.out.println("Linea "+ AnalizadorLexico.getcontador_lineas().get() + ": Funcion detectada");}
+    : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}'                  {
+    $2.obj.setTipo($1.obj.getTipo());
+    $2.obj.setUso("funcion");
+    System.out.println("Linea "+ AnalizadorLexico.getcontador_lineas().get() + ": Funcion detectada");}
     /* Falta el ')' */
     | tipo IDENTIFICADOR '(' lista_parametros error '{' lista_sentencias '}'                { System.err.println("Error sintáctico: falta ')' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     /* Falta la llave de apertura '{' */
@@ -130,9 +136,19 @@ lista_parametros
     ;
 
 parametro
-    : tipo IDENTIFICADOR
+    : tipo IDENTIFICADOR {
+    $2.obj.setTipo("int");
+    $2.obj.setUso("variable");
+    }
     | CR tipo IDENTIFICADOR        /* Tema 25 */
+    {
+    $3.obj.setTipo("int");
+    $3.obj.setUso("variable");
+    }
     | LAMBDA IDENTIFICADOR         /* Tema 28 */
+    {
+    $2.obj.setTipo("lambda");        /* PREGUNTAR ESTO */
+    $2.obj.setUso("lambda");}
     | parametro_error
     | parametro_sin_tipo
     ;
@@ -161,12 +177,12 @@ asignacion
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
         $$.obj.setValor($3.obj.getValor());
-        ManejadorTerceto.getInstance().nuevo(':=',$1.obj,$3.obj);
+        ManejadorTerceto.getInstance().nuevo(":=",$1.obj.toString(),$3.obj.toString());
       }
     | prefijado ASIGN_DOBLE expresion
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación prefijada detectada: ");
-        ManejadorTerceto.getInstance().nuevo(':=',$1.obj,$3.obj);
+        ManejadorTerceto.getInstance().nuevo(":=",$1.obj.toString(),$3.obj.toString());
       }
     | lista_variables '=' lista_constantes
       {
@@ -206,10 +222,49 @@ seleccion_error
     ;
 
 iteracion
-    : FOR encabezado_for bloque                                 { System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia FOR detectada"); }
+    : FOR encabezado_for bloque
+          {
+                    // recuperamos los datos del encabezado
+                    String id = $2[0];       // identificador
+                    String desde = $2[1];    // valor inicial
+                    String hasta = $2[2];    // valor final
+                    int cmpTerceto = Integer.parseInt($2[3]);  // CMP
+                    int saltoCond = Integer.parseInt($2[4]);   // BGT
+
+                    ManejadorTerceto mt = ManejadorTerceto.getInstance();
+
+                    // incremento
+                    int t4 = mt.nuevo("+", id, "1");
+                    mt.nuevo(":=", id, "[" + t4 + "]");
+
+                    // salto al cmp
+                    mt.nuevo("JMP", "[" + cmpTerceto + "]", "");
+
+                    // completar salto condicional
+                    int posFin = mt.getTercetos().size() + 1;
+                    mt.getTercetos().get(saltoCond - 1).setOperador2("[" + posFin + "]");
+                }
     ;
  encabezado_for
     : '(' IDENTIFICADOR FROM constante TO constante ')'
+    {
+
+          ManejadorTerceto mt = ManejadorTerceto.getInstance();
+
+                    // inicialización
+                    int t1 = mt.nuevo(":=", $2.obj.getValor().toString(), $4.obj.getValor().toString());
+                    int t2 = mt.nuevo("CMP", $2.obj.getValor().toString(), $6.obj.getValor().toString());
+                    int t3 = mt.nuevo("BGT", "[" + t2 + "]", "");
+
+                    // devolvemos toda la info como arreglo de Strings
+                    String[] info = new String[5];
+                    info[0] = $2.obj.getValor().toString();     // identificador
+                    info[1] = $4.obj.getValor().toString();     // desde
+                    info[2] = $6.obj.getValor().toString();     // hasta
+                    info[3] = Integer.toString(t2); // CMP
+                    info[4] = Integer.toString(t3); // BGT
+                    $$ = info;
+    }
     | IDENTIFICADOR FROM constante TO constante                     { System.err.println("Error sintactico : Faltan los ( ) en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | '(' IDENTIFICADOR FROM constante TO constante                 { System.err.println("Error sintactico : Faltan  ) en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | IDENTIFICADOR FROM constante TO constante ')'                 { System.err.println("Error sintactico : Faltan  ( en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
@@ -229,12 +284,12 @@ impresion
     : PRINT '(' CADENA ')'
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de cadena detectada");
-        ManejadorTerceto.getInstance().nuevo('print',$3.obj,null);
+        ManejadorTerceto.getInstance().nuevo("print",$3.obj.toString(),null);
       }
     | PRINT '(' expresion ')'
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de expresión detectada");
-        ManejadorTerceto.getInstance().nuevo('print',$3.obj,null);
+        ManejadorTerceto.getInstance().nuevo("print",$3.obj.toString(),null);
       }
     | error_impresion
     ;
@@ -246,7 +301,7 @@ retorno
     : RETURN '(' expresion ')'
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia RETURN detectada");
-        ManejadorTerceto.getInstance().nuevo('return',$3.obj,null);
+        ManejadorTerceto.getInstance().nuevo("return",$3.obj.toString(),null);
       }
     | RETURN '(' ')'                                        { System.err.println("Error sintactico : Falta el argumento en el retorno( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     ;
@@ -254,8 +309,8 @@ retorno
 
 /* ----------- EXPRESIONES ----------- */
 expresion
-    : expresion '+' termino                                 {ManejadorTerceto.getInstance().nuevo('+',$1.obj,$3.obj);}
-    | expresion '-' termino                                 {ManejadorTerceto.getInstance().nuevo('-',$1.obj,$3.obj);}
+    : expresion '+' termino                                 {ManejadorTerceto.getInstance().nuevo("+",$1.obj.toString(),$3.obj.toString());}
+    | expresion '-' termino                                 {ManejadorTerceto.getInstance().nuevo("-",$1.obj.toString(),$3.obj.toString());}
     | termino
     | expresion '+' fin_expr                                { System.err.println("Error sintactico : Falta la expresion de la derecha en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | expresion '-' fin_expr                                { System.err.println("Error sintactico : Falta la expresion de la derecha en el - ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
@@ -268,8 +323,8 @@ fin_expr
     ;
 
 termino
-    :termino '*' factor                                     { ManejadorTerceto.getInstance().nuevo('*',$1.obj,$3.obj);}
-    | termino '/' factor                                    { ManejadorTerceto.getInstance().nuevo('/',$1.obj,$3.obj);}
+    :termino '*' factor                                     { ManejadorTerceto.getInstance().nuevo("*",$1.obj.toString(),$3.obj.toString());}
+    | termino '/' factor                                    { ManejadorTerceto.getInstance().nuevo("/",$1.obj.toString(),$3.obj.toString());}
     | factor
     | termino '*' fin_expr                                  { System.err.println("Error sintactico : Falta el termino en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | termino '/'  fin_expr                                 { System.err.println("Error sintactico : Falta el termino en el / ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
@@ -281,7 +336,18 @@ termino
 
 factor
     : IDENTIFICADOR
-    | constante
+    | constante {
+                    TablaSimbolo ts = TablaSimbolo.getInstance();
+
+                    // Obtenemos la constante positiva (la reconoció el analizador léxico)
+                    EntradaTablaSimbolos entradaPos = $1.obj;
+                    String lexemaPos = entradaPos.getValor().toString();
+                    String tipo = entradaPos.getTipo();
+
+                    if (!UtilidadesConstantes.validarPositivo(lexemaPos)){
+                        System.err.println("Error semantico: constante positiva " + lexemaPos + " fuera de rango (linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                    }
+     }
     | '-' constante   {
                           TablaSimbolo ts = TablaSimbolo.getInstance();
 

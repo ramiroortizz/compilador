@@ -9,8 +9,10 @@ public class LectorCodigoFuente {
     private int currentChar;
 
     public LectorCodigoFuente(String recursoArchivo) {
+        System.out.println("Directorio actual: " + System.getProperty("user.dir"));
         try {
-            InputStream is = getClass().getResourceAsStream(recursoArchivo);
+
+            InputStream is = new java.io.FileInputStream(recursoArchivo);
             if (is == null) throw new RuntimeException("No se encontró el archivo de código fuente: " + recursoArchivo);
 
             reader = new BufferedReader(new InputStreamReader(is));

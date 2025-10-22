@@ -17,7 +17,7 @@ public class AS4 extends AccionSemantica{
 
         try {
             int valor = Integer.parseInt(numeroStr); // convierte a int
-            if (valor >= -32768 && valor <= 32767) {
+            if (valor <= 32768) {
                 if (!tablaSimbolo.contiene(numeroStr)) {
                     EntradaTablaSimbolos nuevaEntrada = new EntradaTablaSimbolos("int", Integer.parseInt(numeroStr), "constante", contadorLineas.get());
                     tablaSimbolo.agregarSimbolo(numeroStr,nuevaEntrada);
@@ -26,10 +26,10 @@ public class AS4 extends AccionSemantica{
                 Parser.yylval = new ParserVal(tablaSimbolo.get(numeroStr));
                 return new Token(257, valor, numeroStr, contadorLineas.get());
             }
-            return new Token(257, -17, numeroStr, contadorLineas.get()); //Tuvo un error de fuera de rango
+            return new Token(300, -17, numeroStr, contadorLineas.get()); //Tuvo un error de fuera de rango
         }
         catch (NumberFormatException e) {
-            return new Token(257, -17, numeroStr, contadorLineas.get()); //Tuvo un error de fuera de rango
+            return new Token(300, -17, numeroStr, contadorLineas.get()); //Tuvo un error de fuera de rango
         }
     }
 }

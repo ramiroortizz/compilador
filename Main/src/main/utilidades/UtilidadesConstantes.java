@@ -4,6 +4,19 @@ public class UtilidadesConstantes {
     private static final double FLOAT_MAX = 3.40282347E+38;
     private static final double FLOAT_MIN_NORMAL = 1.17549435E-38;
     private static final int INT_MIN = -32768;
+    private static final int INT_MAX = 32767;
+    public static boolean validarPositivo (String lexema) {
+        if (!(lexema.contains("."))) {
+            try {
+                int valorPositivo = Integer.parseInt(lexema);
+                return valorPositivo <= INT_MAX;
+            } catch (NumberFormatException e) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public static boolean validarNegativo (String lexema){
         if (lexema.contains(".") || lexema.toUpperCase().contains("F")) {
             try {
