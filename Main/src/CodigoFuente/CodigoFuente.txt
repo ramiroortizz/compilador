@@ -1,7 +1,5 @@
 PROGRAMA2{
-    int A;
-    print(&ano&);
-    int HOLA( int J){
-        print(&Culo&);
-    };
+    if ( 10I + 30I > 20I + 30I){
+        print(&hola&);
+    }endif;
 }

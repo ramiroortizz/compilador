@@ -202,16 +202,19 @@ lista_constantes
 seleccion
     : IF bloque_condicion_if bloque ELSE bloque ENDIF
       {
+       System.out.println("El numero de indice del terceto que le llega a la condicion del if es "+ $2);
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF-ELSE detectada");
       }
     | IF bloque_condicion_if bloque ENDIF
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF detectada");
+        System.out.println("El numero de indice del terceto que le llega a la condicion del if es "+ $2);
       }
      | seleccion_error
     ;
 bloque_condicion_if
     : '(' condicion ')'
+                                                                    { $$ = $2; }
     | condicion ')'                                                 { System.err.println("Error sintactico : Falta el '(' en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | '(' condicion                                                 { System.err.println("Error sintactico : Falta el ')' en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | condicion                                                 { System.err.println("Error sintactico : Falta los parentesis en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
@@ -245,7 +248,7 @@ impresion
     : PRINT '(' CADENA ')'
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de cadena detectada");
-        ManejadorTerceto.getInstance().nuevo("print",$3.obj.toString(),null);
+        ManejadorTerceto.getInstance().nuevo("print",$3.sval,null);
       }
     | PRINT '(' expresion ')'
       {
@@ -270,9 +273,11 @@ retorno
 
 /* ----------- EXPRESIONES ----------- */
 expresion
-    : expresion '+' termino                                 {ManejadorTerceto.getInstance().nuevo("+",$1.obj.toString(),$3.obj.toString());}
+    : expresion '+' termino                                 {System.out.println( "+" + $1 + $3.obj.toString());
+                                                            $$ = new ParserVal(ManejadorTerceto.getInstance().nuevo("+",$1.obj.getValor().toString(), $3.obj.getValor().toString()));
+    }
     | expresion '-' termino                                 {ManejadorTerceto.getInstance().nuevo("-",$1.obj.toString(),$3.obj.toString());}
-    | termino
+    | termino                                               { $$ = $1;}
     | expresion '+' fin_expr                                { System.err.println("Error sintactico : Falta la expresion de la derecha en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | expresion '-' fin_expr                                { System.err.println("Error sintactico : Falta la expresion de la derecha en el - ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | '+' termino                                           { System.err.println("Error sintáctico: falta la expresión a la izquierda del '+' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
@@ -387,6 +392,10 @@ lambda_expr
 /* ----------- CONDICIONES ----------- */
 condicion
     : expresion operador expresion
+     {
+              int posCond = ManejadorTerceto.getInstance().nuevo($2.sval, String.valueOf($1.ival), String.valueOf($3.ival));
+
+     }
     | error_condicion
     ;
 error_condicion

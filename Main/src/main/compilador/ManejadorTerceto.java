@@ -32,5 +32,17 @@ public class ManejadorTerceto {
             System.out.println(t.toString());
         }
     }
+    public Terceto getTerceto(int index){
+        return tercetos.get(index - 1);
+    }
+
+    public int getProx(){
+        return tercetos.size() - 1;
+    };
+
+    public void completarSalto(int nroTerceto, int destino){
+        Terceto t = getTerceto(nroTerceto);
+        t.setOperador2("["+  destino + "]");
+    }
 }
 
