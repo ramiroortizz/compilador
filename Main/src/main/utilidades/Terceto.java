@@ -3,13 +3,13 @@ package main.utilidades;
 public class Terceto {
     private int numero;
     private String operador;
-    private String operador1;
-    private String operador2;
-    public Terceto (int numero, String operador, String operador1, String operador2) {
+    private Operando operando1;
+    private Operando operando2;
+    public Terceto (int numero, String operador, Operando operando1, Operando operando2) {
         this.numero = numero;
         this.operador = operador;
-        this.operador1 = operador1;
-        this.operador2 = operador2;
+        this.operando1 = operando1;
+        this.operando2 = operando2;
     }
 
     @Override
@@ -17,8 +17,8 @@ public class Terceto {
         return "Terceto{" +
                 "numero=" + numero +
                 ", operador='" + operador + '\'' +
-                ", operador1='" + operador1 + '\'' +
-                ", operador2='" + operador2 + '\'' +
+                ", operador1='" + operando1.toString() + '\'' +
+                ", operador2='" + operando2.toString() + '\'' +
                 '}';
     }
     public int getNumero() {
@@ -33,16 +33,16 @@ public class Terceto {
     public void setOperador(String operador) {
         this.operador = operador;
     }
-    public String getOperador1() {
-        return operador1;
+    public Operando getOperando1() {
+        return operando1;
     }
-    public void setOperador1(String operador1) {
-        this.operador1 = operador1;
+    public void setOperando1(Operando operando1) {
+        this.operando1 = operando1;
     }
-    public String getOperador2() {
-        return operador2;
+    public Operando getOperando2() {
+        return operando2;
     }
-    public void setOperador2(String operador2) {
-        this.operador2 = operador2;
+    public void setOperando2(Operando operando2) {
+        this.operando2 = operando2;
     }
 }

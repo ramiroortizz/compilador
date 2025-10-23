@@ -1,8 +1,8 @@
 package main.compilador;
 
+import main.utilidades.Operando;
 import main.utilidades.Terceto;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,7 +16,7 @@ public class ManejadorTerceto {
         return instancia;
     }
     private ManejadorTerceto(){}
-    public int nuevo (String operador, String op1, String op2){
+    public int nuevo (String operador, Operando op1, Operando op2){
         int numero = tercetos.size() + 1;
         tercetos.add(new Terceto(numero, operador, op1, op2));
         return numero;
@@ -42,7 +42,7 @@ public class ManejadorTerceto {
 
     public void completarSalto(int nroTerceto, int destino){
         Terceto t = getTerceto(nroTerceto);
-        t.setOperador2("["+  destino + "]");
+        t.setOperando2("["+  destino + "]");
     }
 }
 
