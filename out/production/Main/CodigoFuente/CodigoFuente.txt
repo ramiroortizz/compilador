@@ -1,21 +1,5 @@
 PROGRAMA2{
-    int A;
-    int B;
-    int C;
-    A := 32768I;
-    B := 30I + 50I;
-    C := 30I * 10I + 40I / 70I;
-
-    A,B,C = 30I,10I,5I;
-
-    if (J+3I >= T) {
-    A := 3I+ 4I;}
-    else {
-    B := 3I + 4I;
-    C := 5I + 2I;}
-    endif;
-    for (A from 30I to 60I) {
-    A := 30I + 2I;
-    C := A + 3I;
-    };
+  for (HOLA from 1I to 10I){
+    print(1I);
+  };
 }

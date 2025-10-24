@@ -15,35 +15,15 @@ public class Terceto {
     @Override
     public String toString() {
         if (operando1 == null && operando2 == null){
-            return "Terceto{" +
-                    "numero=" + numero +
-                    ", operador='" + operador + '\'' +
-                    ", operando1='" + "NULO"+ '\'' +
-                    ", operando2='" + "NULO" + '\'' +
-                    '}';
+            return numero + " ( " + operador + " , - " + ", - " + " ) ";
         }
         if (operando1 == null){
-            return "Terceto{" +
-                    "numero=" + numero +
-                    ", operador='" + operador + '\'' +
-                    ", operando1='" + "NULO"+ '\'' +
-                    ", operando2='" + operando2.toString() + '\'' +
-                    '}';
+            return numero + " ( " + operador + " , - , " + operando2.toString() + " ) ";
         }
         if (operando2 == null){
-            return "Terceto{" +
-                    "numero=" + numero +
-                    ", operador='" + operador + '\'' +
-                    ", operando1='" + operando1.toString()+ '\'' +
-                    ", operando2='" + "NULO" + '\'' +
-                    '}';
+            return numero + " ( " + operador + " , " + operando1.toString() + " , - " + ") ";
         }
-        return "Terceto{" +
-                "numero=" + numero +
-                ", operador='" + operador + '\'' +
-                ", operando1='" + operando1.toString() + '\'' +
-                ", operando2='" + operando2.toString() + '\'' +
-                '}';
+        return numero + " ( " + operador + " , " + operando1.toString() + " , " + operando2.toString() + " ) ";
     }
     public int getNumero() {
         return numero;
