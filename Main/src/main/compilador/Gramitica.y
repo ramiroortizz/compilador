@@ -210,7 +210,13 @@ asignacion
         Operando[] arr_constantes = (Operando[]) $3.obj;
         ManejadorTerceto manejador = ManejadorTerceto.getInstance();
         for (int i = 0; i<arr_identificadores.length; i++){
-            manejador.nuevo("=",arr_identificadores[i],arr_constantes[i]);}
+            if (arr_constantes[i] == null){
+                manejador.nuevo("=",arr_identificadores[i], null);
+            }
+            else{
+                manejador.nuevo("=",arr_identificadores[i],arr_constantes[i]);
+            }
+        }
       }
     | IDENTIFICADOR ASIGN_DOBLE  ';'                                   { System.err.println("Error sintáctico: falta la expresión en la asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
     | ASIGN_DOBLE expresion                                             { System.err.println("Error sintáctico: falta el IDENTIFICADOR en la asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")");}
@@ -246,7 +252,7 @@ seleccion
     | IF bloque_condicion_if bloque marca
       {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF detectada");
-        ManejadorTeceto.getInstance().completarSalto(true,$2.ival,ManejadorTerceto.getInstance().getProx());
+        ManejadorTerceto.getInstance().completarSalto(true,$2.ival,ManejadorTerceto.getInstance().getProx());
       }
      | seleccion_error
     ;
@@ -273,10 +279,22 @@ seleccion_error
     ;
 
 iteracion
-    : FOR encabezado_for bloque
+    : FOR encabezado_for bloque                                     {
+                                                                    Operando op1 = (Operando) $2.obj;
+                                                                    ManejadorTerceto.getInstance().nuevo("BI", op1, null);
+                                                                    ManejadorTerceto.getInstance().completarSalto(true, $2.ival, ManejadorTerceto.getInstance().getProx());
+                                                                    }
     ;
 encabezado_for
-    : '(' IDENTIFICADOR FROM constante TO constante ')'
+    : '(' IDENTIFICADOR FROM constante TO constante ')'             { EntradaTablaSimbolos entrada1 = (EntradaTablaSimbolos) $4.obj;
+                                                                      EntradaTablaSimbolos entrada2 = (EntradaTablaSimbolos) $6.obj;
+                                                                      OperandoPuntero op1 = new OperandoPuntero(entrada1);
+                                                                      OperandoPuntero op2 = new OperandoPuntero(entrada2);
+                                                                      $$.obj = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("<=",op1,op2)); //A este valor es donde se tiene que volver cada vez que termine el ciclo
+
+                                                                      Operando ope1 = (Operando) $$.obj;
+                                                                      $$.ival = ManejadorTerceto.getInstance().nuevo("BF", ope1, null);
+                                                                      }
     | IDENTIFICADOR FROM constante TO constante                     { System.err.println("Error sintactico : Faltan los ( ) en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | '(' IDENTIFICADOR FROM constante TO constante                 { System.err.println("Error sintactico : Faltan  ) en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     | IDENTIFICADOR FROM constante TO constante ')'                 { System.err.println("Error sintactico : Faltan  ( en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }

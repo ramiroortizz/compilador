@@ -14,4 +14,8 @@ PROGRAMA2{
     B := 3I + 4I;
     C := 5I + 2I;}
     endif;
+    for (A from 30I to 60I) {
+    A := 30I + 2I;
+    C := A + 3I;
+    };
 }
