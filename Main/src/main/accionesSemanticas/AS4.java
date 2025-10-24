@@ -19,7 +19,7 @@ public class AS4 extends AccionSemantica{
             int valor = Integer.parseInt(numeroStr); // convierte a int
             if (valor <= 32768) {
                 if (!tablaSimbolo.contiene(numeroStr)) {
-                    EntradaTablaSimbolos nuevaEntrada = new EntradaTablaSimbolos("int", Integer.parseInt(numeroStr), "constante", contadorLineas.get());
+                    EntradaTablaSimbolos nuevaEntrada = new EntradaTablaSimbolos("int", numeroStr, "constante", contadorLineas.get());
                     tablaSimbolo.agregarSimbolo(numeroStr,nuevaEntrada);
                 }
 

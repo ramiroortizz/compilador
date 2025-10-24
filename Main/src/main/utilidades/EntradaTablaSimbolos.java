@@ -27,6 +27,8 @@ public class EntradaTablaSimbolos {
         return valor;
     }
 
+    public String getStringValor() {return valor.toString();}
+
     public void setValor(Object valor) {
         this.valor = valor;
     }

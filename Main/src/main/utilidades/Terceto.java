@@ -14,11 +14,35 @@ public class Terceto {
 
     @Override
     public String toString() {
+        if (operando1 == null && operando2 == null){
+            return "Terceto{" +
+                    "numero=" + numero +
+                    ", operador='" + operador + '\'' +
+                    ", operando1='" + "NULO"+ '\'' +
+                    ", operando2='" + "NULO" + '\'' +
+                    '}';
+        }
+        if (operando1 == null){
+            return "Terceto{" +
+                    "numero=" + numero +
+                    ", operador='" + operador + '\'' +
+                    ", operando1='" + "NULO"+ '\'' +
+                    ", operando2='" + operando2.toString() + '\'' +
+                    '}';
+        }
+        if (operando2 == null){
+            return "Terceto{" +
+                    "numero=" + numero +
+                    ", operador='" + operador + '\'' +
+                    ", operando1='" + operando1.toString()+ '\'' +
+                    ", operando2='" + "NULO" + '\'' +
+                    '}';
+        }
         return "Terceto{" +
                 "numero=" + numero +
                 ", operador='" + operador + '\'' +
-                ", operador1='" + operando1.toString() + '\'' +
-                ", operador2='" + operando2.toString() + '\'' +
+                ", operando1='" + operando1.toString() + '\'' +
+                ", operando2='" + operando2.toString() + '\'' +
                 '}';
     }
     public int getNumero() {

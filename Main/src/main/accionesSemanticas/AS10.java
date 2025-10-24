@@ -20,8 +20,8 @@ public class AS10 extends AccionSemantica{
         // Preguntar si esta en tabla de simbolos
         if (!tablaSimbolo.contiene(resultado)){
             // Si no esta en la tabla de simbolos se crea una nueva entrada y se le pasa al sintactico por yylval la entrada de la tabla de simbolos que corresponde
-            // pasa a yylval la entrada a la tabla de simbolos con ese valor (No es necesario que pase el valor en si porque le esta pasando toda la informacion que tiene de ese identificador)
-            EntradaTablaSimbolos nuevaEntrada = new EntradaTablaSimbolos(null,null,null,contadorLineas.get());
+            // pasa a yylval la entrada a la tabla de simbolos con ese valor
+            EntradaTablaSimbolos nuevaEntrada = new EntradaTablaSimbolos(null,resultado,null,contadorLineas.get());
             tablaSimbolo.agregarSimbolo(resultado,nuevaEntrada);
             Parser.yylval = new ParserVal(nuevaEntrada);
 

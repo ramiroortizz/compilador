@@ -1,6 +1,15 @@
 package main.utilidades;
 
 public class OperandoTerceto implements Operando{
-
-    public OperandoTerceto (int id_operando)
+    int id_terceto;
+    public OperandoTerceto (int id_operando){
+        this.id_terceto = id_operando;
+    }
+    @Override
+    public String toString(){
+        return "["+id_terceto+"]";
+    }
+    public int getId(){
+        return id_terceto;
+    }
 }

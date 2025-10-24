@@ -5,4 +5,8 @@ public class OperandoPuntero implements Operando{
     public OperandoPuntero (EntradaTablaSimbolos entradaTablaSimbolos){
         this.referencia = entradaTablaSimbolos;
     }
+    @Override
+    public String toString(){
+        return this.referencia.getStringValor();
+    }
 }
