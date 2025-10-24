@@ -109,9 +109,7 @@ lista_variables
 var
     : IDENTIFICADOR
     {
-
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada");
-
     }
     | prefijado
     {
@@ -128,8 +126,7 @@ prefijado
 /* ----------- FUNCIONES ----------- */
 
 funcion
-    : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}'                  {
-    System.out.println("Linea "+ AnalizadorLexico.getcontador_lineas().get() + ": Funcion detectada");}
+    : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}'                  { System.out.println("Linea "+ AnalizadorLexico.getcontador_lineas().get() + ": Funcion detectada");}
     /* Falta el ')' */
     | tipo IDENTIFICADOR '(' lista_parametros error '{' lista_sentencias '}'                { System.err.println("Error sintáctico: falta ')' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
     /* Falta la llave de apertura '{' */
@@ -193,7 +190,7 @@ asignacion
 
         //Para la expresion hay que tomar lo que nos de "expresion" que como viene de abajo lo puedo obligar a que traiga un objeto de tipo Operando
         Operando op2 = (Operando) $3.obj;
-        //Por ultimo creo el terceto nuevo papa
+        //Por ultimo creo el terceto nuevo
         ManejadorTerceto.getInstance().nuevo(":=",op1,op2);
       }
     | prefijado ASIGN_DOBLE expresion
