@@ -404,11 +404,14 @@ factor
 
                     // Obtenemos la constante positiva (la reconoció el analizador léxico)
                     EntradaTablaSimbolos entradaPos = (EntradaTablaSimbolos) $1.obj;
-                    String lexemaPos = entradaPos.getValor().toString();
+                    String lexemaPos = entradaPos.getLexema().toString();
                     String tipo = entradaPos.getTipo();
 
                     if (!UtilidadesConstantes.validarPositivo(lexemaPos)){
                         System.err.println("Error semantico: constante positiva " + lexemaPos + " fuera de rango (linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                        entradaPos.setLexema(32767);
+                        Operando resultado_error = new OperandoPuntero(entradaPos);
+                        $$ = new ParserVal(resultado_error);
                     }
                     else{
                         Operando resultado = new OperandoPuntero(entradaPos);
@@ -438,7 +441,8 @@ factor
                                       tipo,                      // mismo tipo (int o float)
                                       lexemaNeg,                 // valor con el signo
                                       "constante",               // uso
-                                      AnalizadorLexico.getcontador_lineas().get() // línea actual
+                                      AnalizadorLexico.getcontador_lineas().get(), // línea actual
+                                      null
                                   );
                                   ts.agregarSimbolo(lexemaNeg, entradaNeg);
                               }

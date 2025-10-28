@@ -704,7 +704,7 @@ final static String yyrule[] = {
 "constante : FLOAT_F",
 };
 
-//#line 537 "Gramitica.y"
+//#line 541 "Gramitica.y"
 	private AnalizadorLexico a_lexico;
 	public Parser(AnalizadorLexico a_lexico){
         this.a_lexico = a_lexico;
@@ -1309,11 +1309,14 @@ case 105:
 
                     /* Obtenemos la constante positiva (la reconoció el analizador léxico)*/
                     EntradaTablaSimbolos entradaPos = (EntradaTablaSimbolos) val_peek(0).obj;
-                    String lexemaPos = entradaPos.getValor().toString();
+                    String lexemaPos = entradaPos.getLexema().toString();
                     String tipo = entradaPos.getTipo();
 
                     if (!UtilidadesConstantes.validarPositivo(lexemaPos)){
                         System.err.println("Error semantico: constante positiva " + lexemaPos + " fuera de rango (linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                        entradaPos.setLexema(32767);
+                        Operando resultado_error = new OperandoPuntero(entradaPos);
+                        yyval = new ParserVal(resultado_error);
                     }
                     else{
                         Operando resultado = new OperandoPuntero(entradaPos);
@@ -1322,13 +1325,13 @@ case 105:
      }
 break;
 case 106:
-//#line 418 "Gramitica.y"
+//#line 421 "Gramitica.y"
 {
                           TablaSimbolo ts = TablaSimbolo.getInstance();
 
                           /* Obtenemos la constante positiva (la reconoció el analizador léxico)*/
                           EntradaTablaSimbolos entradaPos = (EntradaTablaSimbolos) val_peek(0).obj;
-                          String lexemaPos = entradaPos.getValor().toString();
+                          String lexemaPos = entradaPos.getLexema().toString();
                           String tipo = entradaPos.getTipo();
 
                           /* Validamos rango solo para negativos*/
@@ -1346,7 +1349,8 @@ case 106:
                                       tipo,                      /* mismo tipo (int o float)*/
                                       lexemaNeg,                 /* valor con el signo*/
                                       "constante",               /* uso*/
-                                      AnalizadorLexico.getcontador_lineas().get() /* línea actual*/
+                                      AnalizadorLexico.getcontador_lineas().get(), /* línea actual*/
+                                      null
                                   );
                                   ts.agregarSimbolo(lexemaNeg, entradaNeg);
                               }
@@ -1356,49 +1360,49 @@ case 106:
                       }
 break;
 case 111:
-//#line 453 "Gramitica.y"
+//#line 457 "Gramitica.y"
 { System.err.println("Error sintactico : Faltan operador entre las constantes ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
 break;
 case 117:
-//#line 469 "Gramitica.y"
+//#line 473 "Gramitica.y"
 { System.err.println("Error sintactico : Falta el parametro formal( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
 break;
 case 118:
-//#line 470 "Gramitica.y"
+//#line 474 "Gramitica.y"
 { System.err.println("Error sintactico : Falta la flecha que indica a que parametro real pertenece( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
 break;
 case 119:
-//#line 473 "Gramitica.y"
+//#line 477 "Gramitica.y"
 { System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia TRUNC detectada correctamente"); }
 break;
 case 120:
-//#line 474 "Gramitica.y"
+//#line 478 "Gramitica.y"
 { System.err.println("Error sintactico : Falta el ')' en la sentencia trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
 break;
 case 121:
-//#line 475 "Gramitica.y"
+//#line 479 "Gramitica.y"
 { System.err.println("Error sintactico : Falta la expresion dentro de trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
 break;
 case 122:
-//#line 476 "Gramitica.y"
+//#line 480 "Gramitica.y"
 { System.err.println("Error sintactico : Falta el '(' en la sentencia trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
 break;
 case 123:
-//#line 477 "Gramitica.y"
+//#line 481 "Gramitica.y"
 { System.err.println("Error sintactico : Expresion invalida dentro de trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
 break;
 case 125:
-//#line 482 "Gramitica.y"
+//#line 486 "Gramitica.y"
 { System.err.println("Error sintactico : Falta '(' y ')' en la sentencia trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
 break;
 case 126:
-//#line 487 "Gramitica.y"
+//#line 491 "Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Expresion Lambda detectada");
     }
 break;
 case 127:
-//#line 496 "Gramitica.y"
+//#line 500 "Gramitica.y"
 {
               Operando op1 = (Operando) val_peek(2).obj;
               Operando op2 = (Operando) val_peek(0).obj;
@@ -1407,22 +1411,22 @@ case 127:
      }
 break;
 case 129:
-//#line 505 "Gramitica.y"
+//#line 509 "Gramitica.y"
 { System.err.println("Error sintactico : Falta una expresion en la condicion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
 break;
 case 130:
-//#line 506 "Gramitica.y"
+//#line 510 "Gramitica.y"
 { System.err.println("Error sintactico : Falta el comparador en la condicion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
 break;
 case 131:
-//#line 507 "Gramitica.y"
+//#line 511 "Gramitica.y"
 { System.err.println("Error sintactico : Falta el comparador en la condicion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
 break;
 case 141:
-//#line 527 "Gramitica.y"
+//#line 531 "Gramitica.y"
 { System.err.println("Error sintactico : Falta el contenido del bloque( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
 break;
-//#line 1349 "Parser.java"
+//#line 1353 "Parser.java"
 //########## END OF USER-SUPPLIED ACTIONS ##########
     }//switch
     //#### Now let's reduce... ####

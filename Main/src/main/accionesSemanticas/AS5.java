@@ -41,7 +41,7 @@ public class AS5 extends AccionSemantica{
         TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
         if (valor != null) {
             if (!tablaSimbolo.contiene(numeroStr)){
-                EntradaTablaSimbolos nuevaEntrada = new EntradaTablaSimbolos("float", valor, "constante", contadorLineas.get());
+                EntradaTablaSimbolos nuevaEntrada = new EntradaTablaSimbolos("float", valor, "constante", contadorLineas.get(),null);
                 tablaSimbolo.agregarSimbolo(numeroStr,nuevaEntrada);
             }
             Parser.yylval = new ParserVal(tablaSimbolo.get(numeroStr));

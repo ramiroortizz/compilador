@@ -2,19 +2,26 @@ package main.utilidades;
 
 public class EntradaTablaSimbolos {
     private String tipo;            //Indica el tipo de entrada "String, int, float..."
-    private Object valor;           //Valor que contiene esa entrada
+    private Object lexema;           //Valor que contiene esa entrada
     private String uso;             //Constante, variable, funcion
+    private String ambito;          //Representa el ambito al que pertenece esa entrada de
     private int lineaDeclarado;     //Indica la linea en la que se declaro por si tiene un error3
 
-    public EntradaTablaSimbolos(String tipo, Object valor, String uso, int lineaDeclarado){
+    public EntradaTablaSimbolos(String tipo, Object lexema, String uso, int lineaDeclarado, String ambito){
         this.tipo = tipo;
-        this.valor = valor;
+        this.lexema = lexema;
         this.uso = uso;
         this.lineaDeclarado = lineaDeclarado;
+        this.ambito = ambito;
     }
 
     //getters y setters
-
+    public void setAmbito(String nuevoAmbito){
+        this.ambito = nuevoAmbito;
+    }
+    public String getAmbito(){
+        return ambito;
+    }
     public String getTipo() {
         return tipo;
     }
@@ -23,14 +30,14 @@ public class EntradaTablaSimbolos {
         this.tipo = tipo;
     }
 
-    public Object getValor() {
-        return valor;
+    public Object getLexema() {
+        return lexema;
     }
 
-    public String getStringValor() {return valor.toString();}
+    public String getStringValor() {return lexema.toString();}
 
-    public void setValor(Object valor) {
-        this.valor = valor;
+    public void setLexema(Object valor) {
+        this.lexema = valor;
     }
 
     public String getUso() {
@@ -53,9 +60,10 @@ public class EntradaTablaSimbolos {
     public String toString() {
         return "{" +
                 "tipo='" + tipo + '\'' +
-                ", valor=" + valor +
+                ", lexema=" + lexema +
                 ", uso='" + uso + '\'' +
                 ", linea=" + lineaDeclarado +
+                ", ambito="+ ambito +
                 '}';
     }
 }

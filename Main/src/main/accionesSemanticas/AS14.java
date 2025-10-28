@@ -1,6 +1,9 @@
 package main.accionesSemanticas;
 
 import java.util.concurrent.atomic.AtomicInteger;
+
+import main.compilador.Parser;
+import main.compilador.ParserVal;
 import main.compilador.Token;
 
 public class AS14 extends AccionSemantica {
@@ -15,21 +18,27 @@ public class AS14 extends AccionSemantica {
 
         switch (op) {
             case "<=":
+                Parser.yylval = new ParserVal("<=");
                 t = new Token(274, 0, "<=", contadorLineas.get());
                 break;
             case ">=":
+                Parser.yylval = new ParserVal(">=");
                 t = new Token(273, 0, ">=", contadorLineas.get());
                 break;
             case "==":
+                Parser.yylval = new ParserVal("==");
                 t = new Token(271, 0, "==", contadorLineas.get());
                 break;
             case "=!":
+                Parser.yylval = new ParserVal("=!");
                 t = new Token(272, 0, "=!", contadorLineas.get());
                 break;
             case ":=":
+                Parser.yylval = new ParserVal(":=");
                 t = new Token(270, 0, ":=", contadorLineas.get());
                 break;
             case "->":
+                Parser.yylval = new ParserVal("->");
                 t = new Token(275, 0, "->", contadorLineas.get());
                 break;
             default:
