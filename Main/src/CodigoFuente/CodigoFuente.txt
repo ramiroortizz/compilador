@@ -1,5 +1,4 @@
 PROGRAMA2{
-  for (HOLA from 1I to 10I){
-    print(1I);
-  };
+    int A;
+    int B;
 }
