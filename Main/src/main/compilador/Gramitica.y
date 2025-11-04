@@ -9,6 +9,7 @@
 	import main.utilidades.OperandoTerceto;
 	import main.utilidades.OperandoString;
 	import main.compilador.ManejadorAmbitos;
+	import java.util.Objects;
 
 %}
 /* ---- Declaración de tokens ---- */
@@ -90,7 +91,30 @@ tipo
 lista_variables
     : var                                                   {
                                                              EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) $1.obj;
-                                                             entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+
+                                                             if (entrada != null){
+                                                                // Primero se fija si existe en la tabla de simbolos
+                                                                String clave = (String) entrada.getLexema() + ":" + ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                if (TablaSimbolo.getInstance().contiene(clave)){
+                                                                    //Si existe se fija si el ambito es el mismo
+                                                                    if (Objects.equals(TablaSimbolo.getInstance().get(clave).getAmbito(), ManejadorAmbitos.getInstance().getAmbitoActual())){
+                                                                        System.err.println("Error: Intentaste declarar una variable que ya esta declarada en ese ambito");
+                                                                    }
+                                                                    //Si no es el mismo se agrega a la tabla de simbolos
+                                                                    else{
+                                                                        entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                        TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+                                                                        }
+
+                                                                }
+                                                                // Si no existia esa entrada se agrega
+                                                                else{
+                                                                    entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                    TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+                                                                }
+                                                             }
+
+
                                                              OperandoPuntero op_puntero= new OperandoPuntero(entrada);
                                                              Operando[] resultado = {op_puntero};
                                                              $$.obj = resultado;
@@ -132,24 +156,48 @@ funcion
     ;
 
 inicio_funcion
-    : tipo IDENTIFICADOR '(' lista_parametros ')' '{'
-    {
-        EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) $2.obj;
-        identificador.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
-        ManejadorAmbitos.getInstance().nuevoAmbito((String) identificador.getLexema());
-    }
-    | tipo IDENTIFICADOR '(' lista_parametros error '{'               { System.err.println("Error sintáctico: falta ')' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
-    | tipo IDENTIFICADOR '(' lista_parametros ')' error                 { System.err.println("Error sintáctico: falta '{' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+    : tipo IDENTIFICADOR '('
+                                                             {
+                                                             EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) $2.obj;
+
+                                                             if (entrada != null){
+                                                                // Primero se fija si existe en la tabla de simbolos
+                                                                String clave = (String) entrada.getLexema() + ":" + ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                if (TablaSimbolo.getInstance().contiene(clave)){
+                                                                    //Si existe se fija si el ambito es el mismo
+                                                                    if (Objects.equals(TablaSimbolo.getInstance().get(clave).getAmbito(), ManejadorAmbitos.getInstance().getAmbitoActual())){
+                                                                        System.err.println("Error: Intentaste declarar una funcion que ya esta declarada en ese ambito");
+                                                                    }
+                                                                    //Si no es el mismo se agrega a la tabla de simbolos
+                                                                    else{
+                                                                        String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                        entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                        TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+                                                                        ManejadorAmbitos.getInstance().nuevoAmbito(ambitoActual + ":" + (String) entrada.getLexema());
+                                                                        }
+
+                                                                }
+                                                                // Si no existia esa entrada se agrega
+                                                                else{
+                                                                    String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                    entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                    TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+                                                                    ManejadorAmbitos.getInstance().nuevoAmbito(ambitoActual + ":" + (String) entrada.getLexema());
+                                                                }
+                                                             }
+                                                             }
+
     | tipo '(' lista_parametros ')' '{'                                 { System.err.println("Error sintáctico: falta el nombre en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
     | IDENTIFICADOR '(' lista_parametros ')' '{'                        { System.err.println("Error sintáctico: falta el tipo en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
     ;
 fin_funcion
-    : lista_sentencias '}'
-    {
+    : lista_parametros ')' '{' lista_sentencias '}'                     {
         System.out.println("Linea "+ AnalizadorLexico.getcontador_lineas().get() + ": Funcion detectada");
         ManejadorAmbitos.getInstance().cerrarAmbito();
     }
-    | lista_sentencias error                { System.err.println("Error sintáctico: falta '}' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+    | lista_parametros error '{'                                        { System.err.println("Error sintáctico: falta ')' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+    | lista_parametros ')' error                                        { System.err.println("Error sintáctico: falta '{' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+    | lista_parametros ')' '{' lista_sentencias error                   { System.err.println("Error sintáctico: falta '}' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
     ;
 
 
@@ -159,8 +207,30 @@ lista_parametros
     ;
 
 parametro
-    : tipo IDENTIFICADOR {
-    }
+    : tipo IDENTIFICADOR                                                {EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) $2.obj;
+
+                                                                         if (entrada != null){
+                                                                         // Primero se fija si existe en la tabla de simbolos
+                                                                         String clave = (String) entrada.getLexema() + ":" + ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                         if (TablaSimbolo.getInstance().contiene(clave)){
+                                                                            //Si existe se fija si el ambito es el mismo
+                                                                            if (Objects.equals(TablaSimbolo.getInstance().get(clave).getAmbito(), ManejadorAmbitos.getInstance().getAmbitoActual())){
+                                                                                System.err.println("Error: Intentaste declarar una variable que ya esta declarada en ese ambito");
+                                                                            }
+                                                                            //Si no es el mismo se agrega a la tabla de simbolos
+                                                                            else{
+                                                                                entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                                TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+                                                                            }
+
+                                                                            }
+                                                                            // Si no existia esa entrada se agrega
+                                                                            else{
+                                                                                entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                                TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+                                                                            }
+                                                                        }
+                                                                        }
     | CR tipo IDENTIFICADOR        /* Tema 25 */
     {
     }
@@ -193,7 +263,7 @@ ejecutable
 asignacion
     : IDENTIFICADOR ASIGN_DOBLE expresion
       {
-        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
+
         //Con esto pongo en identificador la entrada que metio la accion semantica cuando creo el token identificador
         EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) $1.obj;
         //Y aca la meto en el operador 1 del terceto
@@ -203,6 +273,7 @@ asignacion
         Operando op2 = (Operando) $3.obj;
         //Por ultimo creo el terceto nuevo
         ManejadorTerceto.getInstance().nuevo(":=",op1,op2);
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
       }
     | prefijado ASIGN_DOBLE expresion
       {

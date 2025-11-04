@@ -9,13 +9,15 @@ public class ManejadorAmbitos {
 
     private ManejadorAmbitos(){
         this.lista_ambitos = new ArrayList<String>();
-        lista_ambitos.add("PROGRAMAAA");
     }
     public void nuevoAmbito(String nuevo){
         lista_ambitos.add(nuevo);
         System.out.println("Se creo un ambito nuevo");
     }
     public String getAmbitoActual(){
+        if (lista_ambitos.isEmpty()){
+            return "GLOBAL";
+        }
         return lista_ambitos.getLast();
     }
     public void cerrarAmbito(){
