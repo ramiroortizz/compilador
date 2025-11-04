@@ -8,6 +8,7 @@
 	import main.utilidades.OperandoPuntero;
 	import main.utilidades.OperandoTerceto;
 	import main.utilidades.OperandoString;
+	import main.compilador.ManejadorAmbitos;
 
 %}
 /* ---- Declaración de tokens ---- */
@@ -68,7 +69,6 @@ lista_sentencias
     : lista_sentencias sentencia
     | sentencia
     ;
-
 sentencia
     : declarativa
     | ejecutable ';'
@@ -90,6 +90,7 @@ tipo
 lista_variables
     : var                                                   {
                                                              EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) $1.obj;
+                                                             entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
                                                              OperandoPuntero op_puntero= new OperandoPuntero(entrada);
                                                              Operando[] resultado = {op_puntero};
                                                              $$.obj = resultado;
@@ -97,6 +98,7 @@ lista_variables
     | lista_variables ',' var                               {
                                                              Operando[] acumulada = (Operando[]) $1.obj;
                                                              EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) $3.obj;
+                                                             entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
                                                              OperandoPuntero op1 = new OperandoPuntero(entrada);
                                                              Operando[] resultado = new Operando[acumulada.length+1];
                                                              System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
@@ -126,21 +128,30 @@ prefijado
 /* ----------- FUNCIONES ----------- */
 
 funcion
-    : tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}'                  { System.out.println("Linea "+ AnalizadorLexico.getcontador_lineas().get() + ": Funcion detectada");}
-    /* Falta el ')' */
-    | tipo IDENTIFICADOR '(' lista_parametros error '{' lista_sentencias '}'                { System.err.println("Error sintáctico: falta ')' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
-    /* Falta la llave de apertura '{' */
-    | tipo IDENTIFICADOR '(' lista_parametros ')' error lista_sentencias '}'                { System.err.println("Error sintáctico: falta '{' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
-    /* Falta la llave de cierre '}' */
-    | tipo IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias error                { System.err.println("Error sintáctico: falta '}' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
-    /* Falta el nombre de la función */
-    | error_funcion
+    : inicio_funcion fin_funcion
     ;
 
-error_funcion
-    : tipo '(' lista_parametros ')' '{' lista_sentencias '}'                                { System.err.println("Error sintáctico: falta el nombre en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
-    | IDENTIFICADOR '(' lista_parametros ')' '{' lista_sentencias '}'                       { System.err.println("Error sintáctico: falta el tipo en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+inicio_funcion
+    : tipo IDENTIFICADOR '(' lista_parametros ')' '{'
+    {
+        EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) $2.obj;
+        identificador.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+        ManejadorAmbitos.getInstance().nuevoAmbito((String) identificador.getLexema());
+    }
+    | tipo IDENTIFICADOR '(' lista_parametros error '{'               { System.err.println("Error sintáctico: falta ')' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+    | tipo IDENTIFICADOR '(' lista_parametros ')' error                 { System.err.println("Error sintáctico: falta '{' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+    | tipo '(' lista_parametros ')' '{'                                 { System.err.println("Error sintáctico: falta el nombre en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+    | IDENTIFICADOR '(' lista_parametros ')' '{'                        { System.err.println("Error sintáctico: falta el tipo en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
     ;
+fin_funcion
+    : lista_sentencias '}'
+    {
+        System.out.println("Linea "+ AnalizadorLexico.getcontador_lineas().get() + ": Funcion detectada");
+        ManejadorAmbitos.getInstance().cerrarAmbito();
+    }
+    | lista_sentencias error                { System.err.println("Error sintáctico: falta '}' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+    ;
+
 
 lista_parametros
     : parametro
@@ -420,7 +431,7 @@ factor
 
                           // Obtenemos la constante positiva (la reconoció el analizador léxico)
                           EntradaTablaSimbolos entradaPos = (EntradaTablaSimbolos) $2.obj;
-                          String lexemaPos = entradaPos.getValor().toString();
+                          String lexemaPos = entradaPos.getLexema().toString();
                           String tipo = entradaPos.getTipo();
 
                           // Validamos rango solo para negativos
@@ -519,14 +530,23 @@ operador
 
 /* ----------- BLOQUES ----------- */
 bloque
-    : sentencia
-    | '{' lista_sentencias '}'
+    : ejecutable ';'
+    | '{' lista_sentencias_ejecutables '}'
     | error_bloque
     ;
 
+lista_sentencias_ejecutables
+    : lista_sentencias_ejecutables ejecutable ';'
+    | ejecutable ';'
+    | lista_sentencias_ejecutables ejecutable error
+        { System.err.println("Error sintáctico: falta ';' en la sentencia ejecutable (línea "
+                             + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+    ;
 error_bloque
-    : '{' '}'                               { System.err.println("Error sintactico : Falta el contenido del bloque( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+    : '{' '}'                                       { System.err.println("Error sintactico : Falta el contenido del bloque( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
                                                 yynerrs++;}
+    | '{' declarativa '}'                           { System.err.println("Error sintactico : Hay una declaracion en el contenido del bloque( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                             yynerrs++;}
     ;
 
 /* ----------- CONSTANTES ----------- */
