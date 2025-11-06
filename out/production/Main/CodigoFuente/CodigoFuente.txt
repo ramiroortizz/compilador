@@ -6,7 +6,7 @@ PROGRAMA2{
             int X;
         };
         int TITO (int IDIOTA, int MILEI){
-            int KNUDSEN;
+            IDIOTA := 30I ;
         };
         J:= 30I;
     };

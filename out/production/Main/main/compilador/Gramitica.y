@@ -263,17 +263,24 @@ ejecutable
 asignacion
     : IDENTIFICADOR ASIGN_DOBLE expresion
       {
-
-        //Con esto pongo en identificador la entrada que metio la accion semantica cuando creo el token identificador
         EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) $1.obj;
-        //Y aca la meto en el operador 1 del terceto
-        Operando op1 = new OperandoPuntero(identificador);
 
-        //Para la expresion hay que tomar lo que nos de "expresion" que como viene de abajo lo puedo obligar a que traiga un objeto de tipo Operando
-        Operando op2 = (Operando) $3.obj;
-        //Por ultimo creo el terceto nuevo
-        ManejadorTerceto.getInstance().nuevo(":=",op1,op2);
-        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
+        if (identificador != null){
+            String lex = (String) identificador.getLexema();
+            String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
+            String clave = lex + ":" + ambito;
+            EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
+            if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex, ambito)!= null){
+                //Y aca la meto en el operador 1 del terceto
+                Operando op1 = new OperandoPuntero(identificador);
+
+                //Para la expresion hay que tomar lo que nos de "expresion" que como viene de abajo lo puedo obligar a que traiga un objeto de tipo Operando
+                Operando op2 = (Operando) $3.obj;
+                //Por ultimo creo el terceto nuevo
+                ManejadorTerceto.getInstance().nuevo(":=",op1,op2);
+                System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
+                }
+            }
       }
     | prefijado ASIGN_DOBLE expresion
       {

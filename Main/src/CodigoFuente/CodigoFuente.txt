@@ -1,13 +1,16 @@
 PROGRAMA2{
-    int HOLA(int X,int TE){
-        int J;
-        int JOTA (int H, int NORBER){
-            int KNUDSEN;
-            int X;
-        };
-        int TITO (int IDIOTA, int MILEI){
-            int KNUDSEN;
-        };
-        J:= 30I;
+    int HOLA(){
+
+        int FUNC(){
+            int J;
+            int F(){
+            HOLA.J := 10I;
+
+            }
+
+        }
     };
+    int COMO(){
+    int J;
+    }
 }
