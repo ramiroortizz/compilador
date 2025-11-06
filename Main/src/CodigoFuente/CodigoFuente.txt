@@ -1,16 +1,4 @@
 PROGRAMA2{
-    int HOLA(){
-
-        int FUNC(){
-            int J;
-            int F(){
-            HOLA.J := 10I;
-
-            }
-
-        }
-    };
-    int COMO(){
-    int J;
-    }
+    int A;
+    A := JOTA();
 }

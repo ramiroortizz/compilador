@@ -280,6 +280,9 @@ asignacion
                 ManejadorTerceto.getInstance().nuevo(":=",op1,op2);
                 System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
                 }
+            }else{
+            System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida");
+            yynerrs++;
             }
       }
     | prefijado ASIGN_DOBLE expresion

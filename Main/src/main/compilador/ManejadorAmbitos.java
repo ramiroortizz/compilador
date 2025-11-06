@@ -2,6 +2,7 @@ package main.compilador;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class ManejadorAmbitos {
     private List<String> lista_ambitos;
@@ -20,7 +21,7 @@ public class ManejadorAmbitos {
 
         while (!copia_lista.isEmpty()){
             String amb= copia_lista.getLast();
-            if (ambitoVar == amb){
+            if (Objects.equals(ambitoVar, amb)){
                 if (TablaSimbolo.getInstance().contiene(lexema + ":" +amb)) {
                     return lexema + ":" + amb;
                 }
