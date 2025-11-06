@@ -1,4 +1,4 @@
 PROGRAMA2{
-    int A;
-    A := JOTA();
+    int P;
+    print(J);
 }

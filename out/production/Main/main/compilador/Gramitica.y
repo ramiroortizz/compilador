@@ -280,6 +280,9 @@ asignacion
                 ManejadorTerceto.getInstance().nuevo(":=",op1,op2);
                 System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
                 }
+            }else{
+            System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+            yynerrs++;
             }
       }
     | prefijado ASIGN_DOBLE expresion
@@ -295,13 +298,19 @@ asignacion
         Operando[] arr_identificadores = (Operando[]) $1.obj;
         Operando[] arr_constantes = (Operando[]) $3.obj;
         ManejadorTerceto manejador = ManejadorTerceto.getInstance();
-        for (int i = 0; i<arr_identificadores.length; i++){
-            if (arr_constantes[i] == null){
-                manejador.nuevo("=",arr_identificadores[i], null);
+        if (arr_identificadores.length >= arr_constantes.length){
+            for (int i = 0; i<arr_identificadores.length; i++){
+                if (arr_constantes.length > i){
+                    manejador.nuevo("=",arr_identificadores[i],arr_constantes[i]);
+                }
+                else{
+                    manejador.nuevo("=",arr_identificadores[i],new OperandoString("0"));
+                    System.out.println("WARNING: hay menos elementos del lado derecha en la asignacion multiple");
+                }
             }
-            else{
-                manejador.nuevo("=",arr_identificadores[i],arr_constantes[i]);
-            }
+        }else{
+            System.err.println("Error sintanctico: Hay mas constantes que variables + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+            yynerrs++;
         }
       }
     | IDENTIFICADOR ASIGN_DOBLE  ';'                                   { System.err.println("Error sintáctico: falta la expresión en la asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
@@ -405,9 +414,16 @@ impresion
       }
     | PRINT '(' expresion ')'
       {
-        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de expresión detectada");
-        Operando op1 = (Operando) $3.obj;
-        ManejadorTerceto.getInstance().nuevo("print",op1,null);
+
+        if ($3.obj != null){
+            Operando op1 = (Operando) $3.obj;
+            ManejadorTerceto.getInstance().nuevo("print",op1,null);
+            System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de expresión detectada");
+        }else{
+            System.err.println("Error: Estas queriendo imprimir una variable o una expresion que contiene una variable que no existe o no esta definida en ese entorno ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+            yynerrs++;
+        }
+
       }
     | error_impresion
     ;
@@ -418,9 +434,15 @@ error_impresion
 retorno
     : RETURN '(' expresion ')'
       {
-        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia RETURN detectada");
-        Operando op1 = (Operando) $3.obj;
-        ManejadorTerceto.getInstance().nuevo("print",op1,null);
+
+        if ($3.obj != null){
+            Operando op1 = (Operando) $3.obj;
+            ManejadorTerceto.getInstance().nuevo("return",op1,null);
+            System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia RETURN detectada");
+         }else{
+            System.err.println("Error: Estas queriendo retornar una variable o una expresion que contiene una variable que no existe o no esta definida en ese entorno ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+            yynerrs++;
+         }
       }
     | RETURN '(' ')'                                        { System.err.println("Error sintactico : Falta el argumento en el retorno( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
     ;
@@ -481,9 +503,27 @@ factor
     : IDENTIFICADOR                                         {
                                                             //Aca agarras lo que te da la accion semantica en el yylval al detectar un identificador (osea una entrada a la tabla de simbolos) y la pones en 
                                                             //un nuevo objeto para construir con ese un operador para pasarlo arriba con $$
-                                                            EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) $1.obj;
-                                                            OperandoPuntero resultado = new OperandoPuntero(entrada);
-                                                            $$ = new ParserVal(resultado);
+                                                            //ANTES IGUAL VAMOS A CHEQUAR QUE EXISTA EN EL AMBITO Y EN LA TABLA DE SIMBOLOS
+
+                                                            EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) $1.obj;
+
+                                                                    if (identificador != null){
+                                                                        String lex = (String) identificador.getLexema();
+                                                                        String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                        String clave = lex + ":" + ambito;
+                                                                        EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
+                                                                        //Si esta en la tabla de simbolos (Con el mismo ambito) o esta en otro ambito del padre o abuelo...
+                                                                        if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex, ambito)!= null){
+                                                                            OperandoPuntero resultado = new OperandoPuntero(identificador);
+                                                                            $$ = new ParserVal(resultado);
+                                                                            }else{
+                                                                                $$.obj = null;
+                                                                        }
+                                                                        }else{
+                                                                            $$.obj = null;
+                                                                        }
+
+
     }
     | constante {
                     TablaSimbolo ts = TablaSimbolo.getInstance();
