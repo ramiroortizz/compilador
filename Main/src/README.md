@@ -3,16 +3,33 @@
   - **OperandoPuntero** para punteros a la tabla de simbolos en el caso de tener un terceto (id, ts.ptr, ts.ptr)
   - **OperandoTerceto** en el caso de que se tenga como operando otro terceto que hace otra operacion.
 
-OperandoString creo que esta de mas, lo probe con $1.sval en vez de cadena y anda.
+A corregir:
+  - Ver porque en la tabla de simbolos porque se agrega una sola var en la asignacion multiple.
+  - La asignacion multiple asigna o declara y asigna a la vez?
+    - Si solo se asigna, chequear que este declarada.
 
-En print expresion tmb estaria de mas hacer el casteo. con pasar $1.obj anda.
+Generacion Intermedia:
+  - IF                                  -- Done
+  - FOR                                 -- Done
+  - RETURN                              -- Done
+  - PRINT                               -- Done
+  - TRUNC                               -- 
+  - Asignacion                          -- Done
+  - declaracion de funcion              -- 
 
-En asignacion tmb, porque no $1.obj de una? si castearlo a Operando no hace nada
-
-En prefijado hay que hacer que se guarde en la TS cuando lo detecta asi despues en asisnacion prefijada hacemos el terceto
-
-PORQUE MIERDA SE LLAMA ENTRADATABLADESIMBOLOS si es como un token
-
-Tengo la solucion de marca
-
-Corregir condicion del FOR
+Chequeos
+Variables no declaradas                                                               -- Done
+Variables redeclaradas                                                                -- Done
+Funciones no declaradas(invocacion)                                                   -- 
+Funciones redeclaradas                                                                -- Done
+Alcance de variables                                                                  -- Done
+Se permiten variables con el mismo nombre en diferentes ámbitos.                      -- Done
+Se permiten funciones con el mismo nombre en diferentes ámbitos.                      -- 
+No se permiten variables y funciones con el mismo nombre dentro de un mismo ámbito.   -- Done
+Tema IF                                                                               -- 
+Tema 15: FOR                                                                          -- 
+Tema 18: Asignaciones que pueden tener menor número de elementos del lado derecho     -- Done
+Tema 23: Prefijado Opcional                                                           --
+Tema 25: Copia-Resultado                                                              --
+Tema 28: Lambda en Pasaje de Parámetros                                               -- 
+Tema 29: Conversiones Explícitas de Punto Flotante a Entero                           -- 

@@ -1,4 +1,5 @@
 PROGRAMA2{
     int P;
-    print(J);
+    A, B, C = 1I, 23I, 5I;
+    I, J, K = 1I , 23I;
 }
