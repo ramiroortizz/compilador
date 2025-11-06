@@ -14,6 +14,21 @@ public class ManejadorAmbitos {
         lista_ambitos.add(nuevo);
         System.out.println("Se creo un ambito nuevo");
     }
+    public String ambitoMasCercano(String lexema, String ambitoVar) {
+        List<String> copia_lista = new ArrayList<>();
+        copia_lista.addAll(lista_ambitos);
+
+        while (!copia_lista.isEmpty()){
+            String amb= copia_lista.getLast();
+            if (ambitoVar == amb){
+                if (TablaSimbolo.getInstance().contiene(lexema + ":" +amb)) {
+                    return lexema + ":" + amb;
+                }
+            }
+            copia_lista.removeLast();
+        }
+        return null;
+    }
     public String getAmbitoActual(){
         if (lista_ambitos.isEmpty()){
             return "GLOBAL";
