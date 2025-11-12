@@ -1,4 +1,17 @@
 PROGRAMA2{
-    int P;
-    print(J);
+
+    int P(int X,int T){
+        int A;
+        A = 20I;
+    };
+    int A(int J){
+        int A;
+        int P( int J, int X){
+            int A;
+        };
+    };
+    int W;
+    int H;
+    W := A(H->A,J->X);
+
 }

@@ -4,18 +4,16 @@
   - **OperandoTerceto** en el caso de que se tenga como operando otro terceto que hace otra operacion.
 
 A corregir:
-  - Ver porque en la tabla de simbolos porque se agrega una sola var en la asignacion multiple.
-  - La asignacion multiple asigna o declara y asigna a la vez?
-    - Si solo se asigna, chequear que este declarada.
+  - NO HAY NADA PAPAAAAAA< NORBERRRR JKOTAAAAAAAAAAAAAAAAAAAA KKKKKKJJJJJOOOOOOEEEEDDDDEEEEEEEEEE
 
 Generacion Intermedia:
   - IF                                  -- Done
   - FOR                                 -- Done
   - RETURN                              -- Done
   - PRINT                               -- Done
-  - TRUNC                               -- 
+  - TRUNC                               -- Done
   - Asignacion                          -- Done
-  - declaracion de funcion              -- 
+  - declaracion de funcion              -- Done
 
 Chequeos
 Variables no declaradas                                                               -- Done
@@ -24,7 +22,7 @@ Funciones no declaradas(invocacion)                                             
 Funciones redeclaradas                                                                -- Done
 Alcance de variables                                                                  -- Done
 Se permiten variables con el mismo nombre en diferentes ámbitos.                      -- Done
-Se permiten funciones con el mismo nombre en diferentes ámbitos.                      -- 
+Se permiten funciones con el mismo nombre en diferentes ámbitos.                      -- Done
 No se permiten variables y funciones con el mismo nombre dentro de un mismo ámbito.   -- Done
 Tema IF                                                                               -- 
 Tema 15: FOR                                                                          -- 
@@ -33,3 +31,4 @@ Tema 23: Prefijado Opcional                                                     
 Tema 25: Copia-Resultado                                                              --
 Tema 28: Lambda en Pasaje de Parámetros                                               -- 
 Tema 29: Conversiones Explícitas de Punto Flotante a Entero                           -- 
+Chequeo de parametros formal con real                                                 --
