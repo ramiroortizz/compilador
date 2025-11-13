@@ -84,4 +84,28 @@ public class TablaCompatibilidad {
         // 3. Busca la clave. Devuelve el tipo resultante o null si no hay compatibilidad.
         return tablaUsar.get(keyBuscar);
     }
+    public void imprimirTablas() {
+        System.out.println("--- TABLA DE COMPATIBILIDAD (SUMA / RESTA) ---");
+        imprimirTabla(this.tablaSuma);
+
+        System.out.println("\n--- TABLA DE COMPATIBILIDAD (MULTIPLICACIÓN / DIVISIÓN) ---");
+        imprimirTabla(this.tablamul);
+    }
+
+    private void imprimirTabla(Map<TipoPair, String> tabla) {
+        System.out.println(" | Tipo 1 | Tipo 2 | Resultado |");
+        System.out.println("---------------------------------");
+
+        for (Map.Entry<TipoPair, String> entry : tabla.entrySet()) {
+            TipoPair key = entry.getKey();
+            String resultado = entry.getValue();
+
+            // Formato para alinear la salida
+            System.out.printf(" | %-6s | %-6s | %-9s |\n",
+                    key.tipo1(),
+                    key.tipo2(),
+                    resultado);
+        }
+        System.out.println("---------------------------------");
+    }
 }

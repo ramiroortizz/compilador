@@ -681,7 +681,7 @@ llamada_funcion
                                                                             //Para la expresion hay que tomar lo que nos de "expresion" que como viene de abajo lo puedo obligar a que traiga un objeto de tipo Operando
                                                                             Operando[] op2 = (Operando[]) $3.obj;
                                                                             //Por ultimo creo el terceto nuevo
-                                                                            OperandoTerceto id_llamada = ManejadorTerceto.getInstance().nuevo("CALL",op1,op2);
+                                                                            OperandoTerceto id_llamada = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("CALL",op1,op2));
                                                                             System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
                                                                             $$.obj = id_llamada;
                                                                         }
@@ -694,12 +694,25 @@ llamada_funcion
     ;
 
 lista_argumentos
-    : argumento
-    | lista_argumentos ',' argumento
+    : argumento                                                     {
+
+    }
+    | lista_argumentos ',' argumento                                {   Operando[] acumulada = (Operando[]) $1.obj;
+                                                                        Operando[] nueva = (Operando[]) $3.obj;
+                                                                        Operando[] resultado = new Operando[acumulada.lenght + 1];
+                                                                        System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
+                                                                        resultado[acumulada.lenght] = nueva;
+                                                                        $$.obj = resultado;
+
+
+    }
     ;
 
 argumento
-    : expresion FLECHA IDENTIFICADOR
+    : expresion FLECHA IDENTIFICADOR                                {   EntradaTablaSimbolo entrada = (EntradaTablaSimbolo) $3.obj;
+                                                                        if (entrada != null){
+                                                                            if(entrada.getUso() == "parametro"){
+                                                                                if( entrada.getAmbito() == ManejadorAmbitos.
     | error_argumento
     ;
 error_argumento
