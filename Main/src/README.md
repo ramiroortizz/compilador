@@ -24,11 +24,11 @@ Alcance de variables                                                            
 Se permiten variables con el mismo nombre en diferentes ámbitos.                      -- Done
 Se permiten funciones con el mismo nombre en diferentes ámbitos.                      -- Done
 No se permiten variables y funciones con el mismo nombre dentro de un mismo ámbito.   -- Done
-Tema IF                                                                               -- 
-Tema 15: FOR                                                                          -- 
+Tema IF                                                                               -- Done
+Tema 15: FOR   (Ver lo de las constante mayor a otro para el terceto de cond)         -- 
 Tema 18: Asignaciones que pueden tener menor número de elementos del lado derecho     -- Done
-Tema 23: Prefijado Opcional                                                           --
-Tema 25: Copia-Resultado                                                              --
+Tema 23: Prefijado Opcional        (ya lo vimos, gino burro)                          -- 
+Tema 25: Copia-Resultado    (poner en la TS el tipo de par que es CR, sino copia)     -- 
 Tema 28: Lambda en Pasaje de Parámetros                                               -- 
-Tema 29: Conversiones Explícitas de Punto Flotante a Entero                           -- 
-Chequeo de parametros formal con real                                                 --
+Tema 29: Conversiones Explícitas de Punto Flotante a Entero  (ver la T de comp)       -- 
+Chequeo de parametros formal con real   (el cabe tiene el resumen)                    -- 
