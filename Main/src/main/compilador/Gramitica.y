@@ -296,8 +296,18 @@ asignacion
                                                                             //Para la expresion hay que tomar lo que nos de "expresion" que como viene de abajo lo puedo obligar a que traiga un objeto de tipo Operando
                                                                             Operando op2 = (Operando) $3.obj;
                                                                             //Por ultimo creo el terceto nuevo
-                                                                            ManejadorTerceto.getInstance().nuevo(":=",op1,op2);
-                                                                            System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
+                                                                            String tipoLeft = entrada_existente.getTipo();
+                                                                            String tipoRight = op2.getTipo();
+                                                                            if ( tipoLeft.equals(tipoRight) ) {
+                                                                            	ManejadorTerceto.getInstance().nuevo(":=",op1,op2);
+                                                                            	System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
+                                                                            	}
+                                                                            else {
+                                                                            	System.err.println( "Error semantico ( línea " + AnalizadorLexico.getcontador_lineas.get() + "): No se puede asignar
+                                                                            	 un " + tipoRight + "a un" + tipoLeft);
+                                                                            	 yynerrs++;
+                                                                            	 $$ = null;
+                                                                            }
                                                                         }
                                                                     }else{
                                                                         System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");

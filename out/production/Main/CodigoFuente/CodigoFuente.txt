@@ -2,7 +2,7 @@ PROGRAMA2{
 
     int P(int X,int T){
         int A;
-        A = 20I;
+        A = 20.3; @esto no deberia dejar hacerlo, cambiar
     };
     int A(int J){
         int A;
@@ -13,5 +13,4 @@ PROGRAMA2{
     int W;
     int H;
     W := A(H->A,J->X);
-
 }
