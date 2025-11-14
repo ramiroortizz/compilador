@@ -103,10 +103,12 @@ lista_variables
                                                                         yynerrs++;
                                                                     }else{  // Si no es el mismo se agrega a la tabla de simbolos
                                                                         entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                        entrada.setTipo("int");
                                                                         TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
                                                                     }
                                                                 }else{  // Si no existia esa entrada se agrega
                                                                     entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                    entrada.setTipo("int");
                                                                     TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
                                                                 }
                                                              }
@@ -135,6 +137,7 @@ lista_variables
                                                                         $$.obj = acumulada;
                                                                     }else{  // Si no es el mismo se agrega a la tabla de simbolos
                                                                         entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                        entrada.setTipo("int");
                                                                         TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
                                                                         System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
                                                                         resultado[acumulada.length] = op1;
@@ -142,6 +145,7 @@ lista_variables
                                                                     }
                                                                 }else{  // Si no existia esa entrada se agrega
                                                                     entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                    entrada.setTipo("int");
                                                                     TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
                                                                     System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
                                                                     resultado[acumulada.length] = op1;
@@ -190,6 +194,8 @@ inicio_funcion
                                                                         System.err.println("Error: Intentaste declarar una funcion que ya esta declarada en ese ambito");
                                                                     }else{  // Si no es el mismo ambito y existe en la tabla se agrega a la tabla de simbolos
                                                                         String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                        entrada.setTipo("int");
+                                                                        entrada.setUso("funcion");
                                                                         entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
                                                                         TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
                                                                         ManejadorAmbitos.getInstance().nuevoAmbito(ambitoActual + ":" + (String) entrada.getLexema());
@@ -199,6 +205,8 @@ inicio_funcion
                                                                 }else{ // Si no existia esa entrada se agrega
                                                                     String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
                                                                     entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                    entrada.setTipo("int");
+                                                                    entrada.setUso("funcion");
                                                                     TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
                                                                     ManejadorAmbitos.getInstance().nuevoAmbito(ambitoActual + ":" + (String) entrada.getLexema());
                                                                     ManejadorTerceto.getInstance().nuevo(entrada.getLexema().toString(), null, null);
@@ -296,14 +304,29 @@ asignacion
                                                                             //Para la expresion hay que tomar lo que nos de "expresion" que como viene de abajo lo puedo obligar a que traiga un objeto de tipo Operando
                                                                             Operando op2 = (Operando) $3.obj;
                                                                             //Por ultimo creo el terceto nuevo
-                                                                            ManejadorTerceto.getInstance().nuevo(":=",op1,op2);
-                                                                            System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
+                                                                            String tipoLeft = entrada_existente.getTipo();
+                                                                            String tipoRight = op2.getTipo();
+                                                                            if (tipoLeft.equals(tipoRight)) {
+                                                                            	ManejadorTerceto.getInstance().nuevo(":=",op1,op2);
+                                                                            	System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
+                                                                            	}
+                                                                            else {
+                                                                            	System.err.println( "Error semantico ( linea " + AnalizadorLexico.getcontador_lineas().get() + " ): No se puede asignar un " + tipoRight + " a un " + tipoLeft);
+                                                                            	 yynerrs++;
+                                                                            	 $$ = null;
+                                                                            }
+                                                                        }
+                                                                        else{
+                                                                        	System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                yynerrs++;
+
                                                                         }
                                                                     }else{
                                                                         System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
                                                                         yynerrs++;
                                                                     }
-    }
+                                                                    }
+
     | prefijado ASIGN_DOBLE expresion
     {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación prefijada detectada: ");
@@ -320,7 +343,14 @@ asignacion
                                                                         for (int i = 0; i<arr_identificadores.length; i++){
                                                                             if (arr_constantes.length > i){
                                                                                 if (arr_identificadores[i].toString() != "null"){
-                                                                                    manejador.nuevo("=",arr_identificadores[i],arr_constantes[i]);
+                                                                                	String tipoLeft = arr_identificadores[i].getTipo();
+                                                                                	String tipoRight = arr_constantes[i].getTipo();
+                                                                                	if (tipoLeft.equals(tipoRight)){
+                                                                                		manejador.nuevo("=",arr_identificadores[i],arr_constantes[i]);
+                                                                                	}
+                                                                                    	else {
+                                                                                    		System.err.println ("Error de tipo en la asignacion multiole en linea " + AnalizadorLexico.getcontador_lineas().get());
+                                                                                    	}
                                                                                 }
                                                                             }else{
                                                                                 manejador.nuevo("=",arr_identificadores[i],new OperandoString("0"));
@@ -685,6 +715,10 @@ llamada_funcion
                                                                             System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
                                                                             $$.obj = id_llamada;
                                                                         }
+                                                                     	else{
+                                                                     		System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                     		 yynerrs++;
+                                                                     	}
                                                                     }else{
                                                                         System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
                                                                         yynerrs++;
@@ -699,9 +733,9 @@ lista_argumentos
     }
     | lista_argumentos ',' argumento                                {   Operando[] acumulada = (Operando[]) $1.obj;
                                                                         Operando[] nueva = (Operando[]) $3.obj;
-                                                                        Operando[] resultado = new Operando[acumulada.lenght + 1];
+                                                                        Operando[] resultado = new Operando[acumulada.length + 1];
                                                                         System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
-                                                                        resultado[acumulada.lenght] = nueva;
+                                                                        resultado[acumulada.length] = nueva;
                                                                         $$.obj = resultado;
 
 
@@ -709,10 +743,11 @@ lista_argumentos
     ;
 
 argumento
-    : expresion FLECHA IDENTIFICADOR                                {   EntradaTablaSimbolo entrada = (EntradaTablaSimbolo) $3.obj;
-                                                                        if (entrada != null){
-                                                                            if(entrada.getUso() == "parametro"){
-                                                                                if( entrada.getAmbito() == ManejadorAmbitos.
+    : expresion FLECHA IDENTIFICADOR                                {   EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) $3.obj;
+                                                                       // if (entrada != null){
+                                                                         //   if(entrada.getUso() == "parametro"){
+                                                                           //     if( entrada.getAmbito() == ManejadorAmbitos.
+                                                                           }
     | error_argumento
     ;
 error_argumento

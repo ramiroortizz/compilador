@@ -12,4 +12,5 @@ public class OperandoTerceto implements Operando{
     public int getId(){
         return id_terceto;
     }
+    public String getTipo() { return null; }
 }

@@ -1,16 +1,5 @@
 PROGRAMA2{
-
-    int P(int X,int T){
-        int A;
-        A = 20.3; @esto no deberia dejar hacerlo, cambiar
-    };
-    int A(int J){
-        int A;
-        int P( int J, int X){
-            int A;
-        };
-    };
-    int W;
-    int H;
-    W := A(H->A,J->X);
+    int B;
+    int P,J,A;
+    P, J, A = 32I,20I,20.2;
 }

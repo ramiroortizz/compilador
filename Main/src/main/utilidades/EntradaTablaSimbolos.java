@@ -22,8 +22,9 @@ public class EntradaTablaSimbolos {
     public String getAmbito(){
         return ambito;
     }
+
     public String getTipo() {
-        return tipo;
+        return this.tipo;
     }
 
     public void setTipo(String tipo) {

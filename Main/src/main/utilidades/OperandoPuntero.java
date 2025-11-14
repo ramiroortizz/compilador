@@ -9,4 +9,5 @@ public class OperandoPuntero implements Operando{
     public String toString(){
         return this.referencia.getStringValor();
     }
+    public String getTipo(){ return this.referencia.getTipo();}
 }
