@@ -1,5 +1,4 @@
 PROGRAMA2{
     int B;
-    int P,J,A;
-    P, J, A = 32I,20I,20.2;
+    B := 10I;
 }

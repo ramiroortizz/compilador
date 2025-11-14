@@ -2,12 +2,7 @@
 	package main.compilador;
 	import main.compilador.AnalizadorLexico;
 	import java.io.*;
-	import main.utilidades.EntradaTablaSimbolos;
-	import main.utilidades.UtilidadesConstantes;
-	import main.utilidades.Operando;
-	import main.utilidades.OperandoPuntero;
-	import main.utilidades.OperandoTerceto;
-	import main.utilidades.OperandoString;
+    import main.utilidades.*;
 	import main.compilador.ManejadorAmbitos;
 	import java.util.Objects;
 
@@ -104,11 +99,13 @@ lista_variables
                                                                     }else{  // Si no es el mismo se agrega a la tabla de simbolos
                                                                         entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
                                                                         entrada.setTipo("int");
+                                                                        entrada.setUso("variable");
                                                                         TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
                                                                     }
                                                                 }else{  // Si no existia esa entrada se agrega
                                                                     entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
                                                                     entrada.setTipo("int");
+                                                                    entrada.setUso("variable");
                                                                     TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
                                                                 }
                                                              }
@@ -138,6 +135,7 @@ lista_variables
                                                                     }else{  // Si no es el mismo se agrega a la tabla de simbolos
                                                                         entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
                                                                         entrada.setTipo("int");
+                                                                        entrada.setUso("variable");
                                                                         TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
                                                                         System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
                                                                         resultado[acumulada.length] = op1;
@@ -146,6 +144,7 @@ lista_variables
                                                                 }else{  // Si no existia esa entrada se agrega
                                                                     entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
                                                                     entrada.setTipo("int");
+                                                                    entrada.setUso("variable");
                                                                     TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
                                                                     System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
                                                                     resultado[acumulada.length] = op1;
@@ -294,6 +293,7 @@ asignacion
     {
                                                                     EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) $1.obj;
                                                                     if (identificador != null){
+                                                                        identificador.setTipo("int");
                                                                         String lex = (String) identificador.getLexema();
                                                                         String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
                                                                         String clave = lex + ":" + ambito;
@@ -304,16 +304,16 @@ asignacion
                                                                             //Para la expresion hay que tomar lo que nos de "expresion" que como viene de abajo lo puedo obligar a que traiga un objeto de tipo Operando
                                                                             Operando op2 = (Operando) $3.obj;
                                                                             //Por ultimo creo el terceto nuevo
-                                                                            String tipoLeft = entrada_existente.getTipo();
-                                                                            String tipoRight = op2.getTipo();
-                                                                            if (tipoLeft.equals(tipoRight)) {
-                                                                            	ManejadorTerceto.getInstance().nuevo(":=",op1,op2);
-                                                                            	System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
-                                                                            	}
+                                                                            ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                            int int_terceto = manejadorTerceto.nuevo(":=",op1,op2);
+                                                                            Operando resultado = new OperandoTerceto(int_terceto);
+                                                                            Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
+                                                                            if (terceto.getTipo() != null){
+                                                                                System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
+                                                                            }
                                                                             else {
-                                                                            	System.err.println( "Error semantico ( linea " + AnalizadorLexico.getcontador_lineas().get() + " ): No se puede asignar un " + tipoRight + " a un " + tipoLeft);
+                                                                            	System.err.println( "Error semantico ( linea " + AnalizadorLexico.getcontador_lineas().get() + " ): Los tipos no son compatibles");
                                                                             	 yynerrs++;
-                                                                            	 $$ = null;
                                                                             }
                                                                         }
                                                                         else{
@@ -563,20 +563,37 @@ retorno
 expresion
     : expresion '+' termino
     {
-                                                                        System.out.println( "+" + $1 + $3.obj.toString());
                                                                         Operando op1 = (Operando) $1.obj;
                                                                         Operando op2 = (Operando) $3.obj;
-                                                                        Operando resultado= new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("+",op1,op2));
-                                                                        //Esto devuelve el objeto resultado para arriba que tiene el id del terceto que se creo en la suma
-                                                                        $$ = new ParserVal(resultado);
+                                                                        TablaCompatibilidad tablaComp = TablaCompatibilidad.getInstance();
+                                                                        ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                        int int_terceto = manejadorTerceto.nuevo("+",op1,op2);
+                                                                        Operando resultado = new OperandoTerceto(int_terceto);
+                                                                        Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
+                                                                        if (terceto.getTipo() != "null"){
+                                                                            $$ = new ParserVal(resultado);
+                                                                        }
+                                                                        else{
+                                                                            System.err.println("Error sintactico : Los tipos de la operacion son incompatibles ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                                                                            $$ = null;
+                                                                        }
     }
     | expresion '-' termino
     {
                                                                         Operando op1 = (Operando) $1.obj;
                                                                         Operando op2 = (Operando) $3.obj;
-                                                                        Operando resultado= new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("-",op1,op2));
-                                                                        //Lo mismo que el anterior
-                                                                        $$ = new ParserVal(resultado);
+                                                                        TablaCompatibilidad tablaComp = TablaCompatibilidad.getInstance();
+                                                                        ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                        int int_terceto = manejadorTerceto.nuevo("-",op1,op2);
+                                                                        Operando resultado = new OperandoTerceto(int_terceto);
+                                                                        Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
+                                                                        if (terceto.getTipo() != "null"){
+                                                                            $$ = new ParserVal(resultado);
+                                                                        }
+                                                                        else{
+                                                                            System.err.println("Error sintactico : Los tipos de la operacion son incompatibles ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                                                                            $$ = null;
+                                                                        }
     }
     | termino                                                           { $$ = $1;}
     | expresion '+' fin_expr                                            { System.err.println("Error sintactico : Falta la expresion de la derecha en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
@@ -594,17 +611,36 @@ termino
     {
                                                                         Operando op1 = (Operando) $1.obj;
                                                                         Operando op2 = (Operando) $3.obj;
-                                                                        Operando resultado= new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("*",op1,op2));
-                                                                        //Lo mismo que los anteriores
-                                                                        $$ = new ParserVal(resultado);
+                                                                        TablaCompatibilidad tablaComp = TablaCompatibilidad.getInstance();
+                                                                        ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                        int int_terceto = manejadorTerceto.nuevo("*",op1,op2);
+                                                                        Operando resultado = new OperandoTerceto(int_terceto);
+                                                                        Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
+                                                                        if (terceto.getTipo() != "null"){
+                                                                            $$ = new ParserVal(resultado);
+                                                                        }
+                                                                        else{
+                                                                            System.err.println("Error sintactico : Los tipos de la operacion son incompatibles ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                                                                            $$ = null;
+                                                                        }
+
     }
     | termino '/' factor
     {
                                                                         Operando op1 = (Operando) $1.obj;
                                                                         Operando op2 = (Operando) $3.obj;
-                                                                        Operando resultado= new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("/",op1,op2));
-                                                                        //Lo mismo que los anteriores
-                                                                        $$ = new ParserVal(resultado);
+                                                                        TablaCompatibilidad tablaComp = TablaCompatibilidad.getInstance();
+                                                                        ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                        int int_terceto = manejadorTerceto.nuevo("/",op1,op2);
+                                                                        Operando resultado = new OperandoTerceto(int_terceto);
+                                                                        Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
+                                                                        if (terceto.getTipo() != "null"){
+                                                                            $$ = new ParserVal(resultado);
+                                                                        }
+                                                                        else{
+                                                                            System.err.println("Error sintactico : Los tipos de la operacion son incompatibles ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                                                                            $$ = null;
+                                                                        }
     }
     | factor                                                            { $$ = $1;}
     | termino '*' fin_expr                                              { System.err.println("Error sintactico : Falta el termino en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }

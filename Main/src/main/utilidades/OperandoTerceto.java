@@ -1,5 +1,7 @@
 package main.utilidades;
 
+import main.compilador.ManejadorTerceto;
+
 public class OperandoTerceto implements Operando{
     int id_terceto;
     public OperandoTerceto (int id_operando){
@@ -12,5 +14,9 @@ public class OperandoTerceto implements Operando{
     public int getId(){
         return id_terceto;
     }
-    public String getTipo() { return null; }
+    public String getTipo() {
+        ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+        Terceto apuntado = manejadorTerceto.getTerceto(id_terceto);
+        return apuntado.getTipo();
+    }
 }

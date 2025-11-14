@@ -1,29 +1,38 @@
 package main.utilidades;
 
+import main.compilador.TablaCompatibilidad;
+
 public class Terceto {
     private int numero;
     private String operador;
     private Operando operando1;
     private Operando operando2;
+    private String tipo;
     public Terceto (int numero, String operador, Operando operando1, Operando operando2) {
         this.numero = numero;
         this.operador = operador;
         this.operando1 = operando1;
         this.operando2 = operando2;
+        this.tipo = TablaCompatibilidad.getInstance().obtenerTipoResultado(this.operando1.getTipo(),this.operando2.getTipo(),this.operador);
+        System.out.println("Operando 1 tipo: "+ operando1.getTipo() );
+        System.out.println("Operando 2 tipo: "+ operando2.getTipo() );
     }
 
+    public String getTipo(){
+        return this.tipo;
+    }
     @Override
     public String toString() {
         if (operando1 == null && operando2 == null){
-            return numero + " ( " + operador + " , - " + ", - " + " ) ";
+            return numero + " ( " + operador + " , - " + ", - " + " ) "+ "Tipo: " + this.tipo;
         }
         if (operando1 == null){
-            return numero + " ( " + operador + " , - , " + operando2.toString() + " ) ";
+            return numero + " ( " + operador + " , - , " + operando2.toString() + " ) "+ "Tipo: " + this.tipo;
         }
         if (operando2 == null){
-            return numero + " ( " + operador + " , " + operando1.toString() + " , - " + ") ";
+            return numero + " ( " + operador + " , " + operando1.toString() + " , - " + ") "+ "Tipo: " + this.tipo;
         }
-        return numero + " ( " + operador + " , " + operando1.toString() + " , " + operando2.toString() + " ) ";
+        return numero + " ( " + operador + " , " + operando1.toString() + " , " + operando2.toString() + " ) "+ "Tipo: " + this.tipo;
     }
     public int getNumero() {
         return numero;

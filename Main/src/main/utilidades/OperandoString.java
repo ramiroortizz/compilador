@@ -9,5 +9,5 @@ public class OperandoString implements Operando{
     public String toString(){
         return string;
     }
-    public String getTipo(){ return null;}
+    public String getTipo(){ return "String";}
 }

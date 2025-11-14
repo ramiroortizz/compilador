@@ -32,7 +32,7 @@ Tema 25: Copia-Resultado    (poner en la TS el tipo de par que es CR, sino copia
 Tema 28: Lambda en Pasaje de Parámetros                                               --
 Tema 29: Conversiones Explícitas de Punto Flotante a Entero  (ver la T de comp)       --
 Chequeo de parametros formal con real   (el cabe tiene el resumen)                    --
-Chequeo de tipos en asignacion                                                        -- Done
+Chequeo de tipos en asignacion                                                        -- ACA HAY QUE SEGUIR PORQUE TABLACOMPATIBILIDAD NOS DEVUELVE NULL
 Chequeo de tipos en asignacion multiple                                               --
 Chequeo de tipos en suma/resta                                                        --
 Chequeo de tipos en mult/divis                                                        -- 

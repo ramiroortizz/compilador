@@ -10,6 +10,7 @@ public class TablaCompatibilidad {
     // Estructura: Map<TipoPair (Clave), TipoResultado (Valor)>
     private Map<TipoPair, String> tablaSuma;
     private Map<TipoPair, String> tablamul;
+    private Map<TipoPair, String> tablaAsignacion;
 
     private static TablaCompatibilidad tabla;
 
@@ -20,9 +21,11 @@ public class TablaCompatibilidad {
     private TablaCompatibilidad() {
         tablaSuma = new HashMap<>();
         tablamul = new HashMap<>();
-
+        tablaAsignacion = new HashMap<>();
+        cargarAsignacion();
         cargarSuma();
         cargarMultiplicacion();
+
     }
 
     public static TablaCompatibilidad getInstance() {
@@ -49,7 +52,14 @@ public class TablaCompatibilidad {
         // float + float -> float
         tablaSuma.put(new TipoPair(TIPO_FLOAT, TIPO_FLOAT), TIPO_FLOAT);
     }
+    private void cargarAsignacion(){
+        // Reglas de promocion para la asignacion
 
+        // int := int -> int
+        tablamul.put(new TipoPair(TIPO_INT, TIPO_INT), TIPO_INT);
+
+
+    }
     private void cargarMultiplicacion(){
         // Reglas de promoción para '*' y '/' (son idénticas a la suma para int/float)
 
@@ -73,6 +83,8 @@ public class TablaCompatibilidad {
             tablaUsar = tablaSuma;
         } else if (operacion.equals("*") || operacion.equals("/")) {
             tablaUsar = tablamul;
+        } else if (operacion.equals(":=")) {
+            tablaUsar = tablaAsignacion;
         } else {
             // Operación no soportada
             return null;
@@ -80,7 +92,7 @@ public class TablaCompatibilidad {
 
         // 2. Crea la clave de búsqueda
         TipoPair keyBuscar = new TipoPair(tipo1, tipo2);
-
+        System.out.println(tablaUsar.get(keyBuscar));
         // 3. Busca la clave. Devuelve el tipo resultante o null si no hay compatibilidad.
         return tablaUsar.get(keyBuscar);
     }
