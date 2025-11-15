@@ -33,6 +33,6 @@ Tema 28: Lambda en Pasaje de Parámetros                                        
 Tema 29: Conversiones Explícitas de Punto Flotante a Entero  (ver la T de comp)       --
 Chequeo de parametros formal con real   (el cabe tiene el resumen)                    --
 Chequeo de tipos en asignacion                                                        -- Done
-Chequeo de tipos en asignacion multiple                                               --
-Chequeo de tipos en suma/resta                                                        --
-Chequeo de tipos en mult/divis                                                        -- 
+Chequeo de tipos en asignacion multiple                                               -- Done
+Chequeo de tipos en suma/resta                                                        -- Done
+Chequeo de tipos en mult/divis                                                        -- Done

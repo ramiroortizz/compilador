@@ -308,7 +308,7 @@ asignacion
                                                                             int int_terceto = manejadorTerceto.nuevo(":=",op1,op2);
                                                                             Operando resultado = new OperandoTerceto(int_terceto);
                                                                             Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
-                                                                            if (terceto.getTipo() != null){
+                                                                            if (terceto != null){
                                                                                 System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
                                                                             }
                                                                             else {
@@ -343,13 +343,17 @@ asignacion
                                                                         for (int i = 0; i<arr_identificadores.length; i++){
                                                                             if (arr_constantes.length > i){
                                                                                 if (arr_identificadores[i].toString() != "null"){
-                                                                                	String tipoLeft = arr_identificadores[i].getTipo();
-                                                                                	String tipoRight = arr_constantes[i].getTipo();
-                                                                                	if (tipoLeft.equals(tipoRight)){
-                                                                                		manejador.nuevo("=",arr_identificadores[i],arr_constantes[i]);
+                                                                                    ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                                    int int_terceto = manejadorTerceto.nuevo("=",arr_identificadores[i],arr_constantes[i]);
+                                                                                    Operando resultado = new OperandoTerceto(int_terceto);
+                                                                                    Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
+                                                                                    //Si el terceto que le pediste al manejador no existe, es que no se agrego porque los tipos eran imcompatibles
+                                                                                	if (terceto != null){
+                                                                                		System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación multiple detectada: ");
                                                                                 	}
                                                                                     	else {
-                                                                                    		System.err.println ("Error de tipo en la asignacion multiole en linea " + AnalizadorLexico.getcontador_lineas().get());
+                                                                                    		System.err.println ("Error de tipo en la asignacion multiple en linea " + AnalizadorLexico.getcontador_lineas().get());
+                                                                                    		yynerrs++;
                                                                                     	}
                                                                                 }
                                                                             }else{
@@ -400,6 +404,8 @@ lista_multiples
                                                                             if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex, ambito)!= null){
                                                                                 //Si existe la variable en el ambito devuelvo un arreglo con un solo elemento que luego se unira al acumulado de la lista
 
+                                                                                //Aca sabemos que todos los identificadores que reconozcamos van a ser de tipo entero
+                                                                                identificador.setTipo("int");
                                                                                 OperandoPuntero op_puntero= new OperandoPuntero(identificador);
                                                                                 Operando[] resultado = {op_puntero};
                                                                                 $$.obj = resultado;
@@ -423,6 +429,7 @@ lista_multiples
                                                                          Operando[] acumulada = (Operando[]) $1.obj;
                                                                          EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) $3.obj;
                                                                          if (identificador != null){
+                                                                            identificador.setTipo("int");
                                                                             String lex = (String) identificador.getLexema();
                                                                             String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
                                                                             String clave = lex + ":" + ambito;
@@ -736,6 +743,7 @@ factor
     ;
 llamada_funcion
     : IDENTIFICADOR '(' lista_argumentos ')'                            {
+                                                                    // Aca se verifica que el identificador de la llamada de la funcion exista y este dentro del rango
                                                                     EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) $1.obj;
                                                                     if (identificador != null){
                                                                         String lex = (String) identificador.getLexema();
@@ -761,12 +769,18 @@ llamada_funcion
                                                                         yynerrs++;
                                                                     }
 
+                                                                    //A partir de aca se hace el chequeo de los parametros formales que se pasan a la funcion
+                                                                    //Ahora como hacemos para encontrar donde esta definida la funcion para saber en que ambito buscar, Esto lo podria solucionar con lo que se hace primero de buscar el identificador, osea va a ser el mismo ambito que el identificador, mas el mismo
+
     }
     ;
 
 lista_argumentos
     : argumento                                                     {
-
+                                                                        //Aca agarro lo que me trajo argumento (Que es un operandoPuntero apuntando a la entrada de la tabla de simbolos) y lo pongo en un arreglo de 1 elemento para que despues la proxima regla lo use para unirlo al arreglo acumulado
+                                                                        Operando arg = (Operando) $1.obj;
+                                                                        Operando[] resultado = {arg};
+                                                                        $$.obj = resultado;
     }
     | lista_argumentos ',' argumento                                {   Operando[] acumulada = (Operando[]) $1.obj;
                                                                         Operando[] nueva = (Operando[]) $3.obj;
@@ -780,11 +794,16 @@ lista_argumentos
     ;
 
 argumento
-    : expresion FLECHA IDENTIFICADOR                                {   EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) $3.obj;
-                                                                       // if (entrada != null){
-                                                                         //   if(entrada.getUso() == "parametro"){
-                                                                           //     if( entrada.getAmbito() == ManejadorAmbitos.
-                                                                           }
+    : expresion FLECHA IDENTIFICADOR                                {
+                                                                        //Aca hay que chequear que el identificador pertenezca al ambito de la funcion y este en la tabla de simbolos
+                                                                        //Ademas de chequear que si la expresion contiene variables, que estas esten en el rango de la llamada de la funcion
+                                                                        //Como no le puedo hacer llegar el ambito de la funcion que se esta llamando, se lo paso a la llamada y que lo verifique ella
+                                                                        //Del chequeo de lo que ponga del lado izquierdo de la flecha se encarga la regla de expresion
+
+                                                                        EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) $3.obj;
+                                                                        OperandoPuntero nuevoOperando = new OperandoPuntero(entrada);
+                                                                        $$.obj = nuevoOperando;
+                                                                        }
     | error_argumento
     ;
 error_argumento
