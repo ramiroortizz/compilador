@@ -10,4 +10,5 @@ public class OperandoPuntero implements Operando{
         return this.referencia.getStringValor();
     }
     public String getTipo(){ return this.referencia.getTipo();}
+    public void setTipo(String tipo_nuevo){ this.referencia.setTipo(tipo_nuevo);}
 }

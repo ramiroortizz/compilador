@@ -1,5 +1,11 @@
 PROGRAMA2{
     int B;
     int A;
-    B,A := 10I, 10.3;
+    int C;
+    B,A,C = 10I, 20I;
+    int J(int X){
+        int A;
+        A := 10I;
+    };
+
 }

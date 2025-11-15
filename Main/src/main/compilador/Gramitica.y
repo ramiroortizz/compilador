@@ -308,7 +308,7 @@ asignacion
                                                                             int int_terceto = manejadorTerceto.nuevo(":=",op1,op2);
                                                                             Operando resultado = new OperandoTerceto(int_terceto);
                                                                             Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
-                                                                            if (terceto.getTipo() != null){
+                                                                            if (terceto != null){
                                                                                 System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
                                                                             }
                                                                             else {
@@ -343,13 +343,17 @@ asignacion
                                                                         for (int i = 0; i<arr_identificadores.length; i++){
                                                                             if (arr_constantes.length > i){
                                                                                 if (arr_identificadores[i].toString() != "null"){
-                                                                                	String tipoLeft = arr_identificadores[i].getTipo();
-                                                                                	String tipoRight = arr_constantes[i].getTipo();
-                                                                                	if (tipoLeft.equals(tipoRight)){
-                                                                                		manejador.nuevo("=",arr_identificadores[i],arr_constantes[i]);
+                                                                                    ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                                    int int_terceto = manejadorTerceto.nuevo("=",arr_identificadores[i],arr_constantes[i]);
+                                                                                    Operando resultado = new OperandoTerceto(int_terceto);
+                                                                                    Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
+                                                                                    //Si el terceto que le pediste al manejador no existe, es que no se agrego porque los tipos eran imcompatibles
+                                                                                	if (terceto != null){
+                                                                                		System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación multiple detectada: ");
                                                                                 	}
                                                                                     	else {
-                                                                                    		System.err.println ("Error de tipo en la asignacion multiole en linea " + AnalizadorLexico.getcontador_lineas().get());
+                                                                                    		System.err.println ("Error de tipo en la asignacion multiple en linea " + AnalizadorLexico.getcontador_lineas().get());
+                                                                                    		yynerrs++;
                                                                                     	}
                                                                                 }
                                                                             }else{
@@ -400,6 +404,8 @@ lista_multiples
                                                                             if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex, ambito)!= null){
                                                                                 //Si existe la variable en el ambito devuelvo un arreglo con un solo elemento que luego se unira al acumulado de la lista
 
+                                                                                //Aca sabemos que todos los identificadores que reconozcamos van a ser de tipo entero
+                                                                                identificador.setTipo("int");
                                                                                 OperandoPuntero op_puntero= new OperandoPuntero(identificador);
                                                                                 Operando[] resultado = {op_puntero};
                                                                                 $$.obj = resultado;
@@ -423,6 +429,7 @@ lista_multiples
                                                                          Operando[] acumulada = (Operando[]) $1.obj;
                                                                          EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) $3.obj;
                                                                          if (identificador != null){
+                                                                            identificador.setTipo("int");
                                                                             String lex = (String) identificador.getLexema();
                                                                             String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
                                                                             String clave = lex + ":" + ambito;

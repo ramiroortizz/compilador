@@ -709,7 +709,7 @@ final static String yyrule[] = {
 "constante : FLOAT_F",
 };
 
-//#line 873 ".\Gramitica.y"
+//#line 879 ".\Gramitica.y"
 	private AnalizadorLexico a_lexico;
 	public Parser(AnalizadorLexico a_lexico){
         this.a_lexico = a_lexico;
@@ -805,7 +805,7 @@ boolean doaction;
       {
       if (yyerrflag==0)
         {
-            a_lexico.yyerror("syntax error");
+          a_lexico.yyerror("syntax error");
         yynerrs++;
         }
       if (yyerrflag < 3) //low error count?
@@ -815,7 +815,7 @@ boolean doaction;
           {
           if (stateptr<0)   //check for under & overflow here
             {
-                a_lexico.yyerror("stack underflow. aborting...");  //note lower case 's'
+              a_lexico.yyerror("stack underflow. aborting...");  //note lower case 's'
             return 1;
             }
           yyn = yysindex[state_peek(0)];
@@ -836,7 +836,7 @@ boolean doaction;
               debug("error recovery discarding state "+state_peek(0)+" ");
             if (stateptr<0)   //check for under & overflow here
               {
-                  a_lexico.yyerror("Stack underflow. aborting...");  //capital 'S'
+                a_lexico.yyerror("Stack underflow. aborting...");  //capital 'S'
               return 1;
               }
             state_pop();
@@ -1131,13 +1131,12 @@ case 49:
                                                                             int int_terceto = manejadorTerceto.nuevo(":=",op1,op2);
                                                                             Operando resultado = new OperandoTerceto(int_terceto);
                                                                             Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
-                                                                            if (terceto.getTipo() != null){
+                                                                            if (terceto != null){
                                                                                 System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
                                                                             }
                                                                             else {
                                                                             	System.err.println( "Error semantico ( linea " + AnalizadorLexico.getcontador_lineas().get() + " ): Los tipos no son compatibles");
                                                                             	 yynerrs++;
-
                                                                             }
                                                                         }
                                                                         else{
@@ -1152,14 +1151,14 @@ case 49:
                                                                     }
 break;
 case 50:
-//#line 332 ".\Gramitica.y"
+//#line 331 ".\Gramitica.y"
 {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación prefijada detectada: ");
         /* En este no se que hacer, si es prefijado habria que hacer una nueva entrada en la tabla de simbolos? y borrar la que tenga los dos identificadores separados?*/
     }
 break;
 case 51:
-//#line 337 ".\Gramitica.y"
+//#line 336 ".\Gramitica.y"
 {
                                                                     System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación múltiple detectada");
                                                                     /*Esto a chequear completamente.*/
@@ -1170,13 +1169,17 @@ case 51:
                                                                         for (int i = 0; i<arr_identificadores.length; i++){
                                                                             if (arr_constantes.length > i){
                                                                                 if (arr_identificadores[i].toString() != "null"){
-                                                                                	String tipoLeft = arr_identificadores[i].getTipo();
-                                                                                	String tipoRight = arr_constantes[i].getTipo();
-                                                                                	if (tipoLeft.equals(tipoRight)){
-                                                                                		manejador.nuevo("=",arr_identificadores[i],arr_constantes[i]);
+                                                                                    ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                                    int int_terceto = manejadorTerceto.nuevo("=",arr_identificadores[i],arr_constantes[i]);
+                                                                                    Operando resultado = new OperandoTerceto(int_terceto);
+                                                                                    Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
+                                                                                    /*Si el terceto que le pediste al manejador no existe, es que no se agrego porque los tipos eran imcompatibles*/
+                                                                                	if (terceto != null){
+                                                                                		System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación multiple detectada: ");
                                                                                 	}
                                                                                     	else {
-                                                                                    		System.err.println ("Error de tipo en la asignacion multiole en linea " + AnalizadorLexico.getcontador_lineas().get());
+                                                                                    		System.err.println ("Error de tipo en la asignacion multiple en linea " + AnalizadorLexico.getcontador_lineas().get());
+                                                                                    		yynerrs++;
                                                                                     	}
                                                                                 }
                                                                             }else{
@@ -1191,19 +1194,19 @@ case 51:
     }
 break;
 case 52:
-//#line 367 ".\Gramitica.y"
+//#line 370 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta la expresión en la asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
 break;
 case 53:
-//#line 368 ".\Gramitica.y"
+//#line 371 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta el IDENTIFICADOR en la asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
 break;
 case 54:
-//#line 369 ".\Gramitica.y"
+//#line 372 ".\Gramitica.y"
 { System.err.println("Error sintáctico: No se puede asignar en una declaracion (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
 break;
 case 55:
-//#line 374 ".\Gramitica.y"
+//#line 377 ".\Gramitica.y"
 {
                                                                           EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) val_peek(0).obj;
                                                                           OperandoPuntero op_puntero= new OperandoPuntero(entrada);
@@ -1212,7 +1215,7 @@ case 55:
     }
 break;
 case 56:
-//#line 381 ".\Gramitica.y"
+//#line 384 ".\Gramitica.y"
 {
                                                                           Operando[] acumulada = (Operando[]) val_peek(2).obj;
                                                                           EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) val_peek(0).obj;
@@ -1224,11 +1227,11 @@ case 56:
     }
 break;
 case 57:
-//#line 390 ".\Gramitica.y"
+//#line 393 ".\Gramitica.y"
 { System.err.println("Error sintactico : Faltan , entre las constantes( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 58:
-//#line 393 ".\Gramitica.y"
+//#line 396 ".\Gramitica.y"
 {
 
                                                                          EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(0).obj;
@@ -1240,6 +1243,8 @@ case 58:
                                                                             if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex, ambito)!= null){
                                                                                 /*Si existe la variable en el ambito devuelvo un arreglo con un solo elemento que luego se unira al acumulado de la lista*/
 
+                                                                                /*Aca sabemos que todos los identificadores que reconozcamos van a ser de tipo entero*/
+                                                                                identificador.setTipo("int");
                                                                                 OperandoPuntero op_puntero= new OperandoPuntero(identificador);
                                                                                 Operando[] resultado = {op_puntero};
                                                                                 yyval.obj = resultado;
@@ -1260,11 +1265,12 @@ case 58:
                                                                          }
 break;
 case 59:
-//#line 423 ".\Gramitica.y"
+//#line 428 ".\Gramitica.y"
 {
                                                                          Operando[] acumulada = (Operando[]) val_peek(2).obj;
                                                                          EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(0).obj;
                                                                          if (identificador != null){
+                                                                            identificador.setTipo("int");
                                                                             String lex = (String) identificador.getLexema();
                                                                             String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
                                                                             String clave = lex + ":" + ambito;
@@ -1294,7 +1300,7 @@ case 59:
 }
 break;
 case 60:
-//#line 457 ".\Gramitica.y"
+//#line 463 ".\Gramitica.y"
 {
                                                                         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF-ELSE detectada");
                                                                         ManejadorTerceto.getInstance().completarSalto(true,val_peek(4).ival,val_peek(2).ival + 1);
@@ -1302,18 +1308,18 @@ case 60:
     }
 break;
 case 61:
-//#line 463 ".\Gramitica.y"
+//#line 469 ".\Gramitica.y"
 {
                                                                         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF detectada");
                                                                         ManejadorTerceto.getInstance().completarSalto(true,val_peek(2).ival,ManejadorTerceto.getInstance().getProx());
     }
 break;
 case 63:
-//#line 470 ".\Gramitica.y"
+//#line 476 ".\Gramitica.y"
 { yyval.ival = ManejadorTerceto.getInstance().nuevo("BI",null,null); }
 break;
 case 65:
-//#line 475 ".\Gramitica.y"
+//#line 481 ".\Gramitica.y"
 {
                                                                         /*Si se llamo esta regla es porque hay un if*/
                                                                         Operando op1 = (Operando) val_peek(1).obj;
@@ -1321,27 +1327,27 @@ case 65:
     }
 break;
 case 66:
-//#line 480 ".\Gramitica.y"
+//#line 486 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el '(' en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 67:
-//#line 481 ".\Gramitica.y"
+//#line 487 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el ')' en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 68:
-//#line 482 ".\Gramitica.y"
+//#line 488 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta los parentesis en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 69:
-//#line 485 ".\Gramitica.y"
+//#line 491 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el ENDIF en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 70:
-//#line 486 ".\Gramitica.y"
+//#line 492 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el ENDIF en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 71:
-//#line 491 ".\Gramitica.y"
+//#line 497 ".\Gramitica.y"
 {
                                                                         Operando op1 = (Operando) val_peek(1).obj;
                                                                         ManejadorTerceto.getInstance().nuevo("BI", op1, null);
@@ -1349,7 +1355,7 @@ case 71:
     }
 break;
 case 72:
-//#line 499 ".\Gramitica.y"
+//#line 505 ".\Gramitica.y"
 {
                                                                         EntradaTablaSimbolos entrada1 = (EntradaTablaSimbolos) val_peek(3).obj;
                                                                         EntradaTablaSimbolos entrada2 = (EntradaTablaSimbolos) val_peek(1).obj;
@@ -1361,43 +1367,43 @@ case 72:
     }
 break;
 case 73:
-//#line 508 ".\Gramitica.y"
+//#line 514 ".\Gramitica.y"
 { System.err.println("Error sintactico : Faltan los ( ) en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 74:
-//#line 509 ".\Gramitica.y"
+//#line 515 ".\Gramitica.y"
 { System.err.println("Error sintactico : Faltan  ) en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;  }
 break;
 case 75:
-//#line 510 ".\Gramitica.y"
+//#line 516 ".\Gramitica.y"
 { System.err.println("Error sintactico : Faltan  ( en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 77:
-//#line 515 ".\Gramitica.y"
+//#line 521 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el IDENTIFICADOR en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;  }
 break;
 case 78:
-//#line 516 ".\Gramitica.y"
+//#line 522 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el FROM en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 79:
-//#line 517 ".\Gramitica.y"
+//#line 523 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta la primer constante en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;  }
 break;
 case 80:
-//#line 518 ".\Gramitica.y"
+//#line 524 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el TO en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;  }
 break;
 case 81:
-//#line 519 ".\Gramitica.y"
+//#line 525 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta la segunda constante en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 82:
-//#line 520 ".\Gramitica.y"
+//#line 526 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta algun elemento del FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 83:
-//#line 525 ".\Gramitica.y"
+//#line 531 ".\Gramitica.y"
 {
                                                                         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de cadena detectada");
                                                                         OperandoString cadena = new OperandoString(val_peek(1).sval);
@@ -1405,7 +1411,7 @@ case 83:
     }
 break;
 case 84:
-//#line 531 ".\Gramitica.y"
+//#line 537 ".\Gramitica.y"
 {
                                                                         if (val_peek(1).obj != null){
                                                                             Operando op1 = (Operando) val_peek(1).obj;
@@ -1418,11 +1424,11 @@ case 84:
     }
 break;
 case 86:
-//#line 544 ".\Gramitica.y"
+//#line 550 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el argumento en la impresion( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 87:
-//#line 549 ".\Gramitica.y"
+//#line 555 ".\Gramitica.y"
 {
                                                                         if (val_peek(1).obj != null){
                                                                             Operando op1 = (Operando) val_peek(1).obj;
@@ -1435,11 +1441,11 @@ case 87:
     }
 break;
 case 88:
-//#line 559 ".\Gramitica.y"
+//#line 565 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el argumento en el retorno( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 89:
-//#line 566 ".\Gramitica.y"
+//#line 572 ".\Gramitica.y"
 {
                                                                         Operando op1 = (Operando) val_peek(2).obj;
                                                                         Operando op2 = (Operando) val_peek(0).obj;
@@ -1458,7 +1464,7 @@ case 89:
     }
 break;
 case 90:
-//#line 583 ".\Gramitica.y"
+//#line 589 ".\Gramitica.y"
 {
                                                                         Operando op1 = (Operando) val_peek(2).obj;
                                                                         Operando op2 = (Operando) val_peek(0).obj;
@@ -1477,23 +1483,23 @@ case 90:
     }
 break;
 case 91:
-//#line 599 ".\Gramitica.y"
+//#line 605 ".\Gramitica.y"
 { yyval = val_peek(0);}
 break;
 case 92:
-//#line 600 ".\Gramitica.y"
+//#line 606 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta la expresion de la derecha en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
 break;
 case 93:
-//#line 601 ".\Gramitica.y"
+//#line 607 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta la expresion de la derecha en el - ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
 break;
 case 94:
-//#line 602 ".\Gramitica.y"
+//#line 608 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta la expresión a la izquierda del '+' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
 break;
 case 98:
-//#line 612 ".\Gramitica.y"
+//#line 618 ".\Gramitica.y"
 {
                                                                         Operando op1 = (Operando) val_peek(2).obj;
                                                                         Operando op2 = (Operando) val_peek(0).obj;
@@ -1513,7 +1519,7 @@ case 98:
     }
 break;
 case 99:
-//#line 630 ".\Gramitica.y"
+//#line 636 ".\Gramitica.y"
 {
                                                                         Operando op1 = (Operando) val_peek(2).obj;
                                                                         Operando op2 = (Operando) val_peek(0).obj;
@@ -1532,35 +1538,35 @@ case 99:
     }
 break;
 case 100:
-//#line 646 ".\Gramitica.y"
+//#line 652 ".\Gramitica.y"
 { yyval = val_peek(0);}
 break;
 case 101:
-//#line 647 ".\Gramitica.y"
+//#line 653 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el termino en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 102:
-//#line 648 ".\Gramitica.y"
+//#line 654 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el termino en el / ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 103:
-//#line 649 ".\Gramitica.y"
+//#line 655 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta el término a la izquierda del '*' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 104:
-//#line 650 ".\Gramitica.y"
+//#line 656 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta el término a la izquierda del '/' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 105:
-//#line 651 ".\Gramitica.y"
+//#line 657 ".\Gramitica.y"
 { System.err.println("Error sintactico : Faltan los terminos en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
 break;
 case 106:
-//#line 652 ".\Gramitica.y"
+//#line 658 ".\Gramitica.y"
 { System.err.println("Error sintactico : Faltan los terminos en el / ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 107:
-//#line 657 ".\Gramitica.y"
+//#line 663 ".\Gramitica.y"
 {
                                                                         /*Aca agarras lo que te da la accion semantica en el yylval al detectar un identificador (osea una entrada a la tabla de simbolos) y la pones en*/
                                                                         /*un nuevo objeto para construir con ese un operador para pasarlo arriba con $$*/
@@ -1586,7 +1592,7 @@ case 107:
     }
 break;
 case 108:
-//#line 681 ".\Gramitica.y"
+//#line 687 ".\Gramitica.y"
 {
                                                                         TablaSimbolo ts = TablaSimbolo.getInstance();
 
@@ -1607,7 +1613,7 @@ case 108:
     }
 break;
 case 109:
-//#line 700 ".\Gramitica.y"
+//#line 706 ".\Gramitica.y"
 {
                                                                         TablaSimbolo ts = TablaSimbolo.getInstance();
 
@@ -1642,11 +1648,11 @@ case 109:
     }
 break;
 case 114:
-//#line 736 ".\Gramitica.y"
+//#line 742 ".\Gramitica.y"
 { System.err.println("Error sintactico : Faltan operador entre las constantes ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 115:
-//#line 739 ".\Gramitica.y"
+//#line 745 ".\Gramitica.y"
 {
                                                                     EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(3).obj;
                                                                     if (identificador != null){
@@ -1676,13 +1682,13 @@ case 115:
     }
 break;
 case 116:
-//#line 769 ".\Gramitica.y"
+//#line 775 ".\Gramitica.y"
 {
 
     }
 break;
 case 117:
-//#line 772 ".\Gramitica.y"
+//#line 778 ".\Gramitica.y"
 {   Operando[] acumulada = (Operando[]) val_peek(2).obj;
                                                                         Operando[] nueva = (Operando[]) val_peek(0).obj;
                                                                         Operando[] resultado = new Operando[acumulada.length + 1];
@@ -1694,7 +1700,7 @@ case 117:
     }
 break;
 case 118:
-//#line 784 ".\Gramitica.y"
+//#line 790 ".\Gramitica.y"
 {   EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) val_peek(0).obj;
                                                                        /* if (entrada != null){*/
                                                                          /*   if(entrada.getUso() == "parametro"){*/
@@ -1702,15 +1708,15 @@ case 118:
                                                                            }
 break;
 case 120:
-//#line 792 ".\Gramitica.y"
+//#line 798 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el parametro formal( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
 break;
 case 121:
-//#line 793 ".\Gramitica.y"
+//#line 799 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta la flecha que indica a que parametro real pertenece( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 122:
-//#line 796 ".\Gramitica.y"
+//#line 802 ".\Gramitica.y"
 {
                                                                             if (val_peek(1).obj != null){
                                                                                 Operando op1 = (Operando) val_peek(1).obj;
@@ -1723,31 +1729,31 @@ case 122:
                                                                         }
 break;
 case 123:
-//#line 808 ".\Gramitica.y"
+//#line 814 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el ')' en la sentencia trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 124:
-//#line 809 ".\Gramitica.y"
+//#line 815 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta la expresion dentro de trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 125:
-//#line 810 ".\Gramitica.y"
+//#line 816 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el '(' en la sentencia trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
 break;
 case 126:
-//#line 811 ".\Gramitica.y"
+//#line 817 ".\Gramitica.y"
 { System.err.println("Error sintactico : Expresion invalida dentro de trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 128:
-//#line 816 ".\Gramitica.y"
+//#line 822 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta '(' y ')' en la sentencia trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 129:
-//#line 820 ".\Gramitica.y"
+//#line 826 ".\Gramitica.y"
 { System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Expresion Lambda detectada"); }
 break;
 case 130:
-//#line 827 ".\Gramitica.y"
+//#line 833 ".\Gramitica.y"
 {
                                                                         Operando op1 = (Operando) val_peek(2).obj;
                                                                         Operando op2 = (Operando) val_peek(0).obj;
@@ -1755,30 +1761,30 @@ case 130:
      }
 break;
 case 132:
-//#line 835 ".\Gramitica.y"
+//#line 841 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta una expresion en la condicion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 133:
-//#line 836 ".\Gramitica.y"
+//#line 842 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el comparador en la condicion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 134:
-//#line 837 ".\Gramitica.y"
+//#line 843 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el comparador en la condicion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 146:
-//#line 859 ".\Gramitica.y"
+//#line 865 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta ';' en la sentencia ejecutable (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 147:
-//#line 862 ".\Gramitica.y"
+//#line 868 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el contenido del bloque( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 148:
-//#line 863 ".\Gramitica.y"
+//#line 869 ".\Gramitica.y"
 { System.err.println("Error sintactico : Hay una declaracion en el contenido del bloque( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
-//#line 1705 "Parser.java"
+//#line 1711 "Parser.java"
 //########## END OF USER-SUPPLIED ACTIONS ##########
     }//switch
     //#### Now let's reduce... ####

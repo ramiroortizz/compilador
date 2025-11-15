@@ -13,13 +13,19 @@ public class Terceto {
         this.operador = operador;
         this.operando1 = operando1;
         this.operando2 = operando2;
-        this.tipo = TablaCompatibilidad.getInstance().obtenerTipoResultado(this.operando1.getTipo(),this.operando2.getTipo(),this.operador);
-        System.out.println("Operando 1 tipo: "+ operando1.getTipo() );
-        System.out.println("Operando 2 tipo: "+ operando2.getTipo() );
+        if (this.operando1 != null && this.operando2 != null) {
+            this.tipo = TablaCompatibilidad.getInstance().obtenerTipoResultado(this.operando1.getTipo(), this.operando2.getTipo(), this.operador);
+            System.out.println("Operando 1 tipo: "+ operando1.getTipo() );
+            System.out.println("Operando 2 tipo: "+ operando2.getTipo() );
+        }
+
     }
 
     public String getTipo(){
         return this.tipo;
+    }
+    public void setTipo(String tipo){
+        this.tipo = tipo;
     }
     @Override
     public String toString() {

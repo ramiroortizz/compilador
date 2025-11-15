@@ -19,7 +19,14 @@ public class ManejadorTerceto {
     private ManejadorTerceto(){}
     public int nuevo (String operador, Operando op1, Operando op2){
         int numero = tercetos.size() + 1;
-        tercetos.add(new Terceto(numero, operador, op1, op2));
+        Terceto tercetoNuevo = new Terceto(numero,operador,op1,op2);
+        if (tercetoNuevo.getTipo() != null){
+            tercetos.add(tercetoNuevo);
+        } else if (op2 == null || op2.getTipo().equals("String")){
+            //Esto es, si haces una asignacion multiple, y hay mas identificadores que valores se agrega un terceto que tiene como operando un OperandoString que dice "0"
+            tercetoNuevo.setTipo("int");
+            tercetos.add(tercetoNuevo);
+        }
         return numero;
     }
     public List<Terceto> getTercetos(){
@@ -34,7 +41,12 @@ public class ManejadorTerceto {
         }
     }
     public Terceto getTerceto(int index){
-        return tercetos.get(index - 1);
+        try{
+            return tercetos.get(index - 1);
+        }
+        catch(IndexOutOfBoundsException e){
+            return null;
+        }
     }
 
     public int getProx(){

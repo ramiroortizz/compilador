@@ -83,7 +83,7 @@ public class TablaCompatibilidad {
             tablaUsar = this.tablaSuma;
         } else if (operacion.equals("*") || operacion.equals("/")) {
             tablaUsar = this.tablamul;
-        } else if (operacion.equals(":=")) {
+        } else if (operacion.equals(":=") || operacion.equals("=")) {
             tablaUsar = this.tablaAsignacion;
         } else {
             // Operación no soportada
@@ -92,8 +92,6 @@ public class TablaCompatibilidad {
 
         // 2. Crea la clave de búsqueda
         TipoPair keyBuscar = new TipoPair(tipo1, tipo2);
-        System.out.println(tablaUsar.get(keyBuscar));
-        System.out.println("hola" + this.tablaAsignacion);
         // 3. Busca la clave. Devuelve el tipo resultante o null si no hay compatibilidad.
         return tablaUsar.get(keyBuscar);
     }
