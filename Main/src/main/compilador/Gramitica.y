@@ -555,7 +555,7 @@ error_impresion
 
 retorno
     : RETURN '(' expresion ')'
-    {
+    {							if (zona_funcion > 0) {
                                                                         if ($3.obj != null){
                                                                             Operando op1 = (Operando) $3.obj;
                                                                             ManejadorTerceto.getInstance().nuevo("return",op1,null);
@@ -563,6 +563,10 @@ retorno
                                                                         }else{
                                                                             System.err.println("Error: Estas queriendo retornar una variable o una expresion que contiene una variable que no existe o no esta definida en ese entorno ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
                                                                             yynerrs++;
+                                                                        }
+                                                                        } else {
+                                                                        	System.err.println("Error sintactico estas haciendo un retorno fuera de una funcion");
+                                                                        	yynerrs++;
                                                                         }
     }
     | RETURN '(' ')'                                                    { System.err.println("Error sintactico : Falta el argumento en el retorno( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
