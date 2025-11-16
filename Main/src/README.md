@@ -4,7 +4,9 @@
   - **OperandoTerceto** en el caso de que se tenga como operando otro terceto que hace otra operacion.
 
 A corregir:
-
+- En asignacion multiple si pongo A,B = 10I, -10I; me tira error en el -.
+- Poner bien los System.err de llamada a funcion
+- Creo que el TRUNC anda, fijarse el terceto que dice que es tipo int.
 
 Generacion Intermedia:
 - IF                                  -- Done
@@ -14,6 +16,7 @@ Generacion Intermedia:
 - TRUNC                               -- Done
 - Asignacion                          -- Done
 - declaracion de funcion              -- Done
+- Lambda                              --
 
 Chequeos
 Variables no declaradas                                                               -- Done

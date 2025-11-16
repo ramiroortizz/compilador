@@ -199,6 +199,7 @@ inicio_funcion
                                                                         TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
                                                                         ManejadorAmbitos.getInstance().nuevoAmbito(ambitoActual + ":" + (String) entrada.getLexema());
                                                                         ManejadorTerceto.getInstance().nuevo(entrada.getLexema().toString(), null, null);
+                                                                        zona_funcion++;
                                                                         $$.sval = entrada.getLexema().toString();
                                                                     }
                                                                 }else{ // Si no existia esa entrada se agrega
@@ -209,6 +210,7 @@ inicio_funcion
                                                                     TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
                                                                     ManejadorAmbitos.getInstance().nuevoAmbito(ambitoActual + ":" + (String) entrada.getLexema());
                                                                     ManejadorTerceto.getInstance().nuevo(entrada.getLexema().toString(), null, null);
+                                                                    zona_funcion++;
                                                                     $$.sval = entrada.getLexema().toString();
                                                                 }
                                                              }
@@ -220,6 +222,7 @@ fin_funcion
     : lista_parametros ')' '{' lista_sentencias '}'
     {
                                                                         System.out.println("Linea "+ AnalizadorLexico.getcontador_lineas().get() + ": Funcion detectada");
+                                                                        zona_funcion--;
                                                                         ManejadorAmbitos.getInstance().cerrarAmbito();
     }
     | lista_parametros error '{'                                        { System.err.println("Error sintáctico: falta ')' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
@@ -891,6 +894,7 @@ constante
 
 %%
 	private AnalizadorLexico a_lexico;
+	private int zona_funcion = 0;
 	public Parser(AnalizadorLexico a_lexico){
         this.a_lexico = a_lexico;
     }
