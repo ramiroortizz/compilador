@@ -16,7 +16,7 @@ Generacion Intermedia:
 - TRUNC                               -- Done
 - Asignacion                          -- Done
 - declaracion de funcion              -- Done
-- Lambda                              --
+- Lambda                              -- 
 
 Chequeos
 Variables no declaradas                                                               -- Done
@@ -28,12 +28,12 @@ Se permiten variables con el mismo nombre en diferentes ámbitos.               
 Se permiten funciones con el mismo nombre en diferentes ámbitos.                      -- Done
 No se permiten variables y funciones con el mismo nombre dentro de un mismo ámbito.   -- Done
 Tema IF                                                                               -- Done
-Tema 15: FOR   (Ver lo de las constante mayor a otro para el terceto de cond)         -- 
+Tema 15: FOR   (Ver lo de las constante mayor a otro para el terceto de cond)         -- Done
 Tema 18: Asignaciones que pueden tener menor número de elementos del lado derecho     -- Done
-Tema 23: Prefijado Opcional        (ya lo vimos, gino burro)                          --
+Tema 23: Prefijado Opcional        (ya lo vimos, gino burro)                          -- Done
 Tema 25: Copia-Resultado    (poner en la TS el tipo de par que es CR, sino copia)     -- Done
-Tema 28: Lambda en Pasaje de Parámetros                                               --
-Tema 29: Conversiones Explícitas de Punto Flotante a Entero  (ver la T de comp)       --
+Tema 28: Lambda en Pasaje de Parámetros                                               -- 
+Tema 29: Conversiones Explícitas de Punto Flotante a Entero  (ver la T de comp)       -- Done
 Chequeo de parametros formal con real   (el cabe tiene el resumen)                    -- Done
 Chequeo de tipos en asignacion                                                        -- Done
 Chequeo de tipos en asignacion multiple                                               -- Done

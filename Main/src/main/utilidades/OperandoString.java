@@ -10,4 +10,6 @@ public class OperandoString implements Operando{
         return string;
     }
     public String getTipo(){ return "String";}
+    @Override
+    public void setTipo(String tipo){}
 }

@@ -36,7 +36,7 @@ public class TablaSimbolo {
             if (Objects.equals(valor.getUso(), "parametro") && Objects.equals(valor.getAmbito(),ambitoFuncion)) {
                 cantParametros++;
             }
-            System.out.println("Clave: " + clave + ", Valor: " + valor);
+            //System.out.println("Clave: " + clave + ", Valor: " + valor);
         }
         return cantParametros;
     }

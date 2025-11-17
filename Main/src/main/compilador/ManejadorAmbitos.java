@@ -7,13 +7,29 @@ import java.util.Objects;
 public class ManejadorAmbitos {
     private List<String> lista_ambitos;
     private static ManejadorAmbitos instancia;
+    private int cant_lambdas;
 
     private ManejadorAmbitos(){
+        cant_lambdas = 0;
         this.lista_ambitos = new ArrayList<String>();
     }
     public void nuevoAmbito(String nuevo){
         lista_ambitos.add(nuevo);
-        System.out.println("Se creo un ambito nuevo");
+    }
+    public String ambitoMasCercano(String ambito){
+        //A este buscador de ambitos le pasamos la parte izquierda del prefijado, nos va a devolver el ambito mas cercano que tenga lo que le pasamos
+        List<String> copia_lista = new ArrayList<>();
+        copia_lista.addAll(lista_ambitos);
+        while (!copia_lista.isEmpty()){
+            String amb= copia_lista.getLast();
+            String[] ambitosSeparados = amb.split(":");
+            if (Objects.equals(ambitosSeparados[ambitosSeparados.length - 1],ambito)){
+                return amb;
+            }
+
+            copia_lista.removeLast();
+        }
+        return null;
     }
     public String ambitoMasCercano(String lexema, String ambitoVar) {
         List<String> copia_lista = new ArrayList<>();
@@ -45,5 +61,14 @@ public class ManejadorAmbitos {
 
         }
         return instancia;
+    }
+    public int getCant_lambdas(){
+        return this.cant_lambdas;
+    }
+    public void aumentarLambdas(){
+        this.cant_lambdas++;
+    }
+    public void disminuirLambdas(){
+        this.cant_lambdas--;
     }
 }

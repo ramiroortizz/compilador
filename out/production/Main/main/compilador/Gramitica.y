@@ -157,16 +157,33 @@ lista_variables
     ;
 
 var
-    : IDENTIFICADOR                                         { System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada"); }
+    : IDENTIFICADOR                                         { System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada"); yynerrs++; }
     | prefijado
     {
         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion Prefija detectada");
-        //no se que se hacen con los prefijados
     }
     ;
 
 prefijado
-    : IDENTIFICADOR '.' IDENTIFICADOR
+    : IDENTIFICADOR '.' IDENTIFICADOR                           {
+                                                                EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) $3.obj;
+                                                                EntradaTablaSimbolos prefijo = (EntradaTablaSimbolos) $1.obj;
+                                                                TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
+                                                                ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
+                                                                String ambito = manejadorAmbitos.ambitoMasCercano(prefijo.getLexema().toString());
+                                                                if (ambito != null){
+                                                                    EntradaTablaSimbolos entradaBuscada = tablaSimbolo.get(identificador.getLexema().toString() + ":" + ambito);
+                                                                    if (entradaBuscada != null){
+                                                                        $$.obj = entradaBuscada;
+                                                                    } else{
+                                                                        $$.obj = null;
+                                                                        System.err.println("Error sintactico: No se encuentra la variable " + identificador.getLexema().toString() + " en el ambito "+prefijo.getLexema().toString()+" Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada"); yynerrs++;
+                                                                    }
+                                                                } else {
+                                                                    $$.obj = null;
+                                                                    System.err.println("Error sintactico: No se encuentra el ambito "+prefijo.getLexema().toString()+" Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada"); yynerrs++;
+
+    }                                                           }
     ;
 
 /* ----------- FUNCIONES ----------- */
@@ -298,7 +315,28 @@ parametro
     }
     | LAMBDA IDENTIFICADOR
     {
-    }
+                                                                            EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) $2.obj;
+                                                                            TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
+                                                                            ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
+                                                                            identificador.setUso("parametro");
+                                                                            identificador.setTipoParametro("lambda");
+                                                                            String clave = (String) identificador.getLexema() + ":" + manejadorAmbitos.getAmbitoActual();
+                                                                            if (tablaSimbolo.contiene(clave)){
+                                                                                if (Objects.equals(tablaSimbolo.get(clave).getAmbito(), manejadorAmbitos.getAmbitoActual())){
+                                                                                    System.err.println("Error: Intentaste declarar una variable que ya esta declarada en ese ambito + (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                    yynerrs++;
+                                                                                } else{
+                                                                                    identificador.setAmbito(manejadorAmbitos.getAmbitoActual());
+                                                                                    tablaSimbolo.agregarSimbolo(clave, identificador);
+                                                                                }
+                                                                            } else{
+                                                                                identificador.setAmbito(manejadorAmbitos.getAmbitoActual());
+                                                                                tablaSimbolo.agregarSimbolo(clave, identificador);
+                                                                                }
+                                                                            }
+
+
+
     | parametro_error
     | parametro_sin_tipo
     ;
@@ -363,8 +401,29 @@ asignacion
 
     | prefijado ASIGN_DOBLE expresion
     {
-        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación prefijada detectada: ");
-        // En este no se que hacer, si es prefijado habria que hacer una nueva entrada en la tabla de simbolos? y borrar la que tenga los dos identificadores separados?
+                                                                                EntradaTablaSimbolos entrada_existente = (EntradaTablaSimbolos) $1.obj;
+                                                                                if (entrada_existente != null){
+                                                                                    //Y aca la meto en el operador 1 del terceto
+                                                                                    Operando op1 = new OperandoPuntero(entrada_existente);
+                                                                                    //Para la expresion hay que tomar lo que nos de "expresion" que como viene de abajo lo puedo obligar a que traiga un objeto de tipo Operando
+                                                                                    Operando op2 = (Operando) $3.obj;
+                                                                                    //Por ultimo creo el terceto nuevo
+                                                                                    ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                                    int int_terceto = manejadorTerceto.nuevo(":=",op1,op2);
+                                                                                    Operando resultado = new OperandoTerceto(int_terceto);
+                                                                                    Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
+                                                                                    if (terceto != null){
+                                                                                        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación prefijada detectada: ");
+                                                                                    }
+                                                                                    else {
+                                                                                    	System.err.println( "Error semantico ( linea " + AnalizadorLexico.getcontador_lineas().get() + " ): Los tipos no son compatibles");
+                                                                                    	 yynerrs++;
+                                                                                    }
+                                                                                }
+                                                                                else{
+                                                                                	System.err.println("Error sintactico: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                    yynerrs++;
+                                                                                }
     }
     | lista_multiples '=' lista_constantes
     {
@@ -539,8 +598,7 @@ encabezado_for
     {
                                                                         EntradaTablaSimbolos entrada1 = (EntradaTablaSimbolos) $4.obj;
                                                                         EntradaTablaSimbolos entrada2 = (EntradaTablaSimbolos) $6.obj;
-                                                                        entrada1.setTipo("int");
-                                                                        entrada2.setTipo("int");
+
                                                                         OperandoPuntero op1 = new OperandoPuntero(entrada1);
                                                                         OperandoPuntero op2 = new OperandoPuntero(entrada2);
                                                                         if (Integer.parseInt(entrada1.getLexema().toString()) > Integer.parseInt(entrada2.getLexema().toString())){
@@ -728,7 +786,8 @@ factor
                                                                                 System.err.println("Error: No se encuentra la variable "+lex+" en el ambito( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
                                                                                 yynerrs++;
                                                                             }
-                                                                        }else{
+                                                                        }
+                                                                        else{
                                                                             $$.obj = null;
                                                                             System.err.println("Error: No se encuentra la variable  en el ambito( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
                                                                             yynerrs++;
@@ -741,7 +800,6 @@ factor
                                                                         // Obtenemos la constante positiva (la reconoció el analizador léxico)
                                                                         EntradaTablaSimbolos entradaPos = (EntradaTablaSimbolos) $1.obj;
                                                                         String lexemaPos = entradaPos.getLexema().toString();
-                                                                        String tipo = entradaPos.getTipo();
 
                                                                         if (!UtilidadesConstantes.validarPositivo(lexemaPos)){
                                                                             System.err.println("Error semantico: constante positiva " + lexemaPos + " fuera de rango (linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
@@ -880,9 +938,14 @@ argumento
                                                                         //Como no le puedo hacer llegar el ambito de la funcion que se esta llamando, se lo paso a la llamada y que lo verifique ella
                                                                         //Del chequeo de lo que ponga del lado izquierdo de la flecha se encarga la regla de expresion
 
-                                                                        EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) $3.obj;
-                                                                        OperandoPuntero nuevoOperando = new OperandoPuntero(entrada);
+                                                                        EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) $3.obj;
+                                                                        OperandoPuntero nuevoOperando = new OperandoPuntero(identificador);
                                                                         $$.obj = nuevoOperando;
+                                                                        //Chequeamos que la expresion no sea un float
+                                                                        Operando expresion = (Operando) $1.obj;
+                                                                        if (expresion.getTipo() == "float"){
+                                                                            System.err.println("Error sintactico : El tipo del parametro real no puede ser float ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                                                                        }
                                                                         }
     | error_argumento
     ;
@@ -894,6 +957,8 @@ trunc
     : TRUNC '(' expresion ')'                                           {
                                                                             if ($3.obj != null){
                                                                                 Operando op1 = (Operando) $3.obj;
+                                                                                op1.setTipo("int");
+                                                                                $$.obj = op1;
                                                                                 ManejadorTerceto.getInstance().nuevo("trunc",op1,null);
                                                                                 System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia TRUNC de expresión detectada");
                                                                             }else{
@@ -915,10 +980,27 @@ error_trunc
     ;
 /* ----------- LAMBDA ----------- */
 lambda_expr
-    : '(' tipo IDENTIFICADOR ')' '{' lista_sentencias '}' '(' argumento ')'     { System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Expresion Lambda detectada"); }
+    : inicio_lambda fin_lambda                                          { System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Expresion Lambda detectada"); }
     ;
-
-
+inicio_lambda
+    : '(' tipo IDENTIFICADOR ')' '{'                                    {
+                                                                         EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) $3.obj;
+                                                                         ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
+                                                                         manejadorAmbitos.aumentarLambdas();
+                                                                         String ambito = manejadorAmbitos.getAmbitoActual();
+                                                                         manejadorAmbitos.nuevoAmbito(ambito + ":" + "lambda-" + manejadorAmbitos.getCant_lambdas());
+                                                                         entrada.setTipo("int");
+                                                                         entrada.setUso("parametro");
+                                                                         entrada.setAmbito(manejadorAmbitos.getAmbitoActual());
+                                                                         ManejadorTerceto.getInstance().nuevo("lambda-" + manejadorAmbitos.getCant_lambdas(), null, null);
+    }
+    ;
+fin_lambda
+    : lista_sentencias '}'                            {
+                                                                             ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
+                                                                             manejadorAmbitos.cerrarAmbito();
+    }
+    ;
 /* ----------- CONDICIONES ----------- */
 condicion
     : expresion operador expresion
@@ -963,8 +1045,12 @@ error_bloque
 
 /* ----------- CONSTANTES ----------- */
 constante
-    : ENTERO_I
-    | FLOAT_F
+    : ENTERO_I                                                              { EntradaTablaSimbolos s = (EntradaTablaSimbolos) $1.obj;
+                                                                              s.setTipo("int");
+                                                                              }
+    | FLOAT_F                                                               { EntradaTablaSimbolos s = (EntradaTablaSimbolos) $1.obj;
+                                                                              s.setTipo("float");
+                                                                              }
     ;
 
 %%

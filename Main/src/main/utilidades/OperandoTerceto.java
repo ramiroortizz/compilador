@@ -19,4 +19,10 @@ public class OperandoTerceto implements Operando{
         Terceto apuntado = manejadorTerceto.getTerceto(id_terceto);
         return apuntado.getTipo();
     }
+    @Override
+    public void setTipo(String tipo){
+        ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+        Terceto apuntado = manejadorTerceto.getTerceto(id_terceto);
+        apuntado.setTipo(tipo);
+    }
 }
