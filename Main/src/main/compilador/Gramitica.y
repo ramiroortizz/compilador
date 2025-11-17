@@ -174,6 +174,9 @@ prefijado
 
 funcion
     : inicio_funcion fin_funcion                                {
+                                                                    String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                    EntradaTablaSimbolos entrada = TablaSimbolo.getInstance().get($1.sval + ":" + ambitoActual);
+                                                                    entrada.setCantParametros($2.ival);
                                                                     ManejadorTerceto.getInstance().nuevo($1.sval + "_END", null, null);
                                                                 }
 
@@ -221,6 +224,8 @@ inicio_funcion
 fin_funcion
     : lista_parametros ')' '{' lista_sentencias '}'
     {
+                                                                        String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                        $$.ival = TablaSimbolo.getInstance().getCantidadParametros(ambitoActual);
                                                                         System.out.println("Linea "+ AnalizadorLexico.getcontador_lineas().get() + ": Funcion detectada");
                                                                         zona_funcion--;
                                                                         ManejadorAmbitos.getInstance().cerrarAmbito();
@@ -244,6 +249,7 @@ parametro
 
                                                                          if (entrada != null){
                                                                             entrada.setUso("parametro");
+                                                                            entrada.setTipoParametro("copia");
                                                                             // Creamos la clave con el lexema y el ambito actual
                                                                             String clave = (String) entrada.getLexema() + ":" + ManejadorAmbitos.getInstance().getAmbitoActual();
                                                                             // Primero se fija si existe en la tabla de simbolos
@@ -259,11 +265,36 @@ parametro
                                                                             }else{ // Si no existia esa entrada se agrega
                                                                                 entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
                                                                                 TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+
                                                                             }
                                                                         }
     }
     | CR tipo IDENTIFICADOR
     {
+                                                                            EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) $3.obj;
+
+
+                                                                             if (entrada != null){
+                                                                                entrada.setUso("parametro");
+                                                                                entrada.setTipoParametro("copia-resultado");
+                                                                                // Creamos la clave con el lexema y el ambito actual
+                                                                                String clave = (String) entrada.getLexema() + ":" + ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                                // Primero se fija si existe en la tabla de simbolos
+                                                                                if (TablaSimbolo.getInstance().contiene(clave)){
+                                                                                    // Si existe se fija si el ambito es el mismo
+                                                                                    if (Objects.equals(TablaSimbolo.getInstance().get(clave).getAmbito(), ManejadorAmbitos.getInstance().getAmbitoActual())){
+                                                                                        System.err.println("Error: Intentaste declarar una variable que ya esta declarada en ese ambito + (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                        yynerrs++;
+                                                                                    }else{ // Si no es el mismo se agrega a la tabla de simbolos
+                                                                                        entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                                        TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+                                                                                    }
+                                                                                }else{ // Si no existia esa entrada se agrega
+                                                                                    entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                                    TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+
+                                                                                }
+                                                                            }
     }
     | LAMBDA IDENTIFICADOR
     {
@@ -504,28 +535,37 @@ iteracion
     }
     ;
 encabezado_for
-    : '(' IDENTIFICADOR FROM constante TO constante ')'
+    : '(' IDENTIFICADOR FROM ENTERO_I TO ENTERO_I ')'
     {
                                                                         EntradaTablaSimbolos entrada1 = (EntradaTablaSimbolos) $4.obj;
                                                                         EntradaTablaSimbolos entrada2 = (EntradaTablaSimbolos) $6.obj;
+                                                                        entrada1.setTipo("int");
+                                                                        entrada2.setTipo("int");
                                                                         OperandoPuntero op1 = new OperandoPuntero(entrada1);
                                                                         OperandoPuntero op2 = new OperandoPuntero(entrada2);
-                                                                        $$.obj = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("<=",op1,op2)); //A este valor es donde se tiene que volver cada vez que termine el ciclo
+                                                                        if (Integer.parseInt(entrada1.getLexema().toString()) > Integer.parseInt(entrada2.getLexema().toString())){
+                                                                            $$.obj = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo(">",op1,op2)); //A este valor es donde se tiene que volver cada vez que termine el ciclo
+                                                                        } else if(Integer.parseInt(entrada1.getLexema().toString()) < Integer.parseInt(entrada2.getLexema().toString())){
+                                                                            $$.obj = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("<",op1,op2)); //A este valor es donde se tiene que volver cada vez que termine el ciclo
+                                                                        } else {
+                                                                            System.err.println("Warning: Las constantes en el ciclo son iguales, nunca se va a ejecutar( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                            $$.obj = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("==",op1,op2)); //A este valor es donde se tiene que volver cada vez que termine el ciclo
+                                                                        }
                                                                         Operando ope1 = (Operando) $$.obj;
                                                                         $$.ival = ManejadorTerceto.getInstance().nuevo("BF", ope1, null);
     }
-    | IDENTIFICADOR FROM constante TO constante                         { System.err.println("Error sintactico : Faltan los ( ) en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
-    | '(' IDENTIFICADOR FROM constante TO constante                     { System.err.println("Error sintactico : Faltan  ) en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;  }
-    | IDENTIFICADOR FROM constante TO constante ')'                     { System.err.println("Error sintactico : Faltan  ( en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+    | IDENTIFICADOR FROM ENTERO_I TO ENTERO_I                         { System.err.println("Error sintactico : Faltan los ( ) en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+    | '(' IDENTIFICADOR FROM ENTERO_I TO ENTERO_I                     { System.err.println("Error sintactico : Faltan  ) en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;  }
+    | IDENTIFICADOR FROM ENTERO_I TO ENTERO_I ')'                     { System.err.println("Error sintactico : Faltan  ( en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 
     | error_encabezado_for
     ;
 error_encabezado_for
-    : '('  FROM constante TO constante ')'                              { System.err.println("Error sintactico : Falta el IDENTIFICADOR en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;  }
-    | '(' IDENTIFICADOR  constante TO constante ')'                     { System.err.println("Error sintactico : Falta el FROM en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
-    | '(' IDENTIFICADOR FROM  TO constante ')'                          { System.err.println("Error sintactico : Falta la primer constante en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;  }
-    | '(' IDENTIFICADOR FROM constante  constante ')'                   { System.err.println("Error sintactico : Falta el TO en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;  }
-    | '(' IDENTIFICADOR FROM constante TO ')'                           { System.err.println("Error sintactico : Falta la segunda constante en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+    : '('  FROM ENTERO_I TO ENTERO_I ')'                              { System.err.println("Error sintactico : Falta el IDENTIFICADOR en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;  }
+    | '(' IDENTIFICADOR  ENTERO_I TO ENTERO_I ')'                     { System.err.println("Error sintactico : Falta el FROM en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+    | '(' IDENTIFICADOR FROM  TO ENTERO_I ')'                          { System.err.println("Error sintactico : Falta la primer constante en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;  }
+    | '(' IDENTIFICADOR FROM ENTERO_I  ENTERO_I ')'                   { System.err.println("Error sintactico : Falta el TO en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;  }
+    | '(' IDENTIFICADOR FROM ENTERO_I TO ')'                           { System.err.println("Error sintactico : Falta la segunda constante en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
     | '(' error ')'                                                     { System.err.println("Error sintactico : Falta algun elemento del FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
     ;
 
@@ -681,13 +721,17 @@ factor
                                                                             EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
                                                                             //Si esta en la tabla de simbolos (Con el mismo ambito) o esta en otro ambito del padre o abuelo...
                                                                             if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex, ambito)!= null){
-                                                                                OperandoPuntero resultado = new OperandoPuntero(identificador);
+                                                                                OperandoPuntero resultado = new OperandoPuntero(entrada_existente);
                                                                                 $$ = new ParserVal(resultado);
                                                                             }else{
                                                                                 $$.obj = null;
+                                                                                System.err.println("Error: No se encuentra la variable "+lex+" en el ambito( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                yynerrs++;
                                                                             }
                                                                         }else{
                                                                             $$.obj = null;
+                                                                            System.err.println("Error: No se encuentra la variable  en el ambito( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                            yynerrs++;
                                                                         }
     }
     | constante
@@ -752,35 +796,61 @@ llamada_funcion
     : IDENTIFICADOR '(' lista_argumentos ')'                            {
                                                                     // Aca se verifica que el identificador de la llamada de la funcion exista y este dentro del rango
                                                                     EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) $1.obj;
+                                                                    TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
+                                                                    Operando[] arr_argumentos = (Operando[]) $3.obj;
                                                                     if (identificador != null){
                                                                         String lex = (String) identificador.getLexema();
                                                                         String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
                                                                         String clave = lex + ":" + ambito;
-                                                                        EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
+                                                                        EntradaTablaSimbolos entrada_existente = tablaSimbolo.get(clave);
                                                                         if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex, ambito)!= null){
                                                                             //Y aca la meto en el operador 1 del terceto
                                                                             Operando op1 = new OperandoPuntero(identificador);
-                                                                            //Para la expresion hay que tomar lo que nos de "expresion" que como viene de abajo lo puedo obligar a que traiga un objeto de tipo Operando
-                                                                            Operando[] op2 = (Operando[]) $3.obj;
                                                                             //Por ultimo creo el terceto nuevo
-                                                                            OperandoTerceto id_llamada = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("CALL",op1,op2));
+                                                                            StringBuilder variables = new StringBuilder();
+                                                                            variables.append(arr_argumentos[0].toString());
+                                                                            for (int i = 1; i < arr_argumentos.length; i++){
+                                                                                variables.append('-').append(arr_argumentos[i].toString());
+                                                                            }
+                                                                            OperandoString operandoString = new OperandoString(variables.toString());
+                                                                            OperandoTerceto id_llamada = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("CALL",op1,operandoString));
                                                                             System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
                                                                             $$.obj = id_llamada;
                                                                         }
                                                                      	else{
-                                                                     		System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                     		System.err.println("Error: La funcion que se quiere llamar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
                                                                      		 yynerrs++;
                                                                      	}
-                                                                    }else{
-                                                                        System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                        yynerrs++;
-                                                                    }
-
                                                                     //A partir de aca se hace el chequeo de los parametros formales que se pasan a la funcion
                                                                     //Ahora como hacemos para encontrar donde esta definida la funcion para saber en que ambito buscar, Esto lo podria solucionar con lo que se hace primero de buscar el identificador, osea va a ser el mismo ambito que el identificador, mas el mismo
 
-                                                                    //Primero traemos el arreglo con todos los operandos de la lista de argumentos
-                                                                    (Operando[])
+
+
+                                                                    String ambito_parametro = ambito + ":" + lex;
+                                                                    int cantParametrosPasados = 0;
+                                                                    for (int i=0; i < arr_argumentos.length; i++){
+                                                                        Operando argumento_actual = arr_argumentos[i];
+                                                                        EntradaTablaSimbolos entrada = tablaSimbolo.get(argumento_actual + ":" + ambito_parametro);
+                                                                        if (entrada == null || !Objects.equals(entrada.getUso(), "parametro")){
+                                                                            System.err.println("Error: El parametro formal que estas buscando no esta definido en la funcion + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                            yynerrs++;
+                                                                        } else {
+                                                                            cantParametrosPasados++;
+                                                                        }
+                                                                    }
+                                                                    if ( entrada_existente != null && entrada_existente.getCantParametros() != cantParametrosPasados){
+                                                                        System.err.println("Error: La cantidad de parametros reales no coincide con la declaracion de la funcion + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                        yynerrs++;
+                                                                    }
+
+                                                                    }else{
+                                                                        System.err.println("Error: La funcion que se quiere llamar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                        yynerrs++;
+                                                                    }
+
+
+
+
     }
     ;
 
@@ -792,10 +862,11 @@ lista_argumentos
                                                                         $$.obj = resultado;
     }
     | lista_argumentos ',' argumento                                {   Operando[] acumulada = (Operando[]) $1.obj;
-                                                                        Operando[] nueva = (Operando[]) $3.obj;
+                                                                        Operando arg = (Operando) $3.obj;
+                                                                        Operando[] nueva = {arg};
                                                                         Operando[] resultado = new Operando[acumulada.length + 1];
                                                                         System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
-                                                                        resultado[acumulada.length] = nueva;
+                                                                        resultado[acumulada.length] = nueva[0];
                                                                         $$.obj = resultado;
 
 

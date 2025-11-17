@@ -4,6 +4,7 @@ import main.utilidades.EntradaTablaSimbolos;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 public class TablaSimbolo {
     private static TablaSimbolo instancia = null;
@@ -26,7 +27,19 @@ public class TablaSimbolo {
             tablaSimbolos.put(nombre, entradaTablaSimbolos);
         }
     }
-
+    public int getCantidadParametros (String ambitoFuncion){
+        //Nos da la cantidad de variables de uso "parametros" que tiene ese ambito
+        int cantParametros = 0;
+        for (Map.Entry<String, EntradaTablaSimbolos> entry : tablaSimbolos.entrySet()) {
+            String clave = entry.getKey();
+            EntradaTablaSimbolos valor = entry.getValue();
+            if (Objects.equals(valor.getUso(), "parametro") && Objects.equals(valor.getAmbito(),ambitoFuncion)) {
+                cantParametros++;
+            }
+            System.out.println("Clave: " + clave + ", Valor: " + valor);
+        }
+        return cantParametros;
+    }
     public EntradaTablaSimbolos get(String nombre) {
         return tablaSimbolos.get(nombre);
     }

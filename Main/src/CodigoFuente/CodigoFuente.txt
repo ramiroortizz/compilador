@@ -2,10 +2,9 @@ PROGRAMA2{
     int B;
     int A;
     int C;
-    B,A,C = 10I, 20I;
-    int J(int X){
-        int A;
-        A := 10I;
+    B,A,C = 10I, 20I, 20I;
+    for (A from 10I to 10I){
+        A := B+C;
     };
 
 }

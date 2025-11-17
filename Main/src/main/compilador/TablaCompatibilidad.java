@@ -11,6 +11,7 @@ public class TablaCompatibilidad {
     private Map<TipoPair, String> tablaSuma;
     private Map<TipoPair, String> tablamul;
     private Map<TipoPair, String> tablaAsignacion;
+    private Map<TipoPair, String> tablaComparacion;
 
     private static TablaCompatibilidad tabla;
 
@@ -22,10 +23,11 @@ public class TablaCompatibilidad {
         this.tablaSuma = new HashMap<>();
         this.tablamul = new HashMap<>();
         this.tablaAsignacion = new HashMap<>();
+        this.tablaComparacion = new HashMap<>();
         cargarAsignacion();
         cargarSuma();
         cargarMultiplicacion();
-
+        cargarComparacion();
     }
 
     public static TablaCompatibilidad getInstance() {
@@ -60,6 +62,21 @@ public class TablaCompatibilidad {
 
 
     }
+    private void cargarComparacion(){
+        // Reglas de promoción para '<','<=','>','>=','==','=!'
+
+
+        this.tablaComparacion.put(new TipoPair(TIPO_INT, TIPO_INT), TIPO_INT);
+
+
+        this.tablaComparacion.put(new TipoPair(TIPO_INT, TIPO_FLOAT), TIPO_FLOAT);
+
+
+        this.tablaComparacion.put(new TipoPair(TIPO_FLOAT, TIPO_INT), TIPO_FLOAT);
+
+
+        this.tablaComparacion.put(new TipoPair(TIPO_FLOAT, TIPO_FLOAT), TIPO_FLOAT);
+    }
     private void cargarMultiplicacion(){
         // Reglas de promoción para '*' y '/' (son idénticas a la suma para int/float)
 
@@ -85,6 +102,8 @@ public class TablaCompatibilidad {
             tablaUsar = this.tablamul;
         } else if (operacion.equals(":=") || operacion.equals("=")) {
             tablaUsar = this.tablaAsignacion;
+        }else if (operacion.equals(">") || operacion.equals(">=") || operacion.equals("<") || operacion.equals("<=") || operacion.equals("==") || operacion.equals("=!")) {
+            tablaUsar = this.tablaComparacion;
         } else {
             // Operación no soportada
             return null;

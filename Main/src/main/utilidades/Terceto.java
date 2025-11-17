@@ -14,9 +14,11 @@ public class Terceto {
         this.operando1 = operando1;
         this.operando2 = operando2;
         if (this.operando1 != null && this.operando2 != null) {
+            System.out.println(operador);
             this.tipo = TablaCompatibilidad.getInstance().obtenerTipoResultado(this.operando1.getTipo(), this.operando2.getTipo(), this.operador);
             System.out.println("Operando 1 tipo: "+ operando1.getTipo() );
             System.out.println("Operando 2 tipo: "+ operando2.getTipo() );
+            System.out.println(this.tipo);
         }
 
     }
