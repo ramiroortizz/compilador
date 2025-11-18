@@ -12,6 +12,7 @@ public class ManejadorAmbitos {
     private ManejadorAmbitos(){
         cant_lambdas = 0;
         this.lista_ambitos = new ArrayList<String>();
+        this.lista_ambitos.add("GLOBAL");
     }
     public void nuevoAmbito(String nuevo){
         lista_ambitos.add(nuevo);
@@ -37,18 +38,17 @@ public class ManejadorAmbitos {
 
         while (!copia_lista.isEmpty()){
             String amb= copia_lista.getLast();
-            if (Objects.equals(ambitoVar, amb)){
                 if (TablaSimbolo.getInstance().contiene(lexema + ":" +amb)) {
                     return lexema + ":" + amb;
                 }
-            }
+
             copia_lista.removeLast();
         }
         return null;
     }
     public String getAmbitoActual(){
         if (lista_ambitos.isEmpty()){
-            return "GLOBAL";
+            return lista_ambitos.getLast();
         }
         return lista_ambitos.getLast();
     }

@@ -266,6 +266,7 @@ parametro
 
                                                                          if (entrada != null){
                                                                             entrada.setUso("parametro");
+                                                                            entrada.setTipo("int");
                                                                             entrada.setTipoParametro("copia");
                                                                             // Creamos la clave con el lexema y el ambito actual
                                                                             String clave = (String) entrada.getLexema() + ":" + ManejadorAmbitos.getInstance().getAmbitoActual();
@@ -320,6 +321,7 @@ parametro
                                                                             ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
                                                                             identificador.setUso("parametro");
                                                                             identificador.setTipoParametro("lambda");
+                                                                            identificador.setTipo("int");
                                                                             String clave = (String) identificador.getLexema() + ":" + manejadorAmbitos.getAmbitoActual();
                                                                             if (tablaSimbolo.contiene(clave)){
                                                                                 if (Objects.equals(tablaSimbolo.get(clave).getAmbito(), manejadorAmbitos.getAmbitoActual())){
@@ -850,6 +852,7 @@ factor
     | trunc
     | constante constante                                               { System.err.println("Error sintactico : Faltan operador entre las constantes ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
     ;
+
 llamada_funcion
     : IDENTIFICADOR '(' lista_argumentos ')'                            {
                                                                     // Aca se verifica que el identificador de la llamada de la funcion exista y este dentro del rango
@@ -861,7 +864,19 @@ llamada_funcion
                                                                         String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
                                                                         String clave = lex + ":" + ambito;
                                                                         EntradaTablaSimbolos entrada_existente = tablaSimbolo.get(clave);
-                                                                        if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex, ambito)!= null){
+                                                                        if (entrada_existente != null && Objects.equals(entrada_existente.getTipoParametro(), "lambda")){
+                                                                            if (Objects.equals($3.sval, "lambda")){
+                                                                                //Llamada a una funcion lambda
+                                                                                Operando op1 = new OperandoPuntero(entrada_existente);
+                                                                                Operando[] op2 = (Operando[]) $3.obj;
+                                                                                OperandoTerceto id_llamada = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("CALL_lambda",op1,op2[0]));
+                                                                                System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Llamada a funcion lambda detectada: ");
+                                                                                $$.obj = id_llamada;
+                                                                            }else{
+                                                                                System.err.println("Error: Las funciones lambda se llaman sin flecha + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                yynerrs++;
+                                                                            }
+                                                                        }else if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex, ambito)!= null){
                                                                             //Y aca la meto en el operador 1 del terceto
                                                                             Operando op1 = new OperandoPuntero(identificador);
                                                                             //Por ultimo creo el terceto nuevo
@@ -872,44 +887,49 @@ llamada_funcion
                                                                             }
                                                                             OperandoString operandoString = new OperandoString(variables.toString());
                                                                             OperandoTerceto id_llamada = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("CALL",op1,operandoString));
-                                                                            System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
+                                                                            System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Llamada a funcion detectada: ");
                                                                             $$.obj = id_llamada;
-                                                                        }
-                                                                     	else{
-                                                                     		System.err.println("Error: La funcion que se quiere llamar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                     		 yynerrs++;
-                                                                     	}
-                                                                    //A partir de aca se hace el chequeo de los parametros formales que se pasan a la funcion
-                                                                    //Ahora como hacemos para encontrar donde esta definida la funcion para saber en que ambito buscar, Esto lo podria solucionar con lo que se hace primero de buscar el identificador, osea va a ser el mismo ambito que el identificador, mas el mismo
+
+                                                                            //A partir de aca se hace el chequeo de los parametros formales que se pasan a la funcion
+                                                                            //Ahora como hacemos para encontrar donde esta definida la funcion para saber en que ambito buscar, Esto lo podria solucionar con lo que se hace primero de buscar el identificador, osea va a ser el mismo ambito que el identificador, mas el mismo
 
 
+                                                                            String ambito_parametro = ambito + ":" + lex;
+                                                                            int cantParametrosPasados = 0;
+                                                                            for (int i=0; i < arr_argumentos.length; i++){
+                                                                                Operando argumento_actual = arr_argumentos[i];
+                                                                                EntradaTablaSimbolos entrada = tablaSimbolo.get(argumento_actual + ":" + ambito_parametro);
+                                                                                if (entrada == null || !Objects.equals(entrada.getUso(), "parametro")){
+                                                                                    System.err.println("Error: El parametro formal que estas buscando no esta definido en la funcion + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                    yynerrs++;
+                                                                                } else {
+                                                                                    cantParametrosPasados++;
+                                                                                }
+                                                                            }
+                                                                            if ( entrada_existente != null && entrada_existente.getCantParametros() != cantParametrosPasados){
+                                                                                System.err.println("Error: La cantidad de parametros reales no coincide con la declaracion de la funcion + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                yynerrs++;
+                                                                            }
 
-                                                                    String ambito_parametro = ambito + ":" + lex;
-                                                                    int cantParametrosPasados = 0;
-                                                                    for (int i=0; i < arr_argumentos.length; i++){
-                                                                        Operando argumento_actual = arr_argumentos[i];
-                                                                        EntradaTablaSimbolos entrada = tablaSimbolo.get(argumento_actual + ":" + ambito_parametro);
-                                                                        if (entrada == null || !Objects.equals(entrada.getUso(), "parametro")){
-                                                                            System.err.println("Error: El parametro formal que estas buscando no esta definido en la funcion + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                        }else{
+                                                                            System.err.println("Error: La funcion que se quiere llamar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
                                                                             yynerrs++;
-                                                                        } else {
-                                                                            cantParametrosPasados++;
                                                                         }
                                                                     }
-                                                                    if ( entrada_existente != null && entrada_existente.getCantParametros() != cantParametrosPasados){
-                                                                        System.err.println("Error: La cantidad de parametros reales no coincide con la declaracion de la funcion + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                        yynerrs++;
-                                                                    }
-
-                                                                    }else{
+                                                                    else{
                                                                         System.err.println("Error: La funcion que se quiere llamar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
                                                                         yynerrs++;
                                                                     }
+                                                                }
 
 
 
 
-    }
+
+
+
+
+
     ;
 
 lista_argumentos
@@ -947,11 +967,23 @@ argumento
                                                                             System.err.println("Error sintactico : El tipo del parametro real no puede ser float ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
                                                                         }
                                                                         }
+    | expresion                                                         {
+                                                                            //Aca, por si estas llamando una lambda, todavia no lo tomamos como error, lo pasamos a la regla de arriba y que ella (teniendo el identificador) se fije si era una lambda o no.
+
+                                                                            //Chequeamos que la expresion no sea un float
+                                                                            Operando expresion = (Operando) $1.obj;
+
+                                                                            if (expresion.getTipo() == "float"){
+                                                                                System.err.println("Error sintactico : El tipo del parametro real no puede ser float ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                                                                            }else{
+                                                                                $$.sval = "lambda";
+                                                                                $$.obj = expresion;
+                                                                            }
+                                                                        }
     | error_argumento
     ;
 error_argumento
     : expresion FLECHA                                                  { System.err.println("Error sintactico : Falta el parametro formal( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
-    | expresion                                                         { System.err.println("Error sintactico : Falta la flecha que indica a que parametro real pertenece( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
     ;
 trunc
     : TRUNC '(' expresion ')'                                           {
@@ -980,7 +1012,11 @@ error_trunc
     ;
 /* ----------- LAMBDA ----------- */
 lambda_expr
-    : inicio_lambda fin_lambda                                          { System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Expresion Lambda detectada"); }
+    : inicio_lambda fin_lambda                                          { System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Expresion Lambda detectada");
+                                                                          ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
+                                                                          ManejadorTerceto.getInstance().nuevo("lamda-"+manejadorAmbitos.getCant_lambdas()+"_END", null, null);
+
+     }
     ;
 inicio_lambda
     : '(' tipo IDENTIFICADOR ')' '{'                                    {
@@ -989,9 +1025,13 @@ inicio_lambda
                                                                          manejadorAmbitos.aumentarLambdas();
                                                                          String ambito = manejadorAmbitos.getAmbitoActual();
                                                                          manejadorAmbitos.nuevoAmbito(ambito + ":" + "lambda-" + manejadorAmbitos.getCant_lambdas());
+                                                                         //Agregamos el parametro a la tabla de simbolo
                                                                          entrada.setTipo("int");
                                                                          entrada.setUso("parametro");
                                                                          entrada.setAmbito(manejadorAmbitos.getAmbitoActual());
+                                                                         TablaSimbolo.getInstance().agregarSimbolo(entrada.getLexema().toString() + ":" + manejadorAmbitos.getAmbitoActual(), entrada);
+                                                                         OperandoPuntero retorno = new OperandoPuntero(entrada);
+                                                                         $$.obj = retorno;
                                                                          ManejadorTerceto.getInstance().nuevo("lambda-" + manejadorAmbitos.getCant_lambdas(), null, null);
     }
     ;

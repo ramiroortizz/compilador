@@ -3,7 +3,11 @@ PROGRAMA2{
     int A;
     int C;
     int F(lambda P1, int P2){
-        print(&CULO&);
+        int B;
+
     };
-    A := F((int A) {print(&HOLA&);} -> P1, B -> P2)
+    A := F((int T) {
+    print(&HOLA&);
+    B := 40I + 20I;
+    } -> P1, B -> P2);
 }
