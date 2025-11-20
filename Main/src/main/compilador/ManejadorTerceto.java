@@ -1,14 +1,12 @@
 package main.compilador;
 
-import main.utilidades.Operando;
-import main.utilidades.OperandoTerceto;
-import main.utilidades.Terceto;
+import main.utilidades.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class ManejadorTerceto {
-    private final List<Terceto> tercetos = new ArrayList<Terceto>();
+    private final List<Terceto> tercetos = new ArrayList<>();
     private static ManejadorTerceto instancia;
     public static ManejadorTerceto getInstance() {
         if (instancia == null) {
@@ -24,6 +22,9 @@ public class ManejadorTerceto {
             tercetos.add(tercetoNuevo);
         } else if (op2 == null || op2.getTipo().equals("String")){
             //Esto es, si haces una asignacion multiple, y hay mas identificadores que valores se agrega un terceto que tiene como operando un OperandoString que dice "0"
+            tercetoNuevo.setTipo("int");
+            tercetos.add(tercetoNuevo);
+        } else if (op1.getTipo().equals("lambda") || op2.getTipo().equals("int")){
             tercetoNuevo.setTipo("int");
             tercetos.add(tercetoNuevo);
         }

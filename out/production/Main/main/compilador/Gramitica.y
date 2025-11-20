@@ -468,24 +468,25 @@ asignacion
     ;
 
 lista_constantes
-    : constante
+    : constantes
     {
-                                                                          EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) $1.obj;
-                                                                          OperandoPuntero op_puntero= new OperandoPuntero(entrada);
+                                                                          Operando op_puntero= (Operando) $1.obj;
                                                                           Operando[] resultado = {op_puntero};
                                                                           $$.obj = resultado;
     }
-    | lista_constantes ',' constante
+
+    | lista_constantes ',' constantes
+
     {
                                                                           Operando[] acumulada = (Operando[]) $1.obj;
-                                                                          EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) $3.obj;
+                                                                          Operando entrada = (Operando) $3.obj;
                                                                           OperandoPuntero op1 = new OperandoPuntero(entrada);
                                                                           Operando[] resultado = new Operando[acumulada.length+1];
                                                                           System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
                                                                           resultado[acumulada.length] = op1;
                                                                           $$.obj = resultado;
     }
-    | lista_constantes constante { System.err.println("Error sintactico : Faltan , entre las constantes( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+    | lista_constantes constantes { System.err.println("Error sintactico : Faltan , entre las constantes( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
     ;
 lista_multiples
     : var                                                               {
@@ -795,62 +796,11 @@ factor
                                                                             yynerrs++;
                                                                         }
     }
-    | constante
-    {
-                                                                        TablaSimbolo ts = TablaSimbolo.getInstance();
-
-                                                                        // Obtenemos la constante positiva (la reconoció el analizador léxico)
-                                                                        EntradaTablaSimbolos entradaPos = (EntradaTablaSimbolos) $1.obj;
-                                                                        String lexemaPos = entradaPos.getLexema().toString();
-
-                                                                        if (!UtilidadesConstantes.validarPositivo(lexemaPos)){
-                                                                            System.err.println("Error semantico: constante positiva " + lexemaPos + " fuera de rango (linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                            entradaPos.setLexema(32767);
-                                                                            Operando resultado_error = new OperandoPuntero(entradaPos);
-                                                                            $$ = new ParserVal(resultado_error);
-                                                                        }else{
-                                                                            Operando resultado = new OperandoPuntero(entradaPos);
-                                                                            $$ = new ParserVal(resultado);
-                                                                        }
-    }
-    | '-' constante
-    {
-                                                                        TablaSimbolo ts = TablaSimbolo.getInstance();
-
-                                                                        // Obtenemos la constante positiva (la reconoció el analizador léxico)
-                                                                        EntradaTablaSimbolos entradaPos = (EntradaTablaSimbolos) $2.obj;
-                                                                        String lexemaPos = entradaPos.getLexema().toString();
-                                                                        String tipo = entradaPos.getTipo();
-
-                                                                        // Validamos rango solo para negativos
-                                                                        if (!UtilidadesConstantes.validarNegativo(lexemaPos)) {
-                                                                            System.err.println(
-                                                                            "Error semántico: constante negativa -" + lexemaPos +
-                                                                            " fuera de rango (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"
-                                                                            );
-                                                                        }else{
-                                                                            String lexemaNeg = "-" + lexemaPos;
-
-                                                                            // Evitamos duplicados en la tabla
-                                                                            if (!ts.contiene(lexemaNeg)){
-                                                                                EntradaTablaSimbolos entradaNeg = new EntradaTablaSimbolos(
-                                                                                    tipo,                      // mismo tipo (int o float)
-                                                                                    lexemaNeg,                 // valor con el signo
-                                                                                    "constante",               // uso
-                                                                                    AnalizadorLexico.getcontador_lineas().get(), // línea actual
-                                                                                    null
-                                                                                );
-                                                                                ts.agregarSimbolo(lexemaNeg, entradaNeg);
-                                                                            }
-                                                                            OperandoPuntero resultado = new OperandoPuntero(ts.get(lexemaNeg));
-                                                                            $$.obj = resultado;
-                                                                        }
-    }
+    | constantes
     | llamada_funcion
     | prefijado
     | lambda_expr
     | trunc
-    | constante constante                                               { System.err.println("Error sintactico : Faltan operador entre las constantes ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
     ;
 
 llamada_funcion
@@ -1084,6 +1034,58 @@ error_bloque
     ;
 
 /* ----------- CONSTANTES ----------- */
+constantes
+    : constante                                                             {
+                                                                            TablaSimbolo ts = TablaSimbolo.getInstance();
+
+                                                                            // Obtenemos la constante positiva (la reconoció el analizador léxico)
+                                                                            EntradaTablaSimbolos entradaPos = (EntradaTablaSimbolos) $1.obj;
+                                                                            String lexemaPos = entradaPos.getLexema().toString();
+
+                                                                            if (!UtilidadesConstantes.validarPositivo(lexemaPos)){
+                                                                                System.err.println("Error semantico: constante positiva " + lexemaPos + " fuera de rango (linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                entradaPos.setLexema(32767);
+                                                                                Operando resultado_error = new OperandoPuntero(entradaPos);
+                                                                                $$ = new ParserVal(resultado_error);
+                                                                            }else{
+                                                                                Operando resultado = new OperandoPuntero(entradaPos);
+                                                                                $$ = new ParserVal(resultado);
+                                                                            }
+    }
+
+    | '-' constante                                                         {
+                                                                        TablaSimbolo ts = TablaSimbolo.getInstance();
+
+                                                                        // Obtenemos la constante positiva (la reconoció el analizador léxico)
+                                                                        EntradaTablaSimbolos entradaPos = (EntradaTablaSimbolos) $2.obj;
+                                                                        String lexemaPos = entradaPos.getLexema().toString();
+                                                                        String tipo = entradaPos.getTipo();
+
+                                                                        // Validamos rango solo para negativos
+                                                                        if (!UtilidadesConstantes.validarNegativo(lexemaPos)) {
+                                                                            System.err.println(
+                                                                            "Error semántico: constante negativa -" + lexemaPos +
+                                                                            " fuera de rango (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"
+                                                                            );
+                                                                        }else{
+                                                                            String lexemaNeg = "-" + lexemaPos;
+
+                                                                            // Evitamos duplicados en la tabla
+                                                                            if (!ts.contiene(lexemaNeg)){
+                                                                                EntradaTablaSimbolos entradaNeg = new EntradaTablaSimbolos(
+                                                                                    tipo,                      // mismo tipo (int o float)
+                                                                                    lexemaNeg,                 // valor con el signo
+                                                                                    "constante",               // uso
+                                                                                    AnalizadorLexico.getcontador_lineas().get(), // línea actual
+                                                                                    null
+                                                                                );
+                                                                                ts.agregarSimbolo(lexemaNeg, entradaNeg);
+                                                                            }
+                                                                            OperandoPuntero resultado = new OperandoPuntero(ts.get(lexemaNeg));
+                                                                            $$.obj = resultado;
+                                                                        }
+    }
+    ;
 constante
     : ENTERO_I                                                              { EntradaTablaSimbolos s = (EntradaTablaSimbolos) $1.obj;
                                                                               s.setTipo("int");

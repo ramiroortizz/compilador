@@ -2,12 +2,6 @@ PROGRAMA2{
     int B;
     int A;
     int C;
-    int F(lambda P1, int P2){
-        int B;
+    B :=  - 40I;
 
-    };
-    A := F((int T) {
-    print(&HOLA&);
-    B := 40I + 20I;
-    } -> P1, B -> P2);
 }

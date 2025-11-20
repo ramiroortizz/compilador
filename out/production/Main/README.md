@@ -5,8 +5,6 @@
 
 A corregir:
 - En asignacion multiple si pongo A,B = 10I, -10I; me tira error en el -.
-- Poner bien los System.err de llamada a funcion
-- Creo que el TRUNC anda, fijarse el terceto que dice que es tipo int.
 
 Generacion Intermedia:
 - IF                                  -- Done
@@ -16,7 +14,7 @@ Generacion Intermedia:
 - TRUNC                               -- Done
 - Asignacion                          -- Done
 - declaracion de funcion              -- Done
-- Lambda                              -- 
+- Lambda                              -- Done
 
 Chequeos
 Variables no declaradas                                                               -- Done
@@ -32,7 +30,7 @@ Tema 15: FOR   (Ver lo de las constante mayor a otro para el terceto de cond)   
 Tema 18: Asignaciones que pueden tener menor número de elementos del lado derecho     -- Done
 Tema 23: Prefijado Opcional        (ya lo vimos, gino burro)                          -- Done
 Tema 25: Copia-Resultado    (poner en la TS el tipo de par que es CR, sino copia)     -- Done
-Tema 28: Lambda en Pasaje de Parámetros                                               -- 
+Tema 28: Lambda en Pasaje de Parámetros                                               -- Done (preguntar si la lambda tiene que tener return)
 Tema 29: Conversiones Explícitas de Punto Flotante a Entero  (ver la T de comp)       -- Done
 Chequeo de parametros formal con real   (el cabe tiene el resumen)                    -- Done
 Chequeo de tipos en asignacion                                                        -- Done
