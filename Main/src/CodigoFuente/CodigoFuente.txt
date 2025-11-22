@@ -1,15 +1,19 @@
 PROGRAMA2{
-    int B;
-    int A;
-    int C;
-    B :=  - 40I;
-    int F(int X, cr int J){
-        int H;
+    int A, B, C, D;
+    int FUNCION1(int X, int J){
         print(&HOLA&);
-        @H := X(J);
-        int T;
-        T := X * J;
     };
-    A := 40I;
-    C := F(A -> X,B->J);
+    int FUNCION2(int X, cr int J){
+        print(&HOLA&);
+    };
+    int FUNCION3(lambda X, cr int J){
+        print(&HOLA&);
+    };
+    int FUNCION4(lambda X, cr int J){
+        print(&HOLA&);
+    };
+    A := FUNCION1(B->X, C->J);
+    A := FUNCION2(B->X, C->J);
+    A := FUNCION3(B->X, C->J);
+    A := FUNCION4((int H) {print (&JOTA&);}->X, C->J);
 }
