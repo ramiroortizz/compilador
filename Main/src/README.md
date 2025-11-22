@@ -36,3 +36,24 @@ Chequeo de tipos en asignacion                                                  
 Chequeo de tipos en asignacion multiple                                               -- Done
 Chequeo de tipos en suma/resta                                                        -- Done
 Chequeo de tipos en mult/divis                                                        -- Done
+
+Hacer:
+  - en parametro : | LAMBDA IDENTIFICADOR hay que poner setTipo("lambda);
+  - Fijarse que en llamada_funcion es asi: EntradaTablaSimbolos entradaReal = tablaSimbolo.get(ManejadorAmbitos.getInstance().ambitoMasCercano(opReal.toString())); 
+    - luego: 
+      if (entradaReal != null && entradaFormal != null){
+        if (!Objects.equals(entradaFormal.getTipo(), entradaReal.getTipo())) {
+          System.err.println("Error: Los tipos de parametros no coinciden " + entradaReal.getTipo() + " con " + entradaFormal.getTipo()  +"  ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+          yynerrs++;
+        }else if (opReal != null && opFormal != null && entradaFormal != null && Objects.equals(entradaFormal.getUso(), "parametro")){
+                cantParametrosPasados++;
+                if (Objects.equals(entradaFormal.getTipoParametro(), "copia")) {
+                  ManejadorTerceto.getInstance().nuevo(":=",opFormal,opReal);
+                }
+              } else {
+                System.err.println("Error: El parametro formal que estas buscando no esta definido en la funcion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                yynerrs++;
+              }
+        }
+      }
+  - Ahi anda el copia valor y copia resultado. Pero el lambda, hay que hacer ver que se le pasa una variable en vez de la expresion entera.
