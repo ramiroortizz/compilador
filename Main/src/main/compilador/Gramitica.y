@@ -5,6 +5,12 @@
     import main.utilidades.*;
 	import main.compilador.ManejadorAmbitos;
 	import java.util.Objects;
+	import java.util.List;
+	import java.util.StringJoiner;
+	import java.util.ArrayList;
+
+
+
 
 %}
 /* ---- Declaración de tokens ---- */
@@ -170,7 +176,7 @@ prefijado
                                                                 EntradaTablaSimbolos prefijo = (EntradaTablaSimbolos) $1.obj;
                                                                 TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
                                                                 ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
-                                                                String ambito = manejadorAmbitos.ambitoMasCercano(prefijo.getLexema().toString());
+                                                                String ambito = manejadorAmbitos.ambitoMasCercanoPrefijado(prefijo.getLexema().toString());
                                                                 if (ambito != null){
                                                                     EntradaTablaSimbolos entradaBuscada = tablaSimbolo.get(identificador.getLexema().toString() + ":" + ambito);
                                                                     if (entradaBuscada != null){
@@ -294,6 +300,7 @@ parametro
 
                                                                              if (entrada != null){
                                                                                 entrada.setUso("parametro");
+                                                                                entrada.setTipo("int");
                                                                                 entrada.setTipoParametro("copia-resultado");
                                                                                 // Creamos la clave con el lexema y el ambito actual
                                                                                 String clave = (String) entrada.getLexema() + ":" + ManejadorAmbitos.getInstance().getAmbitoActual();
@@ -372,7 +379,7 @@ asignacion
                                                                         String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
                                                                         String clave = lex + ":" + ambito;
                                                                         EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
-                                                                        if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex, ambito)!= null){
+                                                                        if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex)!= null){
                                                                             //Y aca la meto en el operador 1 del terceto
                                                                             Operando op1 = new OperandoPuntero(identificador);
                                                                             //Para la expresion hay que tomar lo que nos de "expresion" que como viene de abajo lo puedo obligar a que traiga un objeto de tipo Operando
@@ -480,10 +487,9 @@ lista_constantes
     {
                                                                           Operando[] acumulada = (Operando[]) $1.obj;
                                                                           Operando entrada = (Operando) $3.obj;
-                                                                          OperandoPuntero op1 = new OperandoPuntero(entrada);
                                                                           Operando[] resultado = new Operando[acumulada.length+1];
                                                                           System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
-                                                                          resultado[acumulada.length] = op1;
+                                                                          resultado[acumulada.length] = entrada;
                                                                           $$.obj = resultado;
     }
     | lista_constantes constantes { System.err.println("Error sintactico : Faltan , entre las constantes( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
@@ -497,7 +503,7 @@ lista_multiples
                                                                             String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
                                                                             String clave = lex + ":" + ambito;
                                                                             EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
-                                                                            if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex, ambito)!= null){
+                                                                            if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex)!= null){
                                                                                 //Si existe la variable en el ambito devuelvo un arreglo con un solo elemento que luego se unira al acumulado de la lista
 
                                                                                 //Aca sabemos que todos los identificadores que reconozcamos van a ser de tipo entero
@@ -530,7 +536,7 @@ lista_multiples
                                                                             String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
                                                                             String clave = lex + ":" + ambito;
                                                                             EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
-                                                                            if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex, ambito)!= null){
+                                                                            if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex)!= null){
                                                                                 //Si existe la variable en el ambito devuelvo un arreglo con un solo elemento que luego se unira al acumulado de la lista
                                                                                 OperandoPuntero op_puntero = new OperandoPuntero(identificador);
                                                                                 Operando[] resultado = new Operando[acumulada.length+1];
@@ -781,17 +787,17 @@ factor
                                                                             String clave = lex + ":" + ambito;
                                                                             EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
                                                                             //Si esta en la tabla de simbolos (Con el mismo ambito) o esta en otro ambito del padre o abuelo...
-                                                                            if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex, ambito)!= null){
+                                                                            if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex)!= null){
                                                                                 OperandoPuntero resultado = new OperandoPuntero(entrada_existente);
                                                                                 $$ = new ParserVal(resultado);
                                                                             }else{
-                                                                                $$.obj = null;
+                                                                                $$.obj = new OperandoString("Error");
                                                                                 System.err.println("Error: No se encuentra la variable "+lex+" en el ambito( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
                                                                                 yynerrs++;
                                                                             }
                                                                         }
                                                                         else{
-                                                                            $$.obj = null;
+                                                                            $$.obj = new OperandoString("Error");
                                                                             System.err.println("Error: No se encuentra la variable  en el ambito( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
                                                                             yynerrs++;
                                                                         }
@@ -808,7 +814,7 @@ llamada_funcion
                                                                     // Aca se verifica que el identificador de la llamada de la funcion exista y este dentro del rango
                                                                     EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) $1.obj;
                                                                     TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
-                                                                    Operando[] arr_argumentos = (Operando[]) $3.obj;
+                                                                    List<Operando[]> lista_argumentos = (List<Operando[]>) $3.obj;
                                                                     if (identificador != null){
                                                                         String lex = (String) identificador.getLexema();
                                                                         String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
@@ -818,49 +824,67 @@ llamada_funcion
                                                                             if (Objects.equals($3.sval, "lambda")){
                                                                                 //Llamada a una funcion lambda
                                                                                 Operando op1 = new OperandoPuntero(entrada_existente);
-                                                                                Operando[] op2 = (Operando[]) $3.obj;
-                                                                                OperandoTerceto id_llamada = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("CALL_lambda",op1,op2[0]));
+                                                                                Operando[] argumento = (Operando[]) $3.obj;
+                                                                                OperandoTerceto id_llamada = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("CALL_lambda",op1,argumento[0]));
                                                                                 System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Llamada a funcion lambda detectada: ");
                                                                                 $$.obj = id_llamada;
                                                                             }else{
                                                                                 System.err.println("Error: Las funciones lambda se llaman sin flecha + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
                                                                                 yynerrs++;
                                                                             }
-                                                                        }else if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex, ambito)!= null){
+                                                                        }else if (entrada_existente != null && ManejadorAmbitos.getInstance().ambitoMasCercano(lex)!= null){
                                                                             //Y aca la meto en el operador 1 del terceto
-                                                                            Operando op1 = new OperandoPuntero(identificador);
-                                                                            //Por ultimo creo el terceto nuevo
-                                                                            StringBuilder variables = new StringBuilder();
-                                                                            variables.append(arr_argumentos[0].toString());
-                                                                            for (int i = 1; i < arr_argumentos.length; i++){
-                                                                                variables.append('-').append(arr_argumentos[i].toString());
+
+                                                                            Operando op1 = new OperandoPuntero(entrada_existente);
+                                                                            String ambitoFuncion = ManejadorAmbitos.getInstance().getAmbitoActual() + ":" + lex;
+                                                                            int cantParametrosPasados = 0;
+                                                                            for (Operando[] par: lista_argumentos){
+                                                                                Operando opReal = par[0];
+                                                                                //busco la entrada de tabla de simbolos del operando real
+                                                                                EntradaTablaSimbolos entradaReal = tablaSimbolo.get(opReal.toString() + ":" + ManejadorAmbitos.getInstance().ambitoMasCercano(opReal.toString()));
+                                                                                Operando opFormal = par[1];
+                                                                                opFormal.setTipo("int");
+                                                                                EntradaTablaSimbolos entradaFormal = tablaSimbolo.get(opFormal.toString() + ":" + ambitoFuncion);
+                                                                                opFormal = new OperandoPuntero(entradaFormal);
+                                                                                if (!Objects.equals(entradaFormal.getTipoParametro(), entradaReal.getTipoParametro())) {
+                                                                                    System.err.println("Error: Los tipos de parametros no coinciden ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                    yynerrs++;
+                                                                                    }
+                                                                                if (opReal != null && opFormal != null && entradaFormal != null && Objects.equals(entradaFormal.getUso(), "parametro")){
+                                                                                    cantParametrosPasados++;
+                                                                                    if (Objects.equals(entradaFormal.getTipoParametro(), "copia")) {
+                                                                                        ManejadorTerceto.getInstance().nuevo(":=",opFormal,opReal);
+                                                                                    }
+                                                                                } else {
+                                                                                    System.err.println("Error: El parametro formal que estas buscando no esta definido en la funcion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                    yynerrs++;
+                                                                                }
                                                                             }
-                                                                            OperandoString operandoString = new OperandoString(variables.toString());
+                                                                            if( entrada_existente.getCantParametros() != cantParametrosPasados){
+                                                                                System.err.println("Error: La cantidad de parametros pasados no coincide con la declaracion de la funcion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                yynerrs++;
+                                                                            }
+                                                                            /*Creamos el terceto de la llamada de la funcion*/
+                                                                            StringJoiner sj = new StringJoiner("-"); // Le dices el separador
+
+                                                                            for (Operando[] par : lista_argumentos) {
+                                                                                sj.add(par[1].toString()); // Solo agregas el elemento
+                                                                            }
+
+                                                                            String resultado = sj.toString(); // Te devuelve "P1-P2" limpio
+                                                                            OperandoString operandoString = new OperandoString(resultado);
                                                                             OperandoTerceto id_llamada = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("CALL",op1,operandoString));
                                                                             System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Llamada a funcion detectada: ");
                                                                             $$.obj = id_llamada;
-
-                                                                            //A partir de aca se hace el chequeo de los parametros formales que se pasan a la funcion
-                                                                            //Ahora como hacemos para encontrar donde esta definida la funcion para saber en que ambito buscar, Esto lo podria solucionar con lo que se hace primero de buscar el identificador, osea va a ser el mismo ambito que el identificador, mas el mismo
-
-
-                                                                            String ambito_parametro = ambito + ":" + lex;
-                                                                            int cantParametrosPasados = 0;
-                                                                            for (int i=0; i < arr_argumentos.length; i++){
-                                                                                Operando argumento_actual = arr_argumentos[i];
-                                                                                EntradaTablaSimbolos entrada = tablaSimbolo.get(argumento_actual + ":" + ambito_parametro);
-                                                                                if (entrada == null || !Objects.equals(entrada.getUso(), "parametro")){
-                                                                                    System.err.println("Error: El parametro formal que estas buscando no esta definido en la funcion + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                                    yynerrs++;
-                                                                                } else {
-                                                                                    cantParametrosPasados++;
+                                                                            for (Operando[] par: lista_argumentos){
+                                                                                Operando opReal = par[0];
+                                                                                Operando opFormal = par[1];
+                                                                                EntradaTablaSimbolos entradaFormal = tablaSimbolo.get(opFormal.toString() + ":" + ambitoFuncion);
+                                                                                opFormal = new OperandoPuntero(entradaFormal);
+                                                                                if (opReal != null && opFormal != null && entradaFormal != null && Objects.equals(entradaFormal.getTipoParametro(), "copia-resultado")) {
+                                                                                    ManejadorTerceto.getInstance().nuevo(":=",opReal,opFormal);
                                                                                 }
                                                                             }
-                                                                            if ( entrada_existente != null && entrada_existente.getCantParametros() != cantParametrosPasados){
-                                                                                System.err.println("Error: La cantidad de parametros reales no coincide con la declaracion de la funcion + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                                yynerrs++;
-                                                                            }
-
                                                                         }else{
                                                                             System.err.println("Error: La funcion que se quiere llamar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
                                                                             yynerrs++;
@@ -871,31 +895,23 @@ llamada_funcion
                                                                         yynerrs++;
                                                                     }
                                                                 }
-
-
-
-
-
-
-
-
-
     ;
 
 lista_argumentos
     : argumento                                                     {
-                                                                        //Aca agarro lo que me trajo argumento (Que es un operandoPuntero apuntando a la entrada de la tabla de simbolos) y lo pongo en un arreglo de 1 elemento para que despues la proxima regla lo use para unirlo al arreglo acumulado
-                                                                        Operando arg = (Operando) $1.obj;
-                                                                        Operando[] resultado = {arg};
-                                                                        $$.obj = resultado;
+                                                                          // $1.obj ahora es Operando[] {real, formal} se agrega a una lista de arreglos
+                                                                          Operando[] par = (Operando[]) $1.obj;
+                                                                          List<Operando[]> lista = new ArrayList<>();
+                                                                          lista.add(par);
+                                                                          $$.obj = lista;
+
     }
-    | lista_argumentos ',' argumento                                {   Operando[] acumulada = (Operando[]) $1.obj;
-                                                                        Operando arg = (Operando) $3.obj;
-                                                                        Operando[] nueva = {arg};
-                                                                        Operando[] resultado = new Operando[acumulada.length + 1];
-                                                                        System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
-                                                                        resultado[acumulada.length] = nueva[0];
-                                                                        $$.obj = resultado;
+    | lista_argumentos ',' argumento                                {
+                                                                        // Se lee la lista que se trae de lista_argumentos y se agrega el par que viene de argumento
+                                                                        List<Operando[]> lista = (List<Operando[]>) $1.obj;
+                                                                        Operando[] par = (Operando[]) $3.obj;
+                                                                        lista.add(par);
+                                                                        $$.obj = lista;
 
 
     }
@@ -908,14 +924,15 @@ argumento
                                                                         //Como no le puedo hacer llegar el ambito de la funcion que se esta llamando, se lo paso a la llamada y que lo verifique ella
                                                                         //Del chequeo de lo que ponga del lado izquierdo de la flecha se encarga la regla de expresion
 
-                                                                        EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) $3.obj;
-                                                                        OperandoPuntero nuevoOperando = new OperandoPuntero(identificador);
-                                                                        $$.obj = nuevoOperando;
+                                                                        EntradaTablaSimbolos paramFormal = (EntradaTablaSimbolos) $3.obj;
+                                                                        OperandoPuntero operandoFormal = new OperandoPuntero(paramFormal);
+
                                                                         //Chequeamos que la expresion no sea un float
-                                                                        Operando expresion = (Operando) $1.obj;
-                                                                        if (expresion.getTipo() == "float"){
+                                                                        Operando operandoReal = (Operando) $1.obj;
+                                                                        if (operandoReal != null && operandoReal.getTipo().equals("float")){
                                                                             System.err.println("Error sintactico : El tipo del parametro real no puede ser float ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
                                                                         }
+                                                                        $$.obj = new Operando[]{operandoReal,operandoFormal};
                                                                         }
     | expresion                                                         {
                                                                             //Aca, por si estas llamando una lambda, todavia no lo tomamos como error, lo pasamos a la regla de arriba y que ella (teniendo el identificador) se fije si era una lambda o no.
@@ -923,11 +940,11 @@ argumento
                                                                             //Chequeamos que la expresion no sea un float
                                                                             Operando expresion = (Operando) $1.obj;
 
-                                                                            if (expresion.getTipo() == "float"){
+                                                                            if (expresion != null && Objects.equals(expresion.getTipo(), "float")){
                                                                                 System.err.println("Error sintactico : El tipo del parametro real no puede ser float ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
                                                                             }else{
                                                                                 $$.sval = "lambda";
-                                                                                $$.obj = expresion;
+                                                                                $$.obj = new Operando[] {expresion,null};
                                                                             }
                                                                         }
     | error_argumento
@@ -978,6 +995,7 @@ inicio_lambda
                                                                          //Agregamos el parametro a la tabla de simbolo
                                                                          entrada.setTipo("int");
                                                                          entrada.setUso("parametro");
+                                                                         entrada.setTipoParametro("lambda");
                                                                          entrada.setAmbito(manejadorAmbitos.getAmbitoActual());
                                                                          TablaSimbolo.getInstance().agregarSimbolo(entrada.getLexema().toString() + ":" + manejadorAmbitos.getAmbitoActual(), entrada);
                                                                          OperandoPuntero retorno = new OperandoPuntero(entrada);

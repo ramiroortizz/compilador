@@ -17,7 +17,7 @@ public class ManejadorAmbitos {
     public void nuevoAmbito(String nuevo){
         lista_ambitos.add(nuevo);
     }
-    public String ambitoMasCercano(String ambito){
+    public String ambitoMasCercanoPrefijado(String ambito){
         //A este buscador de ambitos le pasamos la parte izquierda del prefijado, nos va a devolver el ambito mas cercano que tenga lo que le pasamos
         List<String> copia_lista = new ArrayList<>();
         copia_lista.addAll(lista_ambitos);
@@ -32,7 +32,7 @@ public class ManejadorAmbitos {
         }
         return null;
     }
-    public String ambitoMasCercano(String lexema, String ambitoVar) {
+    public String ambitoMasCercano(String lexema) {
         List<String> copia_lista = new ArrayList<>();
         copia_lista.addAll(lista_ambitos);
 
@@ -45,6 +45,7 @@ public class ManejadorAmbitos {
             copia_lista.removeLast();
         }
         return null;
+
     }
     public String getAmbitoActual(){
         if (lista_ambitos.isEmpty()){
