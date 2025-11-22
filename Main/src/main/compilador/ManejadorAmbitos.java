@@ -38,7 +38,7 @@ public class ManejadorAmbitos {
         while (!copia_lista.isEmpty()){
             String amb= copia_lista.getLast();
             if (TablaSimbolo.getInstance().contiene(lexema + ":" +amb)) {
-                return lexema + ":" + amb;
+                return amb;
             }
             copia_lista.removeLast();
         }

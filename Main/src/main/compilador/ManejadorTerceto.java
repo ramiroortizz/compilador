@@ -20,11 +20,13 @@ public class ManejadorTerceto {
         Terceto tercetoNuevo = new Terceto(numero,operador,op1,op2);
         if (tercetoNuevo.getTipo() != null){
             tercetos.add(tercetoNuevo);
-        } else if (op2 == null || op2.getTipo().equals("String")){
-            //Esto es, si haces una asignacion multiple, y hay mas identificadores que valores se agrega un terceto que tiene como operando un OperandoString que dice "0"
-            tercetoNuevo.setTipo("int");
+
+        } else if (op1 == null && op2 == null && operador.contains("lambda")) {
+            System.out.println("Entre en el tercero IDIOTA");
+            tercetoNuevo.setTipo("lambda");
             tercetos.add(tercetoNuevo);
-        } else if (op1.getTipo().equals("lambda") || op2.getTipo().equals("int")){
+        }else if (op2 == null || op2.getTipo().equals("String")){
+            //Esto es, si haces una asignacion multiple, y hay mas identificadores que valores se agrega un terceto que tiene como operando un OperandoString que dice "0"
             tercetoNuevo.setTipo("int");
             tercetos.add(tercetoNuevo);
         }

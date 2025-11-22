@@ -11,9 +11,10 @@ PROGRAMA2{
     };
     int FUNCION4(lambda X, cr int J){
         print(&HOLA&);
+        @A:= X(A);
     };
-    A := FUNCION1(B->X, C->J);
-    A := FUNCION2(B->X, C->J);
-    A := FUNCION3(B->X, C->J);
+    @A := FUNCION1(B->X, C->J);
+    @A := FUNCION2(B->X, C->J);
+    @A := FUNCION3(B->X, C->J);
     A := FUNCION4((int H) {print (&JOTA&);}->X, C->J);
 }
