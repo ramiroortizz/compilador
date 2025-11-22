@@ -27,7 +27,6 @@ public class ManejadorAmbitos {
             if (Objects.equals(ambitosSeparados[ambitosSeparados.length - 1],ambito)){
                 return amb;
             }
-
             copia_lista.removeLast();
         }
         return null;
@@ -38,10 +37,9 @@ public class ManejadorAmbitos {
 
         while (!copia_lista.isEmpty()){
             String amb= copia_lista.getLast();
-                if (TablaSimbolo.getInstance().contiene(lexema + ":" +amb)) {
-                    return lexema + ":" + amb;
-                }
-
+            if (TablaSimbolo.getInstance().contiene(lexema + ":" +amb)) {
+                return lexema + ":" + amb;
+            }
             copia_lista.removeLast();
         }
         return null;

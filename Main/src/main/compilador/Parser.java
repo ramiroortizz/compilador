@@ -1138,7 +1138,7 @@ case 36:
                                                                             ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
                                                                             identificador.setUso("parametro");
                                                                             identificador.setTipoParametro("lambda");
-                                                                            identificador.setTipo("int");
+                                                                            identificador.setTipo("lambda");
                                                                             String clave = (String) identificador.getLexema() + ":" + manejadorAmbitos.getAmbitoActual();
                                                                             if (tablaSimbolo.contiene(clave)){
                                                                                 if (Objects.equals(tablaSimbolo.get(clave).getAmbito(), manejadorAmbitos.getAmbitoActual())){
@@ -1723,23 +1723,26 @@ case 113:
                                                                             for (Operando[] par: lista_argumentos){
                                                                                 Operando opReal = par[0];
                                                                                 /*busco la entrada de tabla de simbolos del operando real*/
-                                                                                EntradaTablaSimbolos entradaReal = tablaSimbolo.get(opReal.toString() + ":" + ManejadorAmbitos.getInstance().ambitoMasCercano(opReal.toString()));
                                                                                 Operando opFormal = par[1];
                                                                                 opFormal.setTipo("int");
+                                                                                EntradaTablaSimbolos entradaReal = tablaSimbolo.get(ManejadorAmbitos.getInstance().ambitoMasCercano(opReal.toString()));
                                                                                 EntradaTablaSimbolos entradaFormal = tablaSimbolo.get(opFormal.toString() + ":" + ambitoFuncion);
                                                                                 opFormal = new OperandoPuntero(entradaFormal);
-                                                                                if (!Objects.equals(entradaFormal.getTipoParametro(), entradaReal.getTipoParametro())) {
-                                                                                    System.err.println("Error: Los tipos de parametros no coinciden ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                                    yynerrs++;
+                                                                                System.out.println(opReal.getTipo());
+                                                                                if (entradaReal != null && entradaFormal != null){
+                                                                                    if (!Objects.equals(entradaFormal.getTipo(), entradaReal.getTipo())) {
+                                                                                        System.err.println("Error: Los tipos de parametros no coinciden " + entradaReal.getTipo() + " con " + entradaFormal.getTipo()  +"  ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                        yynerrs++;
                                                                                     }
-                                                                                if (opReal != null && opFormal != null && entradaFormal != null && Objects.equals(entradaFormal.getUso(), "parametro")){
-                                                                                    cantParametrosPasados++;
-                                                                                    if (Objects.equals(entradaFormal.getTipoParametro(), "copia")) {
-                                                                                        ManejadorTerceto.getInstance().nuevo(":=",opFormal,opReal);
+                                                                                    if (opReal != null && opFormal != null && entradaFormal != null && Objects.equals(entradaFormal.getUso(), "parametro")){
+                                                                                        cantParametrosPasados++;
+                                                                                        if (Objects.equals(entradaFormal.getTipoParametro(), "copia")) {
+                                                                                            ManejadorTerceto.getInstance().nuevo(":=",opFormal,opReal);
+                                                                                        }
+                                                                                    } else {
+                                                                                        System.err.println("Error: El parametro formal que estas buscando no esta definido en la funcion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                        yynerrs++;
                                                                                     }
-                                                                                } else {
-                                                                                    System.err.println("Error: El parametro formal que estas buscando no esta definido en la funcion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                                    yynerrs++;
                                                                                 }
                                                                             }
                                                                             if( entrada_existente.getCantParametros() != cantParametrosPasados){
@@ -1879,8 +1882,8 @@ case 127:
 //#line 982 "Gramitica.y"
 { System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Expresion Lambda detectada");
                                                                           ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
-                                                                          ManejadorTerceto.getInstance().nuevo("lamda-"+manejadorAmbitos.getCant_lambdas()+"_END", null, null);
-
+                                                                          int resultado = ManejadorTerceto.getInstance().nuevo("lamda-"+manejadorAmbitos.getCant_lambdas()+"_END", null, null);
+                                                                          yyval.obj = new OperandoTerceto(resultado);
      }
 break;
 case 128:
@@ -1892,7 +1895,7 @@ case 128:
                                                                          String ambito = manejadorAmbitos.getAmbitoActual();
                                                                          manejadorAmbitos.nuevoAmbito(ambito + ":" + "lambda-" + manejadorAmbitos.getCant_lambdas());
                                                                          /*Agregamos el parametro a la tabla de simbolo*/
-                                                                         entrada.setTipo("int");
+                                                                         entrada.setTipo("lambda");
                                                                          entrada.setUso("parametro");
                                                                          entrada.setTipoParametro("lambda");
                                                                          entrada.setAmbito(manejadorAmbitos.getAmbitoActual());

@@ -3,7 +3,7 @@ PROGRAMA2{
     int A;
     int C;
     B :=  - 40I;
-    int F(lambda X, cr int J){
+    int F(int X, cr int J){
         int H;
         print(&HOLA&);
         @H := X(J);
@@ -11,5 +11,5 @@ PROGRAMA2{
         T := X * J;
     };
     A := 40I;
-    C := F((int X) {print(&HOLA&);} -> X,B->J);
+    C := F(A -> X,B->J);
 }

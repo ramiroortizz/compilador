@@ -328,7 +328,7 @@ parametro
                                                                             ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
                                                                             identificador.setUso("parametro");
                                                                             identificador.setTipoParametro("lambda");
-                                                                            identificador.setTipo("int");
+                                                                            identificador.setTipo("lambda");
                                                                             String clave = (String) identificador.getLexema() + ":" + manejadorAmbitos.getAmbitoActual();
                                                                             if (tablaSimbolo.contiene(clave)){
                                                                                 if (Objects.equals(tablaSimbolo.get(clave).getAmbito(), manejadorAmbitos.getAmbitoActual())){
@@ -981,8 +981,8 @@ error_trunc
 lambda_expr
     : inicio_lambda fin_lambda                                          { System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Expresion Lambda detectada");
                                                                           ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
-                                                                          ManejadorTerceto.getInstance().nuevo("lamda-"+manejadorAmbitos.getCant_lambdas()+"_END", null, null);
-
+                                                                          int resultado = ManejadorTerceto.getInstance().nuevo("lamda-"+manejadorAmbitos.getCant_lambdas()+"_END", null, null);
+                                                                          $$.obj = new OperandoTerceto(resultado);
      }
     ;
 inicio_lambda
@@ -993,7 +993,7 @@ inicio_lambda
                                                                          String ambito = manejadorAmbitos.getAmbitoActual();
                                                                          manejadorAmbitos.nuevoAmbito(ambito + ":" + "lambda-" + manejadorAmbitos.getCant_lambdas());
                                                                          //Agregamos el parametro a la tabla de simbolo
-                                                                         entrada.setTipo("int");
+                                                                         entrada.setTipo("lambda");
                                                                          entrada.setUso("parametro");
                                                                          entrada.setTipoParametro("lambda");
                                                                          entrada.setAmbito(manejadorAmbitos.getAmbitoActual());
