@@ -14,7 +14,6 @@ public class Compilador {
     private ParserVal yylval;
     private TablaSimbolo tablaSimbolo;
     private ManejadorTerceto tercetoManager;
-
     // Rutas de recursos dentro del JAR
     private final String recurso_CSV_matriz_estados = "/CSVs/transicion.csv";
     private final String recurso_CSV_matriz_accion_semantica = "/CSVs/accionesSemanticas.csv";
@@ -46,7 +45,16 @@ public class Compilador {
         this.a_sintactico = new Parser(a_lexico);
     }
 
-    public int iniciar(){
-        return a_sintactico.yyparse();
+    public int iniciar() {
+        // Ejecutamos el análisis sintáctico
+        int resultado = a_sintactico.yyparse();
+
+        // Si el resultado es 0, significa que no hubo errores
+        if (resultado == 0) {
+            System.out.println("Análisis finalizado correctamente. Generando Assembler...");
+            GeneradorAssembler.getInstance().generarCodigo();
+        }
+
+        return resultado;
     }
 }

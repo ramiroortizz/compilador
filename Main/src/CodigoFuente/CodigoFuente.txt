@@ -1,21 +1,7 @@
-PROGRAMA2{
-    int A, B, C, D;
-    int FUNCION1(int X, int J){
-        print(&HOLA&);
-    };
-    int FUNCION2(int X, cr int J){
-        print(&HOLA&);
-    };
-    int FUNCION3(lambda X, cr int J){
-        print(&HOLA&);
-    };
-    int FUNCION4(lambda X, cr int J){
-        print(&HOLA&);
-        A := X(J);
-    };
-
-    @A := FUNCION1(B->X, C->J);
-    @A := FUNCION2(B->X, C->J);
-    @A := FUNCION3(B->X, C->J);
-    A := FUNCION4((int H) {print (&JOTA&);}->X, C->J);
+PROGRAMA{
+    int A;
+    int B, C, D;
+    A := 10I;
+    B := C * 10I - D;
+    C := trunc(10.3 + 5.2 - 10I);
 }

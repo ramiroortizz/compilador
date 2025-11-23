@@ -821,7 +821,7 @@ llamada_funcion
         String ambitoActual = manejadorAmbitos.getAmbitoActual();
 
         if (nombreFuncion != null){
-            String lexemaFuncion = nombreFuncion.getLexema();
+            String lexemaFuncion = (String) nombreFuncion.getLexema();
 
             // Buscamos en qué ámbito vive la función realmente
             String ambitoDefinicion = manejadorAmbitos.ambitoMasCercano(lexemaFuncion);
