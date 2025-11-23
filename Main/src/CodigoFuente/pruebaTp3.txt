@@ -1,0 +1,21 @@
+PROGRAMA{
+    int A;
+    int B, C, D;
+    A := 10I;
+    B := C * 10I - D;
+    C := trunc(10.3 + 5.2 - 10I);
+    print(C);
+    B, C, D = 10I, -10I;
+    if ( A >= B){
+        B := A;
+    }else{
+        A := B;
+    }endif;
+    for (C from 10I to 20I){
+        print(C);
+    };
+    int FUNCION(int X, cr int Y, lambda W){
+        return(W(X));
+    };
+    D := FUNCION(A->X, B->Y, (int H){if ( A > B ){ print(H); }endif; } -> W);
+}
