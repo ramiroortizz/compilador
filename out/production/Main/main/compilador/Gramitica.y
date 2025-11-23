@@ -378,8 +378,10 @@ asignacion
                                                                         String lex = (String) identificador.getLexema();
                                                                         String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
                                                                         String clave = lex + ":" + ambito;
+                                                                        // Busco si existe la entrada
                                                                         EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
-                                                                        if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex)!= null){
+                                                                        if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex) != null){
+                                                                            // Si no existe el ID en el ambito actual
                                                                             //Y aca la meto en el operador 1 del terceto
                                                                             Operando op1 = new OperandoPuntero(identificador);
                                                                             //Para la expresion hay que tomar lo que nos de "expresion" que como viene de abajo lo puedo obligar a que traiga un objeto de tipo Operando
@@ -396,11 +398,9 @@ asignacion
                                                                             	System.err.println( "Error semantico ( linea " + AnalizadorLexico.getcontador_lineas().get() + " ): Los tipos no son compatibles");
                                                                             	 yynerrs++;
                                                                             }
-                                                                        }
-                                                                        else{
+                                                                        }else{
                                                                         	System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
                                                                                 yynerrs++;
-
                                                                         }
                                                                     }else{
                                                                         System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
@@ -607,19 +607,36 @@ encabezado_for
     {
                                                                         EntradaTablaSimbolos entrada1 = (EntradaTablaSimbolos) $4.obj;
                                                                         EntradaTablaSimbolos entrada2 = (EntradaTablaSimbolos) $6.obj;
+                                                                        EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) $2.obj;
 
-                                                                        OperandoPuntero op1 = new OperandoPuntero(entrada1);
-                                                                        OperandoPuntero op2 = new OperandoPuntero(entrada2);
-                                                                        if (Integer.parseInt(entrada1.getLexema().toString()) > Integer.parseInt(entrada2.getLexema().toString())){
-                                                                            $$.obj = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo(">",op1,op2)); //A este valor es donde se tiene que volver cada vez que termine el ciclo
-                                                                        } else if(Integer.parseInt(entrada1.getLexema().toString()) < Integer.parseInt(entrada2.getLexema().toString())){
-                                                                            $$.obj = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("<",op1,op2)); //A este valor es donde se tiene que volver cada vez que termine el ciclo
+                                                                        ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
+                                                                        TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
+                                                                        ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                        String lexema = identificador.getLexema().toString();
+                                                                        String ambito = manejadorAmbitos.ambitoMasCercano(lexema);
+
+                                                                        if (ambito != null) {
+                                                                            OperandoPuntero op1 = new OperandoPuntero(entrada1);
+                                                                            OperandoPuntero op2 = new OperandoPuntero(entrada2);
+                                                                            OperandoPuntero identificador_op = new OperandoPuntero(tablaSimbolo.get(lexema + ":" + ambito));
+
+                                                                            manejadorTerceto.nuevo(":=", identificador_op, op1);
+                                                                            if (Integer.parseInt(entrada1.getLexema().toString()) > Integer.parseInt(entrada2.getLexema().toString())){
+                                                                                $$.obj = new OperandoTerceto(manejadorTerceto.nuevo(">",identificador_op,op2)); //A este valor es donde se tiene que volver cada vez que termine el ciclo
+                                                                            } else if(Integer.parseInt(entrada1.getLexema().toString()) < Integer.parseInt(entrada2.getLexema().toString())){
+                                                                                $$.obj = new OperandoTerceto(manejadorTerceto.nuevo("<",identificador_op,op2)); //A este valor es donde se tiene que volver cada vez que termine el ciclo
+                                                                            } else {
+                                                                                System.err.println("Warning: Las constantes en el ciclo son iguales, nunca se va a ejecutar( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                $$.obj = new OperandoTerceto(manejadorTerceto.nuevo("==",identificador_op,op2)); //A este valor es donde se tiene que volver cada vez que termine el ciclo
+                                                                            }
+                                                                            Operando ope1 = (Operando) $$.obj;
+                                                                            $$.ival = manejadorTerceto.nuevo("BF", ope1, null);
+                                                                            manejadorTerceto.nuevo("+",identificador_op, new OperandoString("1"));
                                                                         } else {
-                                                                            System.err.println("Warning: Las constantes en el ciclo son iguales, nunca se va a ejecutar( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                            $$.obj = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("==",op1,op2)); //A este valor es donde se tiene que volver cada vez que termine el ciclo
+                                                                            System.err.println("Error sintactico : El identificador pasado al for no existe en ese ambito ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
                                                                         }
-                                                                        Operando ope1 = (Operando) $$.obj;
-                                                                        $$.ival = ManejadorTerceto.getInstance().nuevo("BF", ope1, null);
+
+
     }
     | IDENTIFICADOR FROM ENTERO_I TO ENTERO_I                         { System.err.println("Error sintactico : Faltan los ( ) en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
     | '(' IDENTIFICADOR FROM ENTERO_I TO ENTERO_I                     { System.err.println("Error sintactico : Faltan  ) en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;  }
@@ -784,8 +801,7 @@ factor
                                                                         if (identificador != null){
                                                                             String lex = (String) identificador.getLexema();
                                                                             String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
-                                                                            String clave = lex + ":" + ambito;
-                                                                            EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
+                                                                            EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(lex +":"+ManejadorAmbitos.getInstance().ambitoMasCercano(lex));
                                                                             //Si esta en la tabla de simbolos (Con el mismo ambito) o esta en otro ambito del padre o abuelo...
                                                                             if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex)!= null){
                                                                                 OperandoPuntero resultado = new OperandoPuntero(entrada_existente);
@@ -822,7 +838,7 @@ llamada_funcion
         String ambitoActual = manejadorAmbitos.getAmbitoActual();
 
         if (nombreFuncion != null){
-            String lexemaFuncion = nombreFuncion.getLexema();
+            String lexemaFuncion = (String) nombreFuncion.getLexema();
 
             // Buscamos en qué ámbito vive la función realmente
             String ambitoDefinicion = manejadorAmbitos.ambitoMasCercano(lexemaFuncion);
@@ -830,7 +846,6 @@ llamada_funcion
             if (ambitoDefinicion == null) {
                  System.err.println("Error: La funcion " + lexemaFuncion + " no existe.");
                  yynerrs++;
-                 return; // Salir para evitar null pointers
             }
 
             EntradaTablaSimbolos entradaFuncion = tablaSimbolo.get(lexemaFuncion + ":" + ambitoDefinicion);
@@ -991,8 +1006,9 @@ trunc
                                                                             if ($3.obj != null){
                                                                                 Operando op1 = (Operando) $3.obj;
                                                                                 op1.setTipo("int");
-                                                                                $$.obj = op1;
-                                                                                ManejadorTerceto.getInstance().nuevo("trunc",op1,null);
+
+                                                                                OperandoTerceto op_truncado = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("trunc",op1,null));
+                                                                                $$.obj = op_truncado;
                                                                                 System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia TRUNC de expresión detectada");
                                                                             }else{
                                                                                 System.err.println("Error: Estas queriendo truncar una variable o una expresion que contiene una variable que no existe o no esta definida en ese entorno ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");

@@ -16,14 +16,21 @@ _err_recursion DB "Error: Recursion detectada en funcion", 0
 _err_conv_loss DB "Error: Perdida de informacion (Overflow) en conversion Float->Int", 0
 _max_int_float REAL4 2147483647.0
 _min_int_float REAL4 -2147483648.0
-_formato_print_int DB "%d", 13, 10, 0
-_formato_print_str DB "%s", 13, 10, 0
+_titulo_ventana DB "Salida del Programa", 0
+_buffer_conversion DB 64 DUP(0)
+_formato_print_int DB "%d", 0
+_formato_print_float DB "%f", 0
+_formato_print_str DB "%s", 0
 
 ; --- Variables de Usuario ---
 _B_GLOBAL DD ?
-_D_GLOBAL DD ?
+_2_5 DD 2.5
 _A_GLOBAL DD ?
+_30 DD 30
 _C_GLOBAL DD ?
+_10 DD 10
+
+; --- Flags de Recursion ---
 
 ; --- Variables Auxiliares ---
 @aux1 DD ?
@@ -33,7 +40,6 @@ _C_GLOBAL DD ?
 @aux5 DD ?
 @aux6 DD ?
 @aux7 DD ?
-@aux8 DD ?
 
 .CODE
 ErrorDivCero:
@@ -50,44 +56,26 @@ invoke ExitProcess, 1
 
 start:
 Label1:
-; Terceto 1: := (Int)
-MOV EAX, 10
-MOV _A, EAX
+; Terceto 1: =
+MOV EAX, _10
+MOV _A_GLOBAL, EAX
 MOV @aux1, EAX
 
 Label2:
-; Terceto 2: * (Int)
-MOV EAX, _C
-IMUL EAX, 10
+; Terceto 2: =
+MOV EAX, _30
+MOV _B_GLOBAL, EAX
 MOV @aux2, EAX
 
 Label3:
-; Terceto 3: - (Int)
-MOV EAX, @aux2
-SUB EAX, _D
+; Terceto 3: +
+MOV EAX, _A_GLOBAL
+ADD EAX, _B_GLOBAL
 MOV @aux3, EAX
 
 Label4:
-; Terceto 4: := (Int)
-MOV EAX, @aux3
-MOV _B, EAX
-MOV @aux4, EAX
-
-Label5:
-; Terceto 5: + (Float)
-FLD 10.3
-FADD 5.2
-FSTP @aux5
-
-Label6:
-; Terceto 6: - (Int)
-MOV EAX, @aux5
-SUB EAX, 10
-MOV @aux6, EAX
-
-Label7:
-; Terceto 7: trunc (Int)
-FLD @aux6
+; Terceto 4: trunc
+FLD _2_5
 FCOM _max_int_float
 FSTSW AX
 SAHF
@@ -96,13 +84,24 @@ FCOM _min_int_float
 FSTSW AX
 SAHF
 JB ErrorConvLoss
-FISTP @aux7
+FISTP @aux4
 
-Label8:
-; Terceto 8: := (Int)
-MOV EAX, @aux6
-MOV _C, EAX
-MOV @aux8, EAX
+Label5:
+; Terceto 5: -
+MOV EAX, @aux3
+SUB EAX, @aux4
+MOV @aux5, EAX
+
+Label6:
+; Terceto 6: :=
+MOV EAX, @aux5
+MOV _C_GLOBAL, EAX
+MOV @aux6, EAX
+
+Label7:
+; Terceto 7: print
+invoke crt_sprintf, addr _buffer_conversion, addr _formato_print_int, _C_GLOBAL
+invoke MessageBox, NULL, addr _buffer_conversion, addr _titulo_ventana, MB_OK
 
 invoke ExitProcess, 0
 end start

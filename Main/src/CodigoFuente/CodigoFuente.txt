@@ -1,7 +1,9 @@
 PROGRAMA{
+    int B;
     int A;
-    int B, C, D;
-    A := 10I;
-    B := C * 10I - D;
-    C := trunc(10.3 + 5.2 - 10I);
+    int C;
+    A,B = 10I, 30I;
+    C := A + B - trunc(2.5);
+    print(C);
+
 }
