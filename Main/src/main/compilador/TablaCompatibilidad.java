@@ -18,6 +18,7 @@ public class TablaCompatibilidad {
     // Constantes
     private static final String TIPO_INT = "int";
     private static final String TIPO_FLOAT = "float";
+    private static final String TIPO_LAMBDA = "lambda";
 
     private TablaCompatibilidad() {
         this.tablaSuma = new HashMap<>();
@@ -45,6 +46,12 @@ public class TablaCompatibilidad {
         // int + int -> int
         this.tablaSuma.put(new TipoPair(TIPO_INT, TIPO_INT), TIPO_INT);
 
+        // int + lambda -> int
+        this.tablamul.put(new TipoPair(TIPO_INT, TIPO_LAMBDA), TIPO_INT);
+
+        // lambda + int -> int
+        this.tablamul.put(new TipoPair(TIPO_LAMBDA, TIPO_INT), TIPO_INT);
+
         // int + float -> float
         this.tablaSuma.put(new TipoPair(TIPO_INT, TIPO_FLOAT), TIPO_FLOAT);
 
@@ -59,6 +66,8 @@ public class TablaCompatibilidad {
 
         // int := int -> int
         this.tablaAsignacion.put(new TipoPair(TIPO_INT, TIPO_INT), TIPO_INT);
+        // int := lambda -> int
+        this.tablaAsignacion.put(new TipoPair(TIPO_INT, TIPO_LAMBDA), TIPO_INT);
 
 
     }
@@ -82,6 +91,12 @@ public class TablaCompatibilidad {
 
         // int * int -> int
         this.tablamul.put(new TipoPair(TIPO_INT, TIPO_INT), TIPO_INT);
+
+        // int * lambda -> int
+        this.tablamul.put(new TipoPair(TIPO_INT, TIPO_LAMBDA), TIPO_INT);
+
+        // lambda * int -> int
+        this.tablamul.put(new TipoPair(TIPO_LAMBDA, TIPO_INT), TIPO_INT);
 
         // int * float -> float
         this.tablamul.put(new TipoPair(TIPO_INT, TIPO_FLOAT), TIPO_FLOAT);

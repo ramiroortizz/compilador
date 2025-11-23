@@ -1667,12 +1667,10 @@ case 107:
                                                                         /*ANTES IGUAL VAMOS A CHEQUAR QUE EXISTA EN EL AMBITO Y EN LA TABLA DE SIMBOLOS*/
 
                                                                         EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(0).obj;
-
                                                                         if (identificador != null){
                                                                             String lex = (String) identificador.getLexema();
                                                                             String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
-                                                                            String clave = lex + ":" + ambito;
-                                                                            EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
+                                                                            EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(lex +":"+ManejadorAmbitos.getInstance().ambitoMasCercano(lex));
                                                                             /*Si esta en la tabla de simbolos (Con el mismo ambito) o esta en otro ambito del padre o abuelo...*/
                                                                             if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex)!= null){
                                                                                 OperandoPuntero resultado = new OperandoPuntero(entrada_existente);
@@ -1715,8 +1713,7 @@ case 113:
             }
 
             EntradaTablaSimbolos entradaFuncion = tablaSimbolo.get(lexemaFuncion + ":" + ambitoDefinicion);
-            //System.out.println(entradaFuncion + "QUE MIERDA DIGO");
-            System.out.println(ambitoDefinicion);
+
 
             /* --- CASO 1: FUNCIÓN NORMAL ---*/
             if (entradaFuncion != null && Objects.equals(entradaFuncion.getUso(), "funcion")){
@@ -1742,7 +1739,6 @@ case 113:
                     if (entradaFormal != null) {
                         cantParametrosPasados++;
                         opFormal = new OperandoPuntero(entradaFormal);
-                        System.out.println(opReal.getTipo());
                         /* Chequeo de Tipos*/
                         /* Nota: opReal.getTipo() a veces devuelve null si es compleja, asegurate de tener el tipo*/
                         if (!Objects.equals(entradaFormal.getTipo(), opReal.getTipo())){
@@ -1804,7 +1800,9 @@ case 113:
                     Operando argumentoReal = primerArgumento[0];
 
                     /* CALL especial para lambda*/
-                    OperandoTerceto id_llamada = new OperandoTerceto(manejadorTerceto.nuevo("CALL_lambda", op1, argumentoReal));
+                    int id_terceto = manejadorTerceto.nuevo("CALL_lambda", op1, argumentoReal);
+                    OperandoTerceto id_llamada = new OperandoTerceto(id_terceto);
+                    Terceto t = manejadorTerceto.getTerceto(id_terceto);
                     System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Invocacion de variable lambda detectada.");
                     yyval.obj = id_llamada;
                 }

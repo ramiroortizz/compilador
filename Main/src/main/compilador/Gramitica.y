@@ -378,8 +378,10 @@ asignacion
                                                                         String lex = (String) identificador.getLexema();
                                                                         String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
                                                                         String clave = lex + ":" + ambito;
+                                                                        // Busco si existe la entrada
                                                                         EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
-                                                                        if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex)!= null){
+                                                                        if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex) != null){
+                                                                            // Si no existe el ID en el ambito actual
                                                                             //Y aca la meto en el operador 1 del terceto
                                                                             Operando op1 = new OperandoPuntero(identificador);
                                                                             //Para la expresion hay que tomar lo que nos de "expresion" que como viene de abajo lo puedo obligar a que traiga un objeto de tipo Operando
@@ -396,11 +398,9 @@ asignacion
                                                                             	System.err.println( "Error semantico ( linea " + AnalizadorLexico.getcontador_lineas().get() + " ): Los tipos no son compatibles");
                                                                             	 yynerrs++;
                                                                             }
-                                                                        }
-                                                                        else{
+                                                                        }else{
                                                                         	System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
                                                                                 yynerrs++;
-
                                                                         }
                                                                     }else{
                                                                         System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
@@ -784,8 +784,7 @@ factor
                                                                         if (identificador != null){
                                                                             String lex = (String) identificador.getLexema();
                                                                             String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
-                                                                            String clave = lex + ":" + ambito;
-                                                                            EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
+                                                                            EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(lex +":"+ManejadorAmbitos.getInstance().ambitoMasCercano(lex));
                                                                             //Si esta en la tabla de simbolos (Con el mismo ambito) o esta en otro ambito del padre o abuelo...
                                                                             if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex)!= null){
                                                                                 OperandoPuntero resultado = new OperandoPuntero(entrada_existente);
@@ -830,7 +829,6 @@ llamada_funcion
             if (ambitoDefinicion == null) {
                  System.err.println("Error: La funcion " + lexemaFuncion + " no existe.");
                  yynerrs++;
-                 return; // Salir para evitar null pointers
             }
 
             EntradaTablaSimbolos entradaFuncion = tablaSimbolo.get(lexemaFuncion + ":" + ambitoDefinicion);

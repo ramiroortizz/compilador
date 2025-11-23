@@ -16,7 +16,6 @@ public class Terceto {
         if (this.operando1 != null && this.operando2 != null) {
             this.tipo = TablaCompatibilidad.getInstance().obtenerTipoResultado(this.operando1.getTipo(), this.operando2.getTipo(), this.operador);
         }
-
     }
 
     public String getTipo(){
