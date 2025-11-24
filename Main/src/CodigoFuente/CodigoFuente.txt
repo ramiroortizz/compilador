@@ -2,8 +2,19 @@ PROGRAMA{
     int B;
     int A;
     int C;
-    A,B = 10I, 30I;
-    C := A + B - trunc(2.5);
-    print(C);
 
+    int FUNCIONLAMBDA(int T, cr int J, int F) {
+        @Tu cr ronronea como gatito
+
+        print(T);
+        print(J);
+        print(F);
+        J := 5I;
+        return(J);
+    };
+    int X;
+    X := 60I;
+    B := FUNCIONLAMBDA(10I-> T,X->J,40I->F);
+
+    print(X);
 }

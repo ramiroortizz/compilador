@@ -325,7 +325,7 @@ public class GeneradorAssembler {
             }
             writer.write("\n");
         }
-
+        writer.write("Label" + manejadorTerceto.getProx() + ":\n");
         writer.write("invoke ExitProcess, 0\n");
         writer.write("end start\n");
     }
