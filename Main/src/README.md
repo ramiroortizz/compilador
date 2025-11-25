@@ -6,8 +6,11 @@
 - RETURN                        -- **DONE**
 - IF                            -- **DONE**
 - FOR                           -- **DONE**
-- CR (hay que arreglarlo para que no se le puedan pasar constantes) -- **DONE**
-- LAMBDA                        -- 
+- CR                            -- **DONE**
+- LAMBDA                        -- **DONE**
 - FUNCION                       -- **DONE**
+- A: Division por cero          -- **DONE**
+- G: Perdida de informacion en conversion de punto flotante a entero -- **DONEEEEEEEEEEEEE**
+- H: Recursion en invocacion de funcion                              -- **DONE**
 
-HACEMELO EN RUNTIME HIJA DE MIL PUTA
+# Y FUISTE TU MI COMPI INOLVIDABLEEEEE

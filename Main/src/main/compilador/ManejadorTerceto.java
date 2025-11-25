@@ -28,6 +28,7 @@ public class ManejadorTerceto {
             tercetoNuevo.setTipo("int");
             tercetos.add(tercetoNuevo);
         } else if (operador.contains("lambda")) {
+
             tercetoNuevo.setTipo("int");
             tercetos.add(tercetoNuevo);
         }

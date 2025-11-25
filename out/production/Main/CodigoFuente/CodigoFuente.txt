@@ -2,8 +2,29 @@ PROGRAMA{
     int B;
     int A;
     int C;
-    A,B = 10I, 30I;
-    C := A + B - trunc(2.5);
-    print(C);
 
+    B := 10I;
+    C := trunc(21473848362007.4);
+    int CARLOS(int CLAUDIA){
+
+        return(CLAUDIA);
+    };
+    A := CARLOS(B -> CLAUDIA);
+    int FUNCIONLAMBDA(lambda T, cr int J, int F) {
+        @Tu cr ronronea como gatito
+
+        J := 5I;
+        print(T(J));
+        print(J);
+        print(F);
+
+        return(J);
+    };
+    int X;
+    X := 60I;
+    B := FUNCIONLAMBDA((int P) { print(&ESTOY ADENTRO DE LA LAMBDA PAPURRO&);
+                                    return(P + trunc(2.78));} -> T, X->J,40I->F);
+
+    print(X);
+    print(B);
 }

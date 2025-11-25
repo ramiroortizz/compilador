@@ -66,8 +66,8 @@ public class GeneradorAssembler {
         writer.write("_err_div_cero DB \"Error: Division por cero\", 0\n");
         writer.write("_err_recursion DB \"Error: Recursion detectada en funcion\", 0\n");
         writer.write("_err_conv_loss DB \"Error: Perdida de informacion (Overflow) en conversion Float->Int\", 0\n");
-        writer.write("_max_int_float REAL4 2147483647.0\n");
-        writer.write("_min_int_float REAL4 -2147483648.0\n");
+        writer.write("_max_int_float REAL4 32767.0\n");
+        writer.write("_min_int_float REAL4 -32768.0\n");
 
         // --- NUEVO: Constantes para MessageBox ---
         writer.write("_titulo_ventana DB \"Salida del Programa\", 0\n");
@@ -191,13 +191,29 @@ public class GeneradorAssembler {
                         }
                     }
                     break;
-
+            case "REQ_PARAM": writer.write("MOV " + asmOp1 + ", EAX\n");
+                                    break;
+                                    //agarra el valor que viene del registro y lo guarda en la variable
                 case ":=":
                 case "=":
                     if (t.getOperando2() instanceof OperandoTerceto) {
                         int idTercetoOrigen = ((OperandoTerceto) t.getOperando2()).getId();
-                        System.out.println("      (Asignación de Puntero a Función/Lambda -> OFFSET Label" + idTercetoOrigen + ")");
-                        writer.write("MOV EAX, @aux"+((OperandoTerceto) t.getOperando2()).getId()+ "\n");
+                        Terceto tOrigen = manejadorTerceto.getTerceto(idTercetoOrigen);
+
+                        // VERIFICAMOS SI EL TERCETO ORIGEN ES UNA DEFINICIÓN DE LAMBDA
+                        String opOrigen = tOrigen.getOperador();
+                        if (opOrigen.startsWith("lambda")){
+                            System.out.println("      (Asignación de Dirección de Lambda -> OFFSET " + opOrigen + ")");
+
+                            // Buscamos el nombre real para ASM (ej: _lambda_1)
+                            String nombreAsm = getNombreVariableASM(opOrigen);
+
+                            // IMPORTANTE: Usamos OFFSET para obtener la dirección de memoria de la etiqueta
+                            writer.write("MOV EAX, OFFSET " + nombreAsm + "\n");
+                        } else {
+                            System.out.println("      (Asignación de Puntero a Función/Lambda -> OFFSET Label" + idTercetoOrigen + ")");
+                            writer.write("MOV EAX, @aux" + ((OperandoTerceto) t.getOperando2()).getId() + "\n");
+                        }
                     } else {
                         writer.write("MOV EAX, " + asmOp2 + "\n");
                     }
@@ -271,8 +287,20 @@ public class GeneradorAssembler {
                     break;
 
                 case "CALL":
-                case "CALL_LAMBDA":
                     writer.write("CALL " + asmOp1 + "\n");
+                    writer.write("MOV " + auxDestino + ", EAX\n");
+                    break;
+                case "CALL_LAMBDA":
+                    // op1: variable que tiene la dirección (puntero a función)
+                    // op2: argumento real (valor a pasar)
+
+                    // 1. Cargar el argumento en EAX antes de saltar
+                    writer.write("MOV EAX, " + asmOp2 + "\n");
+
+                    // 2. Realizar la llamada a la dirección guardada en la variable (op1)
+                    writer.write("CALL " + asmOp1 + "\n");
+
+                    // 3. Guardar el retorno (si lo hubiera)
                     writer.write("MOV " + auxDestino + ", EAX\n");
                     break;
 
@@ -481,6 +509,6 @@ public class GeneradorAssembler {
     }
 
     private boolean esOperadorReservado(String op) {
-        return op.matches("[+\\-*/<>=!:]+|BI|BF|CALL|RETURN|return|PRINT|print|TRUNC|trunc|CALL_lambda|CALL_LAMBDA");
+        return op.matches("[+\\-*/<>=!:]+|BI|BF|CALL|RETURN|return|PRINT|print|TRUNC|trunc|CALL_lambda|CALL_LAMBDA|REQ_PARAM");
     }
 }

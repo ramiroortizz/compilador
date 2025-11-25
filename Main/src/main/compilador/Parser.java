@@ -692,7 +692,7 @@ final static String yyrule[] = {
 "constante : FLOAT_F",
 };
 
-//#line 1234 ".\Gramitica.y"
+//#line 1254 ".\Gramitica.y"
 	private AnalizadorLexico a_lexico;
 	private int zona_funcion = 0;
 	private Map<String, Boolean> mapaRetornos = new HashMap<>();
@@ -1836,14 +1836,17 @@ case 113:
                         }
 
                         /* Generación de Copia de Entrada*/
-                        if (Objects.equals(entradaFormal.getTipoParametro(), "copia")) {
+                        if (Objects.equals(entradaFormal.getTipoParametro(), "copia") || Objects.equals(entradaFormal.getTipoParametro(), "lambda") ) {
                             manejadorTerceto.nuevo(":=", opFormal, opReal);
                         }
 
                         /* Inicializamos el copia-resultado en 0*/
                         if (Objects.equals(entradaFormal.getTipoParametro(), "copia-resultado")) {
+
                             manejadorTerceto.nuevo(":=", opFormal, new OperandoString("0"));
+
                         }
+
                     } else {
                         System.err.println("Error: El parametro " + par[1].toString() + " no existe en la funcion " + lexemaFuncion);
                         yynerrs++;
@@ -1874,7 +1877,13 @@ case 113:
                     EntradaTablaSimbolos entradaF = tablaSimbolo.get(par[1].toString() + ":" + ambitoFuncion);
 
                     if (entradaF != null && Objects.equals(entradaF.getTipoParametro(), "copia-resultado")) {
-                        manejadorTerceto.nuevo(":=", opReal, opFormal);
+                        String amb = manejadorAmbitos.ambitoMasCercano(opReal.toString());
+                        EntradaTablaSimbolos entradaR = tablaSimbolo.get(opReal.toString() + ":" + amb);
+                        if (entradaR != null && Objects.equals(entradaR.getUso(), "variable")) {
+                            manejadorTerceto.nuevo(":=", opReal, opFormal);
+                        }else{
+                            System.err.println("Error sintactico : El parametro real debe ser una variable no una constante ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                        }
                     }
                 }
             }
@@ -1905,7 +1914,7 @@ case 113:
     }
 break;
 case 114:
-//#line 989 ".\Gramitica.y"
+//#line 999 ".\Gramitica.y"
 {
                                                                           /* $1.obj ahora es Operando[] {real, formal} se agrega a una lista de arreglos*/
                                                                           Operando[] par = (Operando[]) val_peek(0).obj;
@@ -1916,7 +1925,7 @@ case 114:
     }
 break;
 case 115:
-//#line 997 ".\Gramitica.y"
+//#line 1007 ".\Gramitica.y"
 {
                                                                         /* Se lee la lista que se trae de lista_argumentos y se agrega el par que viene de argumento*/
                                                                         List<Operando[]> lista = (List<Operando[]>) val_peek(2).obj;
@@ -1928,7 +1937,7 @@ case 115:
     }
 break;
 case 116:
-//#line 1009 ".\Gramitica.y"
+//#line 1019 ".\Gramitica.y"
 {
                                                                         /*Aca hay que chequear que el identificador pertenezca al ambito de la funcion y este en la tabla de simbolos*/
                                                                         /*Ademas de chequear que si la expresion contiene variables, que estas esten en el rango de la llamada de la funcion*/
@@ -1947,7 +1956,7 @@ case 116:
                                                                         }
 break;
 case 117:
-//#line 1025 ".\Gramitica.y"
+//#line 1035 ".\Gramitica.y"
 {
                                                                             /*Aca, por si estas llamando una lambda, todavia no lo tomamos como error, lo pasamos a la regla de arriba y que ella (teniendo el identificador) se fije si era una lambda o no.*/
 
@@ -1962,11 +1971,11 @@ case 117:
                                                                         }
 break;
 case 119:
-//#line 1040 ".\Gramitica.y"
+//#line 1050 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el parametro formal( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
 break;
 case 120:
-//#line 1043 ".\Gramitica.y"
+//#line 1053 ".\Gramitica.y"
 {
                                                                             if (val_peek(1).obj != null){
                                                                                 Operando op1 = (Operando) val_peek(1).obj;
@@ -1982,33 +1991,33 @@ case 120:
                                                                         }
 break;
 case 121:
-//#line 1058 ".\Gramitica.y"
+//#line 1068 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el ')' en la sentencia trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 122:
-//#line 1059 ".\Gramitica.y"
+//#line 1069 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta la expresion dentro de trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 123:
-//#line 1060 ".\Gramitica.y"
+//#line 1070 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el '(' en la sentencia trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
 break;
 case 124:
-//#line 1061 ".\Gramitica.y"
+//#line 1071 ".\Gramitica.y"
 { System.err.println("Error sintactico : Expresion invalida dentro de trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 126:
-//#line 1066 ".\Gramitica.y"
+//#line 1076 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta '(' y ')' en la sentencia trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 127:
-//#line 1071 ".\Gramitica.y"
+//#line 1081 ".\Gramitica.y"
 {
                                                                         System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Expresion Lambda detectada");
                                                                         ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
 
                                                                         /* Generar el salto para que el flujo principal no entre a la lambda*/
-                                                                        ManejadorTerceto.getInstance().nuevo("lamda-"+manejadorAmbitos.getCant_lambdas()+"_END", null, null);
+                                                                        ManejadorTerceto.getInstance().nuevo("lambda-"+manejadorAmbitos.getCant_lambdas()+"_END", null, null);
 
                                                                         /* Propagar la dirección de la lambda hacia arriba*/
                                                                         /* $1 es lo que devolvió inicio_lambda*/
@@ -2016,11 +2025,11 @@ case 127:
     }
 break;
 case 128:
-//#line 1085 ".\Gramitica.y"
+//#line 1095 ".\Gramitica.y"
 {
                                                                      EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) val_peek(2).obj;
                                                                      ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
-
+                                                                     zona_funcion++;
                                                                      /* 1. Gestión de Ámbitos*/
                                                                      manejadorAmbitos.aumentarLambdas();
                                                                      String nombreLambda = "lambda-" + manejadorAmbitos.getCant_lambdas();
@@ -2037,21 +2046,31 @@ case 128:
                                                                      /* 3. Generación del Terceto de Inicio*/
                                                                      /* Creamos el terceto que marca el inicio de la función*/
                                                                      int indiceInicio = ManejadorTerceto.getInstance().nuevo(nombreLambda, null, null);
-
+                                                                     Operando opParametro = new OperandoPuntero(entrada);
+                                                                     ManejadorTerceto.getInstance().nuevo("req_param", opParametro, null);
                                                                      /* CRÍTICO: Devolvemos una referencia a ESTE terceto, no al parámetro.*/
                                                                      /* Esto es lo que se guardará en la variable 'A' o se pasará como argumento.*/
                                                                      yyval.obj = new OperandoTerceto(indiceInicio);
     }
 break;
 case 129:
-//#line 1112 ".\Gramitica.y"
+//#line 1123 ".\Gramitica.y"
 {
                                                                              ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
+                                                                             String ambitoActual = manejadorAmbitos.getAmbitoActual();
                                                                              manejadorAmbitos.cerrarAmbito();
+                                                                             zona_funcion--;
+                                                                             /* --- VALIDACIÓN FINAL ---*/
+                                                                             boolean retornoGarantizado = (val_peek(1).obj instanceof Boolean) ? (Boolean)val_peek(1).obj : false;
+
+                                                                             if (!retornoGarantizado) {
+                                                                                System.err.println("Error Semántico: La función lambda '" + ambitoActual + "' tiene caminos que no retornan valor (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                yynerrs++;
+                                                                             }
     }
 break;
 case 130:
-//#line 1120 ".\Gramitica.y"
+//#line 1140 ".\Gramitica.y"
 {
                                                                         Operando op1 = (Operando) val_peek(2).obj;
                                                                         Operando op2 = (Operando) val_peek(0).obj;
@@ -2059,31 +2078,31 @@ case 130:
      }
 break;
 case 132:
-//#line 1128 ".\Gramitica.y"
+//#line 1148 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta una expresion en la condicion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 133:
-//#line 1129 ".\Gramitica.y"
+//#line 1149 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el comparador en la condicion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 134:
-//#line 1130 ".\Gramitica.y"
+//#line 1150 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el comparador en la condicion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 141:
-//#line 1144 ".\Gramitica.y"
+//#line 1164 ".\Gramitica.y"
 { yyval.obj = (val_peek(1).obj instanceof Boolean) ? val_peek(1).obj : false; }
 break;
 case 142:
-//#line 1145 ".\Gramitica.y"
+//#line 1165 ".\Gramitica.y"
 { yyval.obj = (val_peek(1).obj instanceof Boolean) ? val_peek(1).obj : false; }
 break;
 case 143:
-//#line 1146 ".\Gramitica.y"
+//#line 1166 ".\Gramitica.y"
 { yyval.obj = false; }
 break;
 case 144:
-//#line 1151 ".\Gramitica.y"
+//#line 1171 ".\Gramitica.y"
 {
         boolean ant = (val_peek(2).obj instanceof Boolean) ? (Boolean)val_peek(2).obj : false;
         boolean act = (val_peek(1).obj instanceof Boolean) ? (Boolean)val_peek(1).obj : false;
@@ -2091,28 +2110,28 @@ case 144:
     }
 break;
 case 145:
-//#line 1157 ".\Gramitica.y"
+//#line 1177 ".\Gramitica.y"
 {
         yyval.obj = (val_peek(1).obj instanceof Boolean) ? val_peek(1).obj : false;
     }
 break;
 case 146:
-//#line 1161 ".\Gramitica.y"
+//#line 1181 ".\Gramitica.y"
 {
         /* ... manejo de error ...*/
         yyval.obj = false;
     }
 break;
 case 147:
-//#line 1167 ".\Gramitica.y"
+//#line 1187 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el contenido del bloque( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 148:
-//#line 1168 ".\Gramitica.y"
+//#line 1188 ".\Gramitica.y"
 { System.err.println("Error sintactico : Hay una declaracion en el contenido del bloque( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 149:
-//#line 1173 ".\Gramitica.y"
+//#line 1193 ".\Gramitica.y"
 {
                                                                             TablaSimbolo ts = TablaSimbolo.getInstance();
 
@@ -2132,7 +2151,7 @@ case 149:
     }
 break;
 case 150:
-//#line 1191 ".\Gramitica.y"
+//#line 1211 ".\Gramitica.y"
 {
                                                                         TablaSimbolo ts = TablaSimbolo.getInstance();
 
@@ -2167,18 +2186,18 @@ case 150:
     }
 break;
 case 151:
-//#line 1225 ".\Gramitica.y"
+//#line 1245 ".\Gramitica.y"
 { EntradaTablaSimbolos s = (EntradaTablaSimbolos) val_peek(0).obj;
                                                                               s.setTipo("int");
                                                                               }
 break;
 case 152:
-//#line 1228 ".\Gramitica.y"
+//#line 1248 ".\Gramitica.y"
 { EntradaTablaSimbolos s = (EntradaTablaSimbolos) val_peek(0).obj;
                                                                               s.setTipo("float");
                                                                               }
 break;
-//#line 2105 "Parser.java"
+//#line 2125 "Parser.java"
 //########## END OF USER-SUPPLIED ACTIONS ##########
     }//switch
     //#### Now let's reduce... ####

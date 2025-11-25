@@ -68,7 +68,8 @@ public class TablaCompatibilidad {
         this.tablaAsignacion.put(new TipoPair(TIPO_INT, TIPO_INT), TIPO_INT);
         // int := lambda -> int
         this.tablaAsignacion.put(new TipoPair(TIPO_INT, TIPO_LAMBDA), TIPO_INT);
-
+        // lambda := lambda -> int
+        this.tablaAsignacion.put(new TipoPair(TIPO_LAMBDA,TIPO_LAMBDA), TIPO_INT);
 
     }
     private void cargarComparacion(){

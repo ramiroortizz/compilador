@@ -4,10 +4,7 @@
 	import java.io.*;
     import main.utilidades.*;
 	import main.compilador.ManejadorAmbitos;
-	import java.util.Objects;
-	import java.util.List;
-	import java.util.StringJoiner;
-	import java.util.ArrayList;
+	import java.util.*;
 
 
 
@@ -69,12 +66,21 @@ error_programa
     ;
 lista_sentencias
     : lista_sentencias sentencia
+    {
+        // Propagamos si se garantiza retorno: (Anterior || Actual)
+        boolean anterior = ($1.obj instanceof Boolean) ? (Boolean)$1.obj : false;
+        boolean actual = ($2.obj instanceof Boolean) ? (Boolean)$2.obj : false;
+        $$.obj = anterior || actual;
+    }
     | sentencia
+    {
+        $$.obj = ($1.obj instanceof Boolean) ? (Boolean)$1.obj : false;
+    }
     ;
 sentencia
-    : declarativa
-    | ejecutable ';'
-    | ejecutable error                                      { System.err.println("Error sintactico : Faltan el ; en la sentencia ejecutable( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+    : declarativa       { $$.obj = false; } // Declarar variables no retorna
+    | ejecutable ';'    { $$.obj = ($1.obj instanceof Boolean) ? $1.obj : false; }
+    | ejecutable error  { System.err.println("Error sintactico : Faltan el ; en la sentencia ejecutable( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; $$.obj = false; }
     ;
 
 /* ----------- DECLARATIVAS ----------- */
@@ -247,11 +253,19 @@ inicio_funcion
 fin_funcion
     : lista_parametros ')' '{' lista_sentencias '}'
     {
-                                                                        String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
-                                                                        $$.ival = TablaSimbolo.getInstance().getCantidadParametros(ambitoActual);
-                                                                        System.out.println("Linea "+ AnalizadorLexico.getcontador_lineas().get() + ": Funcion detectada");
-                                                                        zona_funcion--;
-                                                                        ManejadorAmbitos.getInstance().cerrarAmbito();
+        String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
+        $$.ival = TablaSimbolo.getInstance().getCantidadParametros(ambitoActual);
+
+        // --- VALIDACIÓN FINAL ---
+        boolean retornoGarantizado = ($4.obj instanceof Boolean) ? (Boolean)$4.obj : false;
+
+        if (!retornoGarantizado) {
+             System.err.println("Error Semántico: La función '" + ambitoActual + "' tiene caminos que no retornan valor (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+             yynerrs++;
+        }
+
+        zona_funcion--;
+        ManejadorAmbitos.getInstance().cerrarAmbito();
     }
     | lista_parametros error '{'                                        { System.err.println("Error sintáctico: falta ')' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
     | lista_parametros ')' error                                        { System.err.println("Error sintáctico: falta '{' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
@@ -362,11 +376,11 @@ parametro_sin_tipo
 
 /* ----------- EJECUTABLES ----------- */
 ejecutable
-    : asignacion
-    | seleccion
-    | iteracion
-    | impresion
-    | retorno
+    : asignacion    { $$.obj = false; }
+    | seleccion     { $$.obj = $1.obj; } // Aca viene la logica del if /else para el chequeo de los returns
+    | iteracion     { $$.obj = false; }
+    | impresion     { $$.obj = false; }
+    | retorno       { $$.obj = true; }
     ;
 
 asignacion
@@ -563,16 +577,27 @@ lista_multiples
 seleccion
     : IF bloque_condicion_if bloque marca bloque ENDIF
     {
-                                                                        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF-ELSE detectada");
-                                                                        ManejadorTerceto.getInstance().completarSalto(true,$2.ival,$4.ival + 1);
-                                                                        ManejadorTerceto.getInstance().completarSalto(false,$4.ival,ManejadorTerceto.getInstance().getProx());
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF-ELSE detectada");
+        ManejadorTerceto.getInstance().completarSalto(true,$2.ival,$4.ival + 1);
+        ManejadorTerceto.getInstance().completarSalto(false,$4.ival,ManejadorTerceto.getInstance().getProx());
+
+        // --- VALIDACIÓN DE FLUJO ---
+        // Chequeamos si las ramas garantizan retorno
+        boolean ramaIf = ($3.obj instanceof Boolean) ? (Boolean)$3.obj : false;
+        boolean ramaElse = ($5.obj instanceof Boolean) ? (Boolean)$5.obj : false;
+
+        // La estructura completa garantiza retorno SOLO SI ambas ramas lo hacen
+        $$.obj = ramaIf && ramaElse;
     }
     | IF bloque_condicion_if bloque marca
     {
-                                                                        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF detectada");
-                                                                        ManejadorTerceto.getInstance().completarSalto(true,$2.ival,ManejadorTerceto.getInstance().getProx());
+        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF detectada");
+        ManejadorTerceto.getInstance().completarSalto(true,$2.ival,ManejadorTerceto.getInstance().getProx());
+
+        // Un IF solo NUNCA garantiza retorno completo (porque puede no entrar)
+        $$.obj = false;
     }
-    | seleccion_error
+    | seleccion_error { $$.obj = false; }
     ;
 marca
     : ELSE                                                              { $$.ival = ManejadorTerceto.getInstance().nuevo("BI",null,null); }
@@ -596,8 +621,11 @@ seleccion_error
 
 iteracion
     : FOR encabezado_for bloque
-    {
+    {                                                                   ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
                                                                         Operando op1 = (Operando) $2.obj;
+                                                                        OperandoPuntero identificador_op = new OperandoPuntero(TablaSimbolo.getInstance().get($2.sval));
+                                                                        int id_suma = manejadorTerceto.nuevo("+",identificador_op, new OperandoString("1"));
+                                                                        manejadorTerceto.nuevo(":=", identificador_op, new OperandoTerceto(id_suma));
                                                                         ManejadorTerceto.getInstance().nuevo("BI", op1, null);
                                                                         ManejadorTerceto.getInstance().completarSalto(true, $2.ival, ManejadorTerceto.getInstance().getProx());
     }
@@ -620,6 +648,7 @@ encabezado_for
                                                                             OperandoPuntero op2 = new OperandoPuntero(entrada2);
                                                                             OperandoPuntero identificador_op = new OperandoPuntero(tablaSimbolo.get(lexema + ":" + ambito));
 
+                                                                            $$.sval = lexema + ":" + ambito;
                                                                             manejadorTerceto.nuevo(":=", identificador_op, op1);
                                                                             if (Integer.parseInt(entrada1.getLexema().toString()) > Integer.parseInt(entrada2.getLexema().toString())){
                                                                                 $$.obj = new OperandoTerceto(manejadorTerceto.nuevo(">",identificador_op,op2)); //A este valor es donde se tiene que volver cada vez que termine el ciclo
@@ -631,7 +660,7 @@ encabezado_for
                                                                             }
                                                                             Operando ope1 = (Operando) $$.obj;
                                                                             $$.ival = manejadorTerceto.nuevo("BF", ope1, null);
-                                                                            manejadorTerceto.nuevo("+",identificador_op, new OperandoString("1"));
+
                                                                         } else {
                                                                             System.err.println("Error sintactico : El identificador pasado al for no existe en ese ambito ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
                                                                         }
@@ -679,14 +708,18 @@ error_impresion
 
 retorno
     : RETURN '(' expresion ')'
-    {							if (zona_funcion > 0) {
-                                                                        if ($3.obj != null){
-                                                                            Operando op1 = (Operando) $3.obj;
-                                                                            ManejadorTerceto.getInstance().nuevo("return",op1,null);
-                                                                            System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia RETURN detectada");
-                                                                        }else{
-                                                                            System.err.println("Error: Estas queriendo retornar una variable o una expresion que contiene una variable que no existe o no esta definida en ese entorno ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                            yynerrs++;
+    {							                                        if (zona_funcion > 0) {
+                                                                            if ($3.obj != null){
+                                                                                String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                                 mapaRetornos.put(ambitoActual, true);
+                                                                                Operando op1 = (Operando) $3.obj;
+                                                                                ManejadorTerceto.getInstance().nuevo("return",op1,null);
+                                                                                $$.ival = 1;            // Esto indica que el bloque de codigo tiene un return, lo usamos en el caso de que haya un if dentro de una funcion con un return y tengamos que chequear que en el else tambien tiene que haber un return
+
+                                                                                System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia RETURN detectada");
+                                                                            }else{
+                                                                                System.err.println("Error: Estas queriendo retornar una variable o una expresion que contiene una variable que no existe o no esta definida en ese entorno ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                yynerrs++;
                                                                         }
                                                                         } else {
                                                                         	System.err.println("Error sintactico estas haciendo un retorno fuera de una funcion");
@@ -883,9 +916,17 @@ llamada_funcion
                         }
 
                         // Generación de Copia de Entrada
-                        if (Objects.equals(entradaFormal.getTipoParametro(), "copia")) {
+                        if (Objects.equals(entradaFormal.getTipoParametro(), "copia") || Objects.equals(entradaFormal.getTipoParametro(), "lambda") ) {
                             manejadorTerceto.nuevo(":=", opFormal, opReal);
                         }
+
+                        // Inicializamos el copia-resultado en 0
+                        if (Objects.equals(entradaFormal.getTipoParametro(), "copia-resultado")) {
+
+                            manejadorTerceto.nuevo(":=", opFormal, new OperandoString("0"));
+
+                        }
+
                     } else {
                         System.err.println("Error: El parametro " + par[1].toString() + " no existe en la funcion " + lexemaFuncion);
                         yynerrs++;
@@ -916,7 +957,14 @@ llamada_funcion
                     EntradaTablaSimbolos entradaF = tablaSimbolo.get(par[1].toString() + ":" + ambitoFuncion);
 
                     if (entradaF != null && Objects.equals(entradaF.getTipoParametro(), "copia-resultado")) {
-                        manejadorTerceto.nuevo(":=", opReal, opFormal);
+                        String amb = manejadorAmbitos.ambitoMasCercano(opReal.toString());
+                        EntradaTablaSimbolos entradaR = tablaSimbolo.get(opReal.toString() + ":" + amb);
+                        if (entradaR != null && Objects.equals(entradaR.getUso(), "variable")) {
+                            manejadorTerceto.nuevo(":=", opReal, opFormal);
+                        }else{
+                            System.err.println("Error sintactico : El parametro real debe ser una variable no una constante ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                        }
+
                     }
                 }
             }
@@ -1035,7 +1083,7 @@ lambda_expr
                                                                         ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
 
                                                                         // Generar el salto para que el flujo principal no entre a la lambda
-                                                                        ManejadorTerceto.getInstance().nuevo("lamda-"+manejadorAmbitos.getCant_lambdas()+"_END", null, null);
+                                                                        ManejadorTerceto.getInstance().nuevo("lambda-"+manejadorAmbitos.getCant_lambdas()+"_END", null, null);
 
                                                                         // Propagar la dirección de la lambda hacia arriba
                                                                         // $1 es lo que devolvió inicio_lambda
@@ -1047,7 +1095,7 @@ inicio_lambda
     {
                                                                      EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) $3.obj;
                                                                      ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
-
+                                                                     zona_funcion++;
                                                                      // 1. Gestión de Ámbitos
                                                                      manejadorAmbitos.aumentarLambdas();
                                                                      String nombreLambda = "lambda-" + manejadorAmbitos.getCant_lambdas();
@@ -1064,7 +1112,8 @@ inicio_lambda
                                                                      // 3. Generación del Terceto de Inicio
                                                                      // Creamos el terceto que marca el inicio de la función
                                                                      int indiceInicio = ManejadorTerceto.getInstance().nuevo(nombreLambda, null, null);
-
+                                                                     Operando opParametro = new OperandoPuntero(entrada);
+                                                                     ManejadorTerceto.getInstance().nuevo("req_param", opParametro, null);
                                                                      // CRÍTICO: Devolvemos una referencia a ESTE terceto, no al parámetro.
                                                                      // Esto es lo que se guardará en la variable 'A' o se pasará como argumento.
                                                                      $$.obj = new OperandoTerceto(indiceInicio);
@@ -1073,7 +1122,16 @@ inicio_lambda
 fin_lambda
     : lista_sentencias '}'                            {
                                                                              ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
+                                                                             String ambitoActual = manejadorAmbitos.getAmbitoActual();
                                                                              manejadorAmbitos.cerrarAmbito();
+                                                                             zona_funcion--;
+                                                                             // --- VALIDACIÓN FINAL ---
+                                                                             boolean retornoGarantizado = ($1.obj instanceof Boolean) ? (Boolean)$1.obj : false;
+
+                                                                             if (!retornoGarantizado) {
+                                                                                System.err.println("Error Semántico: La función lambda '" + ambitoActual + "' tiene caminos que no retornan valor (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                yynerrs++;
+                                                                             }
     }
     ;
 /* ----------- CONDICIONES ----------- */
@@ -1103,15 +1161,27 @@ operador
 
 /* ----------- BLOQUES ----------- */
 bloque
-    : ejecutable ';'
-    | '{' lista_sentencias_ejecutables '}'
-    | error_bloque
+    : ejecutable ';'                        { $$.obj = ($1.obj instanceof Boolean) ? $1.obj : false; }
+    | '{' lista_sentencias_ejecutables '}'  { $$.obj = ($2.obj instanceof Boolean) ? $2.obj : false; }
+    | error_bloque                          { $$.obj = false; }
     ;
 
 lista_sentencias_ejecutables
     : lista_sentencias_ejecutables ejecutable ';'
+    {
+        boolean ant = ($1.obj instanceof Boolean) ? (Boolean)$1.obj : false;
+        boolean act = ($2.obj instanceof Boolean) ? (Boolean)$2.obj : false;
+        $$.obj = ant || act;
+    }
     | ejecutable ';'
-    | lista_sentencias_ejecutables ejecutable error                         { System.err.println("Error sintáctico: falta ';' en la sentencia ejecutable (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+    {
+        $$.obj = ($1.obj instanceof Boolean) ? $1.obj : false;
+    }
+    | lista_sentencias_ejecutables ejecutable error
+    {
+        // ... manejo de error ...
+        $$.obj = false;
+    }
     ;
 error_bloque
     : '{' '}'                                                               { System.err.println("Error sintactico : Falta el contenido del bloque( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
@@ -1183,6 +1253,7 @@ constante
 %%
 	private AnalizadorLexico a_lexico;
 	private int zona_funcion = 0;
+	private Map<String, Boolean> mapaRetornos = new HashMap<>();
 	public Parser(AnalizadorLexico a_lexico){
         this.a_lexico = a_lexico;
     }

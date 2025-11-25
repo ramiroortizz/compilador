@@ -916,14 +916,17 @@ llamada_funcion
                         }
 
                         // Generación de Copia de Entrada
-                        if (Objects.equals(entradaFormal.getTipoParametro(), "copia")) {
+                        if (Objects.equals(entradaFormal.getTipoParametro(), "copia") || Objects.equals(entradaFormal.getTipoParametro(), "lambda") ) {
                             manejadorTerceto.nuevo(":=", opFormal, opReal);
                         }
 
                         // Inicializamos el copia-resultado en 0
                         if (Objects.equals(entradaFormal.getTipoParametro(), "copia-resultado")) {
+
                             manejadorTerceto.nuevo(":=", opFormal, new OperandoString("0"));
+
                         }
+
                     } else {
                         System.err.println("Error: El parametro " + par[1].toString() + " no existe en la funcion " + lexemaFuncion);
                         yynerrs++;
@@ -954,7 +957,14 @@ llamada_funcion
                     EntradaTablaSimbolos entradaF = tablaSimbolo.get(par[1].toString() + ":" + ambitoFuncion);
 
                     if (entradaF != null && Objects.equals(entradaF.getTipoParametro(), "copia-resultado")) {
-                        manejadorTerceto.nuevo(":=", opReal, opFormal);
+                        String amb = manejadorAmbitos.ambitoMasCercano(opReal.toString());
+                        EntradaTablaSimbolos entradaR = tablaSimbolo.get(opReal.toString() + ":" + amb);
+                        if (entradaR != null && Objects.equals(entradaR.getUso(), "variable")) {
+                            manejadorTerceto.nuevo(":=", opReal, opFormal);
+                        }else{
+                            System.err.println("Error sintactico : El parametro real debe ser una variable no una constante ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                        }
+
                     }
                 }
             }
@@ -1073,7 +1083,7 @@ lambda_expr
                                                                         ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
 
                                                                         // Generar el salto para que el flujo principal no entre a la lambda
-                                                                        ManejadorTerceto.getInstance().nuevo("lamda-"+manejadorAmbitos.getCant_lambdas()+"_END", null, null);
+                                                                        ManejadorTerceto.getInstance().nuevo("lambda-"+manejadorAmbitos.getCant_lambdas()+"_END", null, null);
 
                                                                         // Propagar la dirección de la lambda hacia arriba
                                                                         // $1 es lo que devolvió inicio_lambda
@@ -1085,7 +1095,7 @@ inicio_lambda
     {
                                                                      EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) $3.obj;
                                                                      ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
-
+                                                                     zona_funcion++;
                                                                      // 1. Gestión de Ámbitos
                                                                      manejadorAmbitos.aumentarLambdas();
                                                                      String nombreLambda = "lambda-" + manejadorAmbitos.getCant_lambdas();
@@ -1102,7 +1112,8 @@ inicio_lambda
                                                                      // 3. Generación del Terceto de Inicio
                                                                      // Creamos el terceto que marca el inicio de la función
                                                                      int indiceInicio = ManejadorTerceto.getInstance().nuevo(nombreLambda, null, null);
-
+                                                                     Operando opParametro = new OperandoPuntero(entrada);
+                                                                     ManejadorTerceto.getInstance().nuevo("req_param", opParametro, null);
                                                                      // CRÍTICO: Devolvemos una referencia a ESTE terceto, no al parámetro.
                                                                      // Esto es lo que se guardará en la variable 'A' o se pasará como argumento.
                                                                      $$.obj = new OperandoTerceto(indiceInicio);
@@ -1111,7 +1122,16 @@ inicio_lambda
 fin_lambda
     : lista_sentencias '}'                            {
                                                                              ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
+                                                                             String ambitoActual = manejadorAmbitos.getAmbitoActual();
                                                                              manejadorAmbitos.cerrarAmbito();
+                                                                             zona_funcion--;
+                                                                             // --- VALIDACIÓN FINAL ---
+                                                                             boolean retornoGarantizado = ($1.obj instanceof Boolean) ? (Boolean)$1.obj : false;
+
+                                                                             if (!retornoGarantizado) {
+                                                                                System.err.println("Error Semántico: La función lambda '" + ambitoActual + "' tiene caminos que no retornan valor (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                yynerrs++;
+                                                                             }
     }
     ;
 /* ----------- CONDICIONES ----------- */
