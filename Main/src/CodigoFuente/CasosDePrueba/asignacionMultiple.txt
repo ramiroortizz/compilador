@@ -1,0 +1,4 @@
+PROGRAMA{
+    int A, B, C, D;
+    B, C, D = 10I, -106I;
+}

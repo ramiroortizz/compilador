@@ -1,0 +1,7 @@
+PROGRAMA{
+    int A;
+    int B, C, D;
+    B, C, D = 10I, -10I, 5I;
+    B := FUNCION1(C->X);
+}
+VER

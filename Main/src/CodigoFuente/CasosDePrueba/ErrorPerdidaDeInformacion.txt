@@ -1,0 +1,5 @@
+PROGRAMA{
+    int A;
+    int B, C, D;
+    B := trunc(35825729.5);
+}

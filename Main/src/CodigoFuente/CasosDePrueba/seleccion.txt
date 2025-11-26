@@ -1,0 +1,16 @@
+PROGRAMA{
+    int A, B, C, D;
+    B := 5I;
+    C := 18I;
+    A := B + C;
+    int FUNCION(int T){
+        if ( A < B ){
+            print(&A es mayor que B&);
+        }else{
+            print(&B es mayor que A&);
+        }endif;
+        return(T);
+    };
+    C := FUNCION(A->T);
+    print(C);
+}

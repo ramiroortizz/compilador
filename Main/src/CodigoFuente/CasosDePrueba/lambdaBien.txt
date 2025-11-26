@@ -1,0 +1,10 @@
+PROGRAMA{
+    int A, B, C, D;
+    B := 5I;
+    C := 18I;
+    A := B + C;
+    int FUNCION(lambda T){
+        return(T(A));
+    };
+    C := FUNCION((int H){print(&ESTOY EN LAMBDA&); return(H);} ->T);
+}

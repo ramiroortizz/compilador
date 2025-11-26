@@ -1,0 +1,15 @@
+PROGRAMA{
+    int A, B, C, D;
+    B := 5I;
+    C := 18I;
+    A := B + C;
+    int FUNCION(int T){
+        int FUNCION2(int X){
+            FUNCION.T := 10I;
+            return(X);
+        };
+        return(T);
+    };
+    C := FUNCION(A->T);
+    print(C);
+}

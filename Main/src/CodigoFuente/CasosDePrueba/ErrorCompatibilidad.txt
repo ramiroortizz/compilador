@@ -1,0 +1,5 @@
+PROGRAMA{
+    int A;
+    int B, C, D;
+    B, C, D = 10.3, -10I, 5I;
+}

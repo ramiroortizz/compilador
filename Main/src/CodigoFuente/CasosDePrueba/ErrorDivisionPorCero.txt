@@ -1,0 +1,5 @@
+PROGRAMA{
+    int A;
+    int B, C, D;
+    B := 10I / 0I;
+}

@@ -1,9 +1,10 @@
 PROGRAMA{
     int A;
     int B, C, D;
+    B, C, D = 10I, -10I;
     A := 10I;
     B := C * 10I - D;
-    C := trunc(10.3 + 5.2 - 10I);
+    C := trunc(10.3 + 5.2 - 10I) + 10I;
     print(C);
     B, C, D = 10I, -10I;
     if ( A >= B){
@@ -17,5 +18,5 @@ PROGRAMA{
     int FUNCION(int X, cr int Y, lambda W){
         return(W(X));
     };
-    D := FUNCION(A->X, B->Y, (int H){if ( A > B ){ print(H); }endif; } -> W);
+    D := FUNCION(A->X, B->Y, (int H){if ( A > B ){ print(H); return(A); }endif; return(H); } -> W);
 }

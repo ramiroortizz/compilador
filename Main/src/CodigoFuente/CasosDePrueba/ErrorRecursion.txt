@@ -1,0 +1,9 @@
+PROGRAMA{
+    int A;
+    int B, C, D;
+    int FUNCION1(int X){
+        X := FUNCION1(B->X);
+        return(A);
+    };
+    C := FUNCION1(B->X);
+}

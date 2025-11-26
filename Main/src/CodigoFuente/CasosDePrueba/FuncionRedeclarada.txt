@@ -1,0 +1,12 @@
+PROGRAMA{
+    int A;
+    int B, C, D;
+    B, C, D = 10I, -10I, 5I;
+    int FUNCION1(int X){
+        return(X);
+    };
+    int FUNCION1(int Y){
+        return(A);
+    };
+}
+VER
