@@ -17,7 +17,7 @@ public class Compilador {
     // Rutas de recursos dentro del JAR
     private final String recurso_CSV_matriz_estados = "/CSVs/transicion.csv";
     private final String recurso_CSV_matriz_accion_semantica = "/CSVs/accionesSemanticas.csv";
-    private String recurso_codigo_fuente = "/CodigoFuente/CodigoFuente.txt";
+    private String recurso_codigo_fuente = "CodigoFuente.txt";
 
     public Compilador(String ruta_codigo_fuente){
         //Se crea la tabla de simbolos
@@ -28,9 +28,10 @@ public class Compilador {
         this.matriz_acciones = CargadorMatrices.cargarMatrizAcciones(recurso_CSV_matriz_accion_semantica);
         this.tercetoManager = ManejadorTerceto.getInstance();
         //Instancias de A.Lexico y A.Sintactico
+
+        this.recurso_codigo_fuente = ruta_codigo_fuente;
         this.a_lexico = new AnalizadorLexico(matriz_transicion, matriz_acciones, recurso_codigo_fuente);
         this.a_sintactico = new Parser(a_lexico);
-        this.recurso_codigo_fuente = ruta_codigo_fuente;
     }
 
     public Compilador(){

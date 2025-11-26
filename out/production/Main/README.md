@@ -10,7 +10,7 @@
 - LAMBDA                        -- **DONE**
 - FUNCION                       -- **DONE**
 - A: Division por cero          -- **DONE**
-- G: Perdida de informacion en conversion de punto flotante a entero -- 
+- G: Perdida de informacion en conversion de punto flotante a entero -- **DONEEEEEEEEEEEEE**
 - H: Recursion en invocacion de funcion                              -- **DONE**
 
 # Y FUISTE TU MI COMPI INOLVIDABLEEEEE

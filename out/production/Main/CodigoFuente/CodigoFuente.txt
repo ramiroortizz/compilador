@@ -1,30 +1,29 @@
 PROGRAMA{
-    int B;
     int A;
-    int C;
-
-    B := 10I;
-    C := trunc(21473848362007.4);
-    int CARLOS(int CLAUDIA){
-
-        return(CLAUDIA);
-    };
-    A := CARLOS(B -> CLAUDIA);
-    int FUNCIONLAMBDA(lambda T, cr int J, int F) {
-        @Tu cr ronronea como gatito
-
-        J := 5I;
-        print(T(J));
-        print(J);
-        print(F);
-
-        return(J);
-    };
-    int X;
-    X := 60I;
-    B := FUNCIONLAMBDA((int P) { print(&ESTOY ADENTRO DE LA LAMBDA PAPURRO&);
-                                    return(P + trunc(2.78));} -> T, X->J,40I->F);
-
-    print(X);
+    int B, C, D;
+    B, C, D = 10I, -10I;
+    A := 10I;
+    D := 3I;
+    C := trunc(10.3 + 5.1 - 10I) + 10I;
+    B := C * 10I - D;
     print(B);
+    D := D + A;
+    print(D);
+
+    print(C);
+    if ( A >= B){
+        B := A;
+    }else{
+        A := B;
+    }endif;
+    for (C from 10I to 20I){
+        print(C);
+    };
+    int FUNCION(int X, cr int Y, lambda W){
+        print(A);
+        print(X);
+        print(W(X));
+        return(W(X));
+    };
+    D := FUNCION(A->X, B->Y, (int H){if ( A >= B ){ print(H); return(A); }endif; return(H); } -> W);
 }
