@@ -361,8 +361,18 @@ public class GeneradorAssembler {
     // --- MÉTODOS AUXILIARES ---
 
     private boolean esFloat(Terceto t) {
+        // 1. Si el tipo ya viene definido por el analizador semántico
         if ("float".equalsIgnoreCase(t.getTipo())) return true;
+
+        // 2. EXCEPCIÓN: TRUNC siempre devuelve INTEGER, sin importar sus operandos.
+        // Esto evita que la siguiente operación crea que sigue trabajando con floats.
+        if ("TRUNC".equalsIgnoreCase(t.getOperador())) return false;
+
+        // 3. Propagación: Si alguno de los operandos es float, el resultado es float
+        // (Esto es válido para +, -, *, /, pero NO para conversiones como TRUNC)
         if (esOperandoFloat(t.getOperando1()) || esOperandoFloat(t.getOperando2())) return true;
+
+        // 4. Verificación de literales string (tu lógica original)
         String s1 = t.getOperando1() != null ? t.getOperando1().toString() : "";
         String s2 = t.getOperando2() != null ? t.getOperando2().toString() : "";
         return s1.contains(".") || s2.contains(".");
@@ -376,7 +386,13 @@ public class GeneradorAssembler {
             EntradaTablaSimbolos e2 = tablaSimbolo.getMapaSimbolos().get(nombreReal);
             return e2 != null && "float".equalsIgnoreCase(e2.getTipo());
         }
-        return false;
+        if (op instanceof OperandoTerceto) {
+            int idTerceto = ((OperandoTerceto) op).getId();
+            Terceto t = manejadorTerceto.getTerceto(idTerceto);
+            // Si el terceto anterior tiene tipo float explícito o recursivamente es float
+            return "float".equalsIgnoreCase(t.getTipo()) || esFloat(t);
+        }
+        return op != null && op.toString().contains(".");
     }
 
     private boolean esVariableEntera(Operando op) {
@@ -386,8 +402,21 @@ public class GeneradorAssembler {
             EntradaTablaSimbolos real = tablaSimbolo.getMapaSimbolos().get(nombre);
             return real != null && "int".equalsIgnoreCase(real.getTipo());
         }
-        if (op != null && !op.toString().contains(".") && !op.toString().startsWith("@aux")) return true;
-        return false;
+
+        // 2. NUEVO: Check Tercetos anteriores
+        if (op instanceof OperandoTerceto) {
+            int id = ((OperandoTerceto) op).getId();
+            Terceto t = manejadorTerceto.getTerceto(id);
+            // Es entero si NO es float
+            return !esFloat(t);
+        }
+
+        // 3. Literales y Auxiliares por defecto (Lógica ajustada)
+        // Si tiene punto, no es entero. Si es @aux (y no cayó en el if anterior), asumimos float por seguridad,
+        // pero el caso OperandoTerceto arriba debería capturar todos los @aux reales.
+        if (op != null && op.toString().contains(".")) return false;
+
+        return true;
     }
 
     private void generarAritmeticaFloatMixta(FileWriter writer, String op, String op1, String op2, String destino, Terceto t) throws IOException {

@@ -46,10 +46,10 @@ public class ManejadorAmbitos {
 
     }
     public String getAmbitoActual(){
-        if (lista_ambitos.isEmpty()){
+        if (!lista_ambitos.isEmpty()){
             return lista_ambitos.getLast();
         }
-        return lista_ambitos.getLast();
+        return "";
     }
     public void cerrarAmbito(){
         lista_ambitos.removeLast();

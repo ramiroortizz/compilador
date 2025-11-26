@@ -24,6 +24,8 @@ public class Main {
                     "         /   \\\n");
             TablaSimbolo.getInstance().mostrar();
             ManejadorTerceto.getInstance().imprimir();
+        } else {
+            System.out.println("Fallo la compilacion");
         }
     }
 }

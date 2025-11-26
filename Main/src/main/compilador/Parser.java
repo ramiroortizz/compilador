@@ -692,7 +692,7 @@ final static String yyrule[] = {
 "constante : FLOAT_F",
 };
 
-//#line 1254 ".\Gramitica.y"
+//#line 1204 ".\Gramitica.y"
 	private AnalizadorLexico a_lexico;
 	private int zona_funcion = 0;
 	private Map<String, Boolean> mapaRetornos = new HashMap<>();
@@ -857,7 +857,7 @@ boolean doaction;
 //########## USER-SUPPLIED ACTIONS ##########
 case 4:
 //#line 62 ".\Gramitica.y"
-{ System.err.println("Error sintactico : Falta el nombre del programa( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
+{ System.err.println("Error sintactico : Falta el nombre del programa ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
 break;
 case 5:
 //#line 63 ".\Gramitica.y"
@@ -874,17 +874,17 @@ break;
 case 8:
 //#line 69 ".\Gramitica.y"
 {
-        /* Propagamos si se garantiza retorno: (Anterior || Actual)*/
-        boolean anterior = (val_peek(1).obj instanceof Boolean) ? (Boolean)val_peek(1).obj : false;
-        boolean actual = (val_peek(0).obj instanceof Boolean) ? (Boolean)val_peek(0).obj : false;
-        yyval.obj = anterior || actual;
-    }
+                                                                                                                            /* Propagamos si se garantiza retorno: (Anterior || Actual)*/
+                                                                                                                            boolean anterior = (val_peek(1).obj instanceof Boolean) ? (Boolean)val_peek(1).obj : false;
+                                                                                                                            boolean actual = (val_peek(0).obj instanceof Boolean) ? (Boolean)val_peek(0).obj : false;
+                                                                                                                            yyval.obj = anterior || actual;
+                                                                                                                        }
 break;
 case 9:
 //#line 76 ".\Gramitica.y"
 {
-        yyval.obj = (val_peek(0).obj instanceof Boolean) ? (Boolean)val_peek(0).obj : false;
-    }
+                                                                                                                            yyval.obj = (val_peek(0).obj instanceof Boolean) ? (Boolean)val_peek(0).obj : false;
+                                                                                                                        }
 break;
 case 10:
 //#line 81 ".\Gramitica.y"
@@ -909,1295 +909,1281 @@ break;
 case 18:
 //#line 100 ".\Gramitica.y"
 {
-                                                             EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) val_peek(0).obj;
-                                                             if (entrada != null){
-                                                                /* Creamos la clave con el lexama y el ambiente actual*/
-                                                                String clave = (String) entrada.getLexema() + ":" + ManejadorAmbitos.getInstance().getAmbitoActual();
-                                                                /* Primero se fija si existe en la tabla de simbolos*/
-                                                                if (TablaSimbolo.getInstance().contiene(clave)){
-                                                                    /*Si existe se fija si el ambito es el mismo*/
-                                                                    if (Objects.equals(TablaSimbolo.getInstance().get(clave).getAmbito(), ManejadorAmbitos.getInstance().getAmbitoActual())){
-                                                                        System.err.println("Error: Intentaste declarar una variable que ya esta declarada en ese ambito + (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                        yynerrs++;
-                                                                    }else{  /* Si no es el mismo se agrega a la tabla de simbolos*/
-                                                                        entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
-                                                                        entrada.setTipo("int");
-                                                                        entrada.setUso("variable");
-                                                                        TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
-                                                                    }
-                                                                }else{  /* Si no existia esa entrada se agrega*/
-                                                                    entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
-                                                                    entrada.setTipo("int");
-                                                                    entrada.setUso("variable");
-                                                                    TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
-                                                                }
-                                                             }
-                                                             OperandoPuntero op_puntero= new OperandoPuntero(entrada);
-                                                             Operando[] resultado = {op_puntero};
-                                                             yyval.obj = resultado;
-    }
+                                                                                                                             EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) val_peek(0).obj;
+                                                                                                                             if (entrada != null){
+                                                                                                                                /* Creamos la clave con el lexama y el ambiente actual*/
+                                                                                                                                String clave = (String) entrada.getLexema() + ":" + ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                                                                                /* Primero se fija si existe en la tabla de simbolos*/
+                                                                                                                                if (TablaSimbolo.getInstance().contiene(clave)){
+                                                                                                                                    /*Si existe se fija si el ambito es el mismo*/
+                                                                                                                                    if (Objects.equals(TablaSimbolo.getInstance().get(clave).getAmbito(), ManejadorAmbitos.getInstance().getAmbitoActual())){
+                                                                                                                                        System.err.println("Error semantico: Intentaste declarar una variable que ya esta declarada en ese ambito (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                        yynerrs++;
+                                                                                                                                    }else{  /* Si no es el mismo se agrega a la tabla de simbolos*/
+                                                                                                                                        entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                                                                                        entrada.setTipo("int");
+                                                                                                                                        entrada.setUso("variable");
+                                                                                                                                        TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+                                                                                                                                    }
+                                                                                                                                }else{  /* Si no existia esa entrada se agrega*/
+                                                                                                                                    entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                                                                                    entrada.setTipo("int");
+                                                                                                                                    entrada.setUso("variable");
+                                                                                                                                    TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+                                                                                                                                }
+                                                                                                                             }
+                                                                                                                             OperandoPuntero op_puntero= new OperandoPuntero(entrada);
+                                                                                                                             Operando[] resultado = {op_puntero};
+                                                                                                                             yyval.obj = resultado;
+                                                                                                                        }
 break;
 case 19:
 //#line 129 ".\Gramitica.y"
 {
-                                                             EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) val_peek(0).obj;
-                                                             OperandoPuntero op1= new OperandoPuntero(entrada);
-                                                             Operando[] arr_var = {op1};
-
-                                                             Operando[] acumulada = (Operando[]) val_peek(2).obj;
-                                                             entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
-                                                             Operando[] resultado = new Operando[acumulada.length+1];
-                                                             if (entrada != null){
-                                                                /* Creamos la clave con el lexama y el ambiente actual*/
-                                                                String clave = (String) entrada.getLexema() + ":" + ManejadorAmbitos.getInstance().getAmbitoActual();
-                                                                /* Primero se fija si existe en la tabla de simbolos*/
-                                                                if (TablaSimbolo.getInstance().contiene(clave)){
-                                                                    /*Si existe se fija si el ambito es el mismo*/
-                                                                    if (Objects.equals(TablaSimbolo.getInstance().get(clave).getAmbito(), ManejadorAmbitos.getInstance().getAmbitoActual())){
-                                                                        System.err.println("Error: Intentaste declarar una variable que ya esta declarada en ese ambito + (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                        yynerrs++;
-                                                                        yyval.obj = acumulada;
-                                                                    }else{  /* Si no es el mismo se agrega a la tabla de simbolos*/
-                                                                        entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
-                                                                        entrada.setTipo("int");
-                                                                        entrada.setUso("variable");
-                                                                        TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
-                                                                        System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
-                                                                        resultado[acumulada.length] = op1;
-                                                                        yyval.obj = resultado;
-                                                                    }
-                                                                }else{  /* Si no existia esa entrada se agrega*/
-                                                                    entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
-                                                                    entrada.setTipo("int");
-                                                                    entrada.setUso("variable");
-                                                                    TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
-                                                                    System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
-                                                                    resultado[acumulada.length] = op1;
-                                                                    yyval.obj = resultado;
-                                                                }
-                                                             }
-
-    }
+                                                                                                                             EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) val_peek(0).obj;
+                                                                                                                             OperandoPuntero op1= new OperandoPuntero(entrada);
+                                                                                                                             Operando[] arr_var = {op1};
+                                                                                                                             Operando[] acumulada = (Operando[]) val_peek(2).obj;
+                                                                                                                             entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                                                                             Operando[] resultado = new Operando[acumulada.length+1];
+                                                                                                                             if (entrada != null){
+                                                                                                                                /* Creamos la clave con el lexama y el ambiente actual*/
+                                                                                                                                String clave = (String) entrada.getLexema() + ":" + ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                                                                                /* Primero se fija si existe en la tabla de simbolos*/
+                                                                                                                                if (TablaSimbolo.getInstance().contiene(clave)){
+                                                                                                                                    /*Si existe se fija si el ambito es el mismo*/
+                                                                                                                                    if (Objects.equals(TablaSimbolo.getInstance().get(clave).getAmbito(), ManejadorAmbitos.getInstance().getAmbitoActual())){
+                                                                                                                                        System.err.println("Error semantico: Intentaste declarar una variable que ya esta declarada en ese ambito (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                        yynerrs++;
+                                                                                                                                        yyval.obj = acumulada;
+                                                                                                                                    }else{  /* Si no es el mismo se agrega a la tabla de simbolos*/
+                                                                                                                                        entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                                                                                        entrada.setTipo("int");
+                                                                                                                                        entrada.setUso("variable");
+                                                                                                                                        TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+                                                                                                                                        System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
+                                                                                                                                        resultado[acumulada.length] = op1;
+                                                                                                                                        yyval.obj = resultado;
+                                                                                                                                    }
+                                                                                                                                }else{  /* Si no existia esa entrada se agrega*/
+                                                                                                                                    entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                                                                                    entrada.setTipo("int");
+                                                                                                                                    entrada.setUso("variable");
+                                                                                                                                    TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+                                                                                                                                    System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
+                                                                                                                                    resultado[acumulada.length] = op1;
+                                                                                                                                    yyval.obj = resultado;
+                                                                                                                                }
+                                                                                                                             }
+                                                                                                                        }
 break;
 case 20:
-//#line 168 ".\Gramitica.y"
+//#line 166 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta la ',' y/o ';' en la declaración de variables (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 21:
-//#line 172 ".\Gramitica.y"
-{ System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada"); yynerrs++; }
+//#line 169 ".\Gramitica.y"
+{ System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada"); }
 break;
 case 22:
-//#line 174 ".\Gramitica.y"
-{
-        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion Prefija detectada");
-    }
+//#line 170 ".\Gramitica.y"
+{ System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion Prefija detectada"); }
 break;
 case 23:
-//#line 180 ".\Gramitica.y"
+//#line 173 ".\Gramitica.y"
 {
-                                                                EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(0).obj;
-                                                                EntradaTablaSimbolos prefijo = (EntradaTablaSimbolos) val_peek(2).obj;
-                                                                TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
-                                                                ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
-                                                                String ambito = manejadorAmbitos.ambitoMasCercanoPrefijado(prefijo.getLexema().toString());
-                                                                if (ambito != null){
-                                                                    EntradaTablaSimbolos entradaBuscada = tablaSimbolo.get(identificador.getLexema().toString() + ":" + ambito);
-                                                                    if (entradaBuscada != null){
-                                                                        yyval.obj = entradaBuscada;
-                                                                    } else{
-                                                                        yyval.obj = null;
-                                                                        System.err.println("Error sintactico: No se encuentra la variable " + identificador.getLexema().toString() + " en el ambito "+prefijo.getLexema().toString()+" Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada"); yynerrs++;
-                                                                    }
-                                                                } else {
-                                                                    yyval.obj = null;
-                                                                    System.err.println("Error sintactico: No se encuentra el ambito "+prefijo.getLexema().toString()+" Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Declaracion detectada"); yynerrs++;
-
-    }                                                           }
+                                                                                                                            EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(0).obj;
+                                                                                                                            EntradaTablaSimbolos prefijo = (EntradaTablaSimbolos) val_peek(2).obj;
+                                                                                                                            TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
+                                                                                                                            ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
+                                                                                                                            String ambito = manejadorAmbitos.ambitoMasCercanoPrefijado(prefijo.getLexema().toString());
+                                                                                                                            if (ambito != null){
+                                                                                                                                EntradaTablaSimbolos entradaBuscada = tablaSimbolo.get(identificador.getLexema().toString() + ":" + ambito);
+                                                                                                                                if (entradaBuscada != null){
+                                                                                                                                    yyval.obj = entradaBuscada;
+                                                                                                                                } else{
+                                                                                                                                    yyval.obj = null;
+                                                                                                                                    System.err.println("Error semantico: No se encuentra la variable " + identificador.getLexema().toString() + " en el ambito "+prefijo.getLexema().toString()+" ( línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                                                                                                                                }
+                                                                                                                            } else {
+                                                                                                                                yyval.obj = null;
+                                                                                                                                System.err.println("Error semantico: No se encuentra el ambito "  + prefijo.getLexema().toString() +  " ( línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 24:
-//#line 205 ".\Gramitica.y"
+//#line 196 ".\Gramitica.y"
 {
-                                                                    String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
-                                                                    EntradaTablaSimbolos entrada = TablaSimbolo.getInstance().get(val_peek(1).sval + ":" + ambitoActual);
-                                                                    entrada.setCantParametros(val_peek(0).ival);
-                                                                    ManejadorTerceto.getInstance().nuevo(val_peek(1).sval + "_END", null, null);
-                                                                }
+                                                                                                                            String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                                                                            EntradaTablaSimbolos entrada = TablaSimbolo.getInstance().get(val_peek(1).sval + ":" + ambitoActual);
+                                                                                                                            if (entrada != null) {
+                                                                                                                                entrada.setCantParametros(val_peek(0).ival);
+                                                                                                                            }
+                                                                                                                            ManejadorTerceto.getInstance().nuevo(val_peek(1).sval + "_END", null, null);
+                                                                                                                        }
 break;
 case 25:
-//#line 216 ".\Gramitica.y"
+//#line 205 ".\Gramitica.y"
 {
-                                                             EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) val_peek(1).obj;
-                                                             if (entrada != null){
-                                                                /* Aca creamos la clave con el lexama y el ambito*/
-                                                                String clave = (String) entrada.getLexema() + ":" + ManejadorAmbitos.getInstance().getAmbitoActual();
-                                                                /* Primero se fija si existe en la tabla de simbolos*/
-                                                                if (TablaSimbolo.getInstance().contiene(clave)){
-                                                                    /* Si existe se fija si el ambito es el mismo*/
-                                                                    if (Objects.equals(TablaSimbolo.getInstance().get(clave).getAmbito(), ManejadorAmbitos.getInstance().getAmbitoActual())){
-                                                                        System.err.println("Error: Intentaste declarar una funcion que ya esta declarada en ese ambito");
-                                                                    }else{  /* Si no es el mismo ambito y existe en la tabla se agrega a la tabla de simbolos*/
-                                                                        String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
-                                                                        entrada.setTipo("int");
-                                                                        entrada.setUso("funcion");
-                                                                        entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
-                                                                        TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
-                                                                        ManejadorAmbitos.getInstance().nuevoAmbito(ambitoActual + ":" + (String) entrada.getLexema());
-                                                                        ManejadorTerceto.getInstance().nuevo(entrada.getLexema().toString(), null, null);
-                                                                        zona_funcion++;
-                                                                        yyval.sval = entrada.getLexema().toString();
-                                                                    }
-                                                                }else{ /* Si no existia esa entrada se agrega*/
-                                                                    String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
-                                                                    entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
-                                                                    entrada.setTipo("int");
-                                                                    entrada.setUso("funcion");
-                                                                    TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
-                                                                    ManejadorAmbitos.getInstance().nuevoAmbito(ambitoActual + ":" + (String) entrada.getLexema());
-                                                                    ManejadorTerceto.getInstance().nuevo(entrada.getLexema().toString(), null, null);
-                                                                    zona_funcion++;
-                                                                    yyval.sval = entrada.getLexema().toString();
-                                                                }
-                                                             }
-    }
+                                                                                                                             EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) val_peek(1).obj;
+                                                                                                                             if (entrada != null){
+                                                                                                                                /* Aca creamos la clave con el lexama y el ambito*/
+                                                                                                                                String clave = (String) entrada.getLexema() + ":" + ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                                                                                /* Primero se fija si existe en la tabla de simbolos*/
+                                                                                                                                if (TablaSimbolo.getInstance().contiene(clave)){
+                                                                                                                                    /* Si existe se fija si el ambito es el mismo*/
+                                                                                                                                    if (Objects.equals(TablaSimbolo.getInstance().get(clave).getAmbito(), ManejadorAmbitos.getInstance().getAmbitoActual())){
+                                                                                                                                        System.err.println("Error semantico: Intentaste declarar una funcion que ya esta declarada en ese ambito" + " ( línea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                        yynerrs++;
+                                                                                                                                    }else{  /* Si no es el mismo ambito y existe en la tabla se agrega a la tabla de simbolos*/
+                                                                                                                                        String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                                                                                        entrada.setTipo("int");
+                                                                                                                                        entrada.setUso("funcion");
+                                                                                                                                        entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                                                                                        TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+                                                                                                                                        ManejadorAmbitos.getInstance().nuevoAmbito(ambitoActual + ":" + (String) entrada.getLexema());
+                                                                                                                                        ManejadorTerceto.getInstance().nuevo(entrada.getLexema().toString(), null, null);
+                                                                                                                                        zona_funcion++;
+                                                                                                                                        yyval.sval = entrada.getLexema().toString();
+                                                                                                                                    }
+                                                                                                                                }else{ /* Si no existia esa entrada se agrega*/
+                                                                                                                                    String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                                                                                    entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                                                                                    entrada.setTipo("int");
+                                                                                                                                    entrada.setUso("funcion");
+                                                                                                                                    TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+                                                                                                                                    ManejadorAmbitos.getInstance().nuevoAmbito(ambitoActual + ":" + (String) entrada.getLexema());
+                                                                                                                                    ManejadorTerceto.getInstance().nuevo(entrada.getLexema().toString(), null, null);
+                                                                                                                                    zona_funcion++;
+                                                                                                                                    yyval.sval = entrada.getLexema().toString();
+                                                                                                                                }
+                                                                                                                             }
+                                                                                                                        }
 break;
 case 26:
-//#line 250 ".\Gramitica.y"
+//#line 240 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta el nombre en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 27:
-//#line 251 ".\Gramitica.y"
+//#line 241 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta el tipo en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 28:
-//#line 255 ".\Gramitica.y"
+//#line 245 ".\Gramitica.y"
 {
-        String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
-        yyval.ival = TablaSimbolo.getInstance().getCantidadParametros(ambitoActual);
+                                                                                                                            String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                                                                            yyval.ival = TablaSimbolo.getInstance().getCantidadParametros(ambitoActual);
 
-        /* --- VALIDACIÓN FINAL ---*/
-        boolean retornoGarantizado = (val_peek(1).obj instanceof Boolean) ? (Boolean)val_peek(1).obj : false;
-
-        if (!retornoGarantizado) {
-             System.err.println("Error Semántico: La función '" + ambitoActual + "' tiene caminos que no retornan valor (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-             yynerrs++;
-        }
-
-        zona_funcion--;
-        ManejadorAmbitos.getInstance().cerrarAmbito();
-    }
+                                                                                                                            /* Se chequea que haya al menos un retorno*/
+                                                                                                                            boolean retornoGarantizado = (val_peek(1).obj instanceof Boolean) ? (Boolean)val_peek(1).obj : false;
+                                                                                                                            if (!retornoGarantizado) {
+                                                                                                                                 System.err.println("Error semantico: La función '" + ambitoActual + "' tiene caminos que no retornan valor (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                 yynerrs++;
+                                                                                                                            }
+                                                                                                                            zona_funcion--;
+                                                                                                                            ManejadorAmbitos.getInstance().cerrarAmbito();
+                                                                                                                        }
 break;
 case 29:
-//#line 270 ".\Gramitica.y"
+//#line 258 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta ')' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 30:
-//#line 271 ".\Gramitica.y"
+//#line 259 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta '{' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 31:
-//#line 272 ".\Gramitica.y"
+//#line 260 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta '}' en la declaración de función (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 34:
-//#line 283 ".\Gramitica.y"
+//#line 268 ".\Gramitica.y"
 {
-                                                                        EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) val_peek(0).obj;
+                                                                                                                            EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) val_peek(0).obj;
+                                                                                                                             if (entrada != null){
+                                                                                                                                entrada.setUso("parametro");
+                                                                                                                                entrada.setTipo("int");
+                                                                                                                                entrada.setTipoParametro("copia");
+                                                                                                                                /* Creamos la clave con el lexema y el ambito actual*/
+                                                                                                                                String clave = (String) entrada.getLexema() + ":" + ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                                                                                /* Primero se fija si existe en la tabla de simbolos*/
+                                                                                                                                if (TablaSimbolo.getInstance().contiene(clave)){
+                                                                                                                                    /* Si existe se fija si el ambito es el mismo*/
+                                                                                                                                    if (Objects.equals(TablaSimbolo.getInstance().get(clave).getAmbito(), ManejadorAmbitos.getInstance().getAmbitoActual())){
+                                                                                                                                        System.err.println("Error semantico: Intentaste declarar una variable que ya esta declarada en ese ambito (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                        yynerrs++;
+                                                                                                                                    }else{ /* Si no es el mismo se agrega a la tabla de simbolos*/
+                                                                                                                                        entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                                                                                        TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+                                                                                                                                    }
+                                                                                                                                }else{ /* Si no existia esa entrada se agrega*/
+                                                                                                                                    entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                                                                                    TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
 
-
-                                                                         if (entrada != null){
-                                                                            entrada.setUso("parametro");
-                                                                            entrada.setTipo("int");
-                                                                            entrada.setTipoParametro("copia");
-                                                                            /* Creamos la clave con el lexema y el ambito actual*/
-                                                                            String clave = (String) entrada.getLexema() + ":" + ManejadorAmbitos.getInstance().getAmbitoActual();
-                                                                            /* Primero se fija si existe en la tabla de simbolos*/
-                                                                            if (TablaSimbolo.getInstance().contiene(clave)){
-                                                                                /* Si existe se fija si el ambito es el mismo*/
-                                                                                if (Objects.equals(TablaSimbolo.getInstance().get(clave).getAmbito(), ManejadorAmbitos.getInstance().getAmbitoActual())){
-                                                                                    System.err.println("Error: Intentaste declarar una variable que ya esta declarada en ese ambito + (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                                    yynerrs++;
-                                                                                }else{ /* Si no es el mismo se agrega a la tabla de simbolos*/
-                                                                                    entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
-                                                                                    TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
-                                                                                }
-                                                                            }else{ /* Si no existia esa entrada se agrega*/
-                                                                                entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
-                                                                                TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
-
-                                                                            }
-                                                                        }
-    }
+                                                                                                                                }
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 35:
-//#line 311 ".\Gramitica.y"
+//#line 294 ".\Gramitica.y"
 {
-                                                                            EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) val_peek(0).obj;
-
-
-                                                                             if (entrada != null){
-                                                                                entrada.setUso("parametro");
-                                                                                entrada.setTipo("int");
-                                                                                entrada.setTipoParametro("copia-resultado");
-                                                                                /* Creamos la clave con el lexema y el ambito actual*/
-                                                                                String clave = (String) entrada.getLexema() + ":" + ManejadorAmbitos.getInstance().getAmbitoActual();
-                                                                                /* Primero se fija si existe en la tabla de simbolos*/
-                                                                                if (TablaSimbolo.getInstance().contiene(clave)){
-                                                                                    /* Si existe se fija si el ambito es el mismo*/
-                                                                                    if (Objects.equals(TablaSimbolo.getInstance().get(clave).getAmbito(), ManejadorAmbitos.getInstance().getAmbitoActual())){
-                                                                                        System.err.println("Error: Intentaste declarar una variable que ya esta declarada en ese ambito + (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                                        yynerrs++;
-                                                                                    }else{ /* Si no es el mismo se agrega a la tabla de simbolos*/
-                                                                                        entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
-                                                                                        TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
-                                                                                    }
-                                                                                }else{ /* Si no existia esa entrada se agrega*/
-                                                                                    entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
-                                                                                    TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
-
-                                                                                }
-                                                                            }
-    }
+                                                                                                                             EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) val_peek(0).obj;
+                                                                                                                             if (entrada != null){
+                                                                                                                                entrada.setUso("parametro");
+                                                                                                                                entrada.setTipo("int");
+                                                                                                                                entrada.setTipoParametro("copia-resultado");
+                                                                                                                                /* Creamos la clave con el lexema y el ambito actual*/
+                                                                                                                                String clave = (String) entrada.getLexema() + ":" + ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                                                                                /* Primero se fija si existe en la tabla de simbolos*/
+                                                                                                                                if (TablaSimbolo.getInstance().contiene(clave)){
+                                                                                                                                    /* Si existe se fija si el ambito es el mismo*/
+                                                                                                                                    if (Objects.equals(TablaSimbolo.getInstance().get(clave).getAmbito(), ManejadorAmbitos.getInstance().getAmbitoActual())){
+                                                                                                                                        System.err.println("Error semantico: Intentaste declarar una variable que ya esta declarada en ese ambito ( Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                        yynerrs++;
+                                                                                                                                    }else{ /* Si no es el mismo se agrega a la tabla de simbolos*/
+                                                                                                                                        entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                                                                                        TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+                                                                                                                                    }
+                                                                                                                                }else{ /* Si no existia esa entrada se agrega*/
+                                                                                                                                    entrada.setAmbito(ManejadorAmbitos.getInstance().getAmbitoActual());
+                                                                                                                                    TablaSimbolo.getInstance().agregarSimbolo(clave , entrada);
+                                                                                                                                }
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 36:
-//#line 339 ".\Gramitica.y"
+//#line 319 ".\Gramitica.y"
 {
-                                                                            EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(0).obj;
-                                                                            TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
-                                                                            ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
-                                                                            identificador.setUso("parametro");
-                                                                            identificador.setTipoParametro("lambda");
-                                                                            identificador.setTipo("lambda");
-                                                                            String clave = (String) identificador.getLexema() + ":" + manejadorAmbitos.getAmbitoActual();
-                                                                            if (tablaSimbolo.contiene(clave)){
-                                                                                if (Objects.equals(tablaSimbolo.get(clave).getAmbito(), manejadorAmbitos.getAmbitoActual())){
-                                                                                    System.err.println("Error: Intentaste declarar una variable que ya esta declarada en ese ambito + (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                                    yynerrs++;
-                                                                                } else{
-                                                                                    identificador.setAmbito(manejadorAmbitos.getAmbitoActual());
-                                                                                    tablaSimbolo.agregarSimbolo(clave, identificador);
-                                                                                }
-                                                                            } else{
-                                                                                identificador.setAmbito(manejadorAmbitos.getAmbitoActual());
-                                                                                tablaSimbolo.agregarSimbolo(clave, identificador);
-                                                                                }
-                                                                            }
+                                                                                                                            EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(0).obj;
+                                                                                                                            TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
+                                                                                                                            ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
+                                                                                                                            identificador.setUso("parametro");
+                                                                                                                            identificador.setTipoParametro("lambda");
+                                                                                                                            identificador.setTipo("lambda");
+                                                                                                                            String clave = (String) identificador.getLexema() + ":" + manejadorAmbitos.getAmbitoActual();
+                                                                                                                            if (tablaSimbolo.contiene(clave)){
+                                                                                                                                if (Objects.equals(tablaSimbolo.get(clave).getAmbito(), manejadorAmbitos.getAmbitoActual())){
+                                                                                                                                    System.err.println("Error semantico: Intentaste declarar una variable que ya esta declarada en ese ambito ( Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                    yynerrs++;
+                                                                                                                                } else{
+                                                                                                                                    identificador.setAmbito(manejadorAmbitos.getAmbitoActual());
+                                                                                                                                    tablaSimbolo.agregarSimbolo(clave, identificador);
+                                                                                                                                }
+                                                                                                                            } else{
+                                                                                                                                identificador.setAmbito(manejadorAmbitos.getAmbitoActual());
+                                                                                                                                tablaSimbolo.agregarSimbolo(clave, identificador);
+                                                                                                                                }
+                                                                                                                        }
 break;
 case 39:
-//#line 368 ".\Gramitica.y"
+//#line 344 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta el nombre del parámetro (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 40:
-//#line 369 ".\Gramitica.y"
+//#line 345 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta el nombre del parámetro con CR (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 41:
-//#line 370 ".\Gramitica.y"
+//#line 346 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta el nombre del parámetro lambda (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 42:
-//#line 373 ".\Gramitica.y"
+//#line 349 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta el tipo del parámetro (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 43:
-//#line 374 ".\Gramitica.y"
+//#line 350 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta el tipo del parámetro lambda (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 44:
-//#line 379 ".\Gramitica.y"
+//#line 354 ".\Gramitica.y"
 { yyval.obj = false; }
 break;
 case 45:
-//#line 380 ".\Gramitica.y"
+//#line 355 ".\Gramitica.y"
 { yyval.obj = val_peek(0).obj; }
 break;
 case 46:
-//#line 381 ".\Gramitica.y"
+//#line 356 ".\Gramitica.y"
 { yyval.obj = false; }
 break;
 case 47:
-//#line 382 ".\Gramitica.y"
+//#line 357 ".\Gramitica.y"
 { yyval.obj = false; }
 break;
 case 48:
-//#line 383 ".\Gramitica.y"
+//#line 358 ".\Gramitica.y"
 { yyval.obj = true; }
 break;
 case 49:
-//#line 388 ".\Gramitica.y"
+//#line 362 ".\Gramitica.y"
 {
-                                                                    EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(2).obj;
-                                                                    if (identificador != null){
-                                                                        identificador.setTipo("int");
-                                                                        String lex = (String) identificador.getLexema();
-                                                                        String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
-                                                                        String clave = lex + ":" + ambito;
-                                                                        /* Busco si existe la entrada*/
-                                                                        EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
-                                                                        if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex) != null){
-                                                                            /* Si no existe el ID en el ambito actual*/
-                                                                            /*Y aca la meto en el operador 1 del terceto*/
-                                                                            Operando op1 = new OperandoPuntero(identificador);
-                                                                            /*Para la expresion hay que tomar lo que nos de "expresion" que como viene de abajo lo puedo obligar a que traiga un objeto de tipo Operando*/
-                                                                            Operando op2 = (Operando) val_peek(0).obj;
-                                                                            /*Por ultimo creo el terceto nuevo*/
-                                                                            ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
-                                                                            int int_terceto = manejadorTerceto.nuevo(":=",op1,op2);
-                                                                            Operando resultado = new OperandoTerceto(int_terceto);
-                                                                            Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
-                                                                            if (terceto != null){
-                                                                                System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
-                                                                            }
-                                                                            else {
-                                                                            	System.err.println( "Error semantico ( linea " + AnalizadorLexico.getcontador_lineas().get() + " ): Los tipos no son compatibles");
-                                                                            	 yynerrs++;
-                                                                            }
-                                                                        }else{
-                                                                        	System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                                yynerrs++;
-                                                                        }
-                                                                    }else{
-                                                                        System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                        yynerrs++;
-                                                                    }
-                                                                    }
+                                                                                                                            EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(2).obj;
+                                                                                                                            if (identificador != null){
+                                                                                                                                identificador.setTipo("int");
+                                                                                                                                String lex = (String) identificador.getLexema();
+                                                                                                                                String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                                                                                String clave = lex + ":" + ambito;
+                                                                                                                                /* Busco si existe la entrada*/
+                                                                                                                                EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
+                                                                                                                                if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex) != null){
+                                                                                                                                    /* Si no existe el ID en el ambito actual*/
+                                                                                                                                    /*Y aca la meto en el operador 1 del terceto*/
+                                                                                                                                    Operando op1 = new OperandoPuntero(identificador);
+                                                                                                                                    /*Para la expresion hay que tomar lo que nos de "expresion" que como viene de abajo lo puedo obligar a que traiga un objeto de tipo Operando*/
+                                                                                                                                    Operando op2 = (Operando) val_peek(0).obj;
+                                                                                                                                    /*Por ultimo creo el terceto nuevo*/
+                                                                                                                                    ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                                                                                    int int_terceto = manejadorTerceto.nuevo(":=",op1,op2);
+                                                                                                                                    Operando resultado = new OperandoTerceto(int_terceto);
+                                                                                                                                    Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
+                                                                                                                                    if (terceto != null){
+                                                                                                                                        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación detectada: ");
+                                                                                                                                    }
+                                                                                                                                    else {
+                                                                                                                                        System.err.println( "Error semantico: Los tipos no son compatibles ( linea " + AnalizadorLexico.getcontador_lineas().get() + " )");
+                                                                                                                                        yynerrs++;
+                                                                                                                                    }
+                                                                                                                                }else{
+                                                                                                                                    System.err.println("Error semantico: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                        yynerrs++;
+                                                                                                                                }
+                                                                                                                            }else{
+                                                                                                                                System.err.println("Error semantico: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                yynerrs++;
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 50:
-//#line 426 ".\Gramitica.y"
+//#line 399 ".\Gramitica.y"
 {
-                                                                                EntradaTablaSimbolos entrada_existente = (EntradaTablaSimbolos) val_peek(2).obj;
-                                                                                if (entrada_existente != null){
-                                                                                    /*Y aca la meto en el operador 1 del terceto*/
-                                                                                    Operando op1 = new OperandoPuntero(entrada_existente);
-                                                                                    /*Para la expresion hay que tomar lo que nos de "expresion" que como viene de abajo lo puedo obligar a que traiga un objeto de tipo Operando*/
-                                                                                    Operando op2 = (Operando) val_peek(0).obj;
-                                                                                    /*Por ultimo creo el terceto nuevo*/
-                                                                                    ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
-                                                                                    int int_terceto = manejadorTerceto.nuevo(":=",op1,op2);
-                                                                                    Operando resultado = new OperandoTerceto(int_terceto);
-                                                                                    Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
-                                                                                    if (terceto != null){
-                                                                                        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación prefijada detectada: ");
-                                                                                    }
-                                                                                    else {
-                                                                                    	System.err.println( "Error semantico ( linea " + AnalizadorLexico.getcontador_lineas().get() + " ): Los tipos no son compatibles");
-                                                                                    	 yynerrs++;
-                                                                                    }
-                                                                                }
-                                                                                else{
-                                                                                	System.err.println("Error sintactico: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                                    yynerrs++;
-                                                                                }
-    }
+                                                                                                                            EntradaTablaSimbolos entrada_existente = (EntradaTablaSimbolos) val_peek(2).obj;
+                                                                                                                            if (entrada_existente != null){
+                                                                                                                                /*Y aca la meto en el operador 1 del terceto*/
+                                                                                                                                Operando op1 = new OperandoPuntero(entrada_existente);
+                                                                                                                                /*Para la expresion hay que tomar lo que nos de "expresion" que como viene de abajo lo puedo obligar a que traiga un objeto de tipo Operando*/
+                                                                                                                                Operando op2 = (Operando) val_peek(0).obj;
+                                                                                                                                /*Por ultimo creo el terceto nuevo*/
+                                                                                                                                ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                                                                                int int_terceto = manejadorTerceto.nuevo(":=",op1,op2);
+                                                                                                                                Operando resultado = new OperandoTerceto(int_terceto);
+                                                                                                                                Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
+                                                                                                                                if (terceto != null){
+                                                                                                                                    System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación prefijada detectada: ");
+                                                                                                                                }
+                                                                                                                                else {
+                                                                                                                                    System.err.println( "Error semantico: Los tipos no son compatibles ( linea " + AnalizadorLexico.getcontador_lineas().get() + " )");
+                                                                                                                                    yynerrs++;
+                                                                                                                                }
+                                                                                                                            }
+                                                                                                                            else{
+                                                                                                                                System.err.println( "Error sintactico: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                yynerrs++;
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 51:
-//#line 452 ".\Gramitica.y"
+//#line 425 ".\Gramitica.y"
 {
-                                                                    System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación múltiple detectada");
-                                                                    /*Esto a chequear completamente.*/
-                                                                    Operando[] arr_identificadores = (Operando[]) val_peek(2).obj;
-                                                                    Operando[] arr_constantes = (Operando[]) val_peek(0).obj;
-                                                                    ManejadorTerceto manejador = ManejadorTerceto.getInstance();
-                                                                    if (arr_identificadores.length >= arr_constantes.length){
-                                                                        for (int i = 0; i<arr_identificadores.length; i++){
-                                                                            if (arr_constantes.length > i){
-                                                                                if (arr_identificadores[i].toString() != "null"){
-                                                                                    ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
-                                                                                    int int_terceto = manejadorTerceto.nuevo("=",arr_identificadores[i],arr_constantes[i]);
-                                                                                    Operando resultado = new OperandoTerceto(int_terceto);
-                                                                                    Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
-                                                                                    /*Si el terceto que le pediste al manejador no existe, es que no se agrego porque los tipos eran imcompatibles*/
-                                                                                	if (terceto != null){
-                                                                                		System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación multiple detectada: ");
-                                                                                	}
-                                                                                    	else {
-                                                                                    		System.err.println ("Error de tipo en la asignacion multiple en linea " + AnalizadorLexico.getcontador_lineas().get());
-                                                                                    		yynerrs++;
-                                                                                    	}
-                                                                                }
-                                                                            }else{
-                                                                                manejador.nuevo("=",arr_identificadores[i],new OperandoString("0"));
-                                                                                System.out.println("WARNING: hay menos elementos del lado derecha en la asignacion multiple");
-                                                                            }
-                                                                        }
-                                                                    }else{
-                                                                        System.err.println("Error sintanctico: Hay mas constantes que variables + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                        yynerrs++;
-                                                                    }
-    }
+                                                                                                                            System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación múltiple detectada");
+                                                                                                                            /*Esto a chequear completamente.*/
+                                                                                                                            Operando[] arr_identificadores = (Operando[]) val_peek(2).obj;
+                                                                                                                            Operando[] arr_constantes = (Operando[]) val_peek(0).obj;
+                                                                                                                            ManejadorTerceto manejador = ManejadorTerceto.getInstance();
+                                                                                                                            if (arr_identificadores.length >= arr_constantes.length){
+                                                                                                                                for (int i = 0; i<arr_identificadores.length; i++){
+                                                                                                                                    if (arr_constantes.length > i){
+                                                                                                                                        if (arr_identificadores[i].toString() != "null"){
+                                                                                                                                            ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                                                                                            int int_terceto = manejadorTerceto.nuevo("=",arr_identificadores[i],arr_constantes[i]);
+                                                                                                                                            Operando resultado = new OperandoTerceto(int_terceto);
+                                                                                                                                            Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
+                                                                                                                                            /*Si el terceto que le pediste al manejador no existe, es que no se agrego porque los tipos eran imcompatibles*/
+                                                                                                                                            if (terceto != null){
+                                                                                                                                                System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Asignación multiple detectada: ");
+                                                                                                                                            }
+                                                                                                                                                else {
+                                                                                                                                                    System.err.println( "Error semantico: Los tipos no son compatibles en la asignacion multiple ( linea " + AnalizadorLexico.getcontador_lineas().get() + " )");
+                                                                                                                                                    yynerrs++;
+                                                                                                                                                }
+                                                                                                                                        }
+                                                                                                                                    }else{
+                                                                                                                                        manejador.nuevo("=",arr_identificadores[i],new OperandoString("0"));
+                                                                                                                                        System.out.println("WARNING: hay menos elementos del lado derecha en la asignacion multiple");
+                                                                                                                                    }
+                                                                                                                                }
+                                                                                                                            }else{
+                                                                                                                                System.err.println("Error sintanctico: Hay mas constantes que variables ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                yynerrs++;
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 52:
-//#line 486 ".\Gramitica.y"
+//#line 458 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta la expresión en la asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
 break;
 case 53:
-//#line 487 ".\Gramitica.y"
+//#line 459 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta el IDENTIFICADOR en la asignación (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
 break;
 case 54:
-//#line 488 ".\Gramitica.y"
+//#line 460 ".\Gramitica.y"
 { System.err.println("Error sintáctico: No se puede asignar en una declaracion (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
 break;
 case 55:
-//#line 493 ".\Gramitica.y"
+//#line 464 ".\Gramitica.y"
 {
-                                                                          Operando op_puntero= (Operando) val_peek(0).obj;
-                                                                          Operando[] resultado = {op_puntero};
-                                                                          yyval.obj = resultado;
-    }
+                                                                                                                            Operando op_puntero= (Operando) val_peek(0).obj;
+                                                                                                                            Operando[] resultado = {op_puntero};
+                                                                                                                            yyval.obj = resultado;
+                                                                                                                        }
 break;
 case 56:
-//#line 501 ".\Gramitica.y"
+//#line 470 ".\Gramitica.y"
 {
-                                                                          Operando[] acumulada = (Operando[]) val_peek(2).obj;
-                                                                          Operando entrada = (Operando) val_peek(0).obj;
-                                                                          Operando[] resultado = new Operando[acumulada.length+1];
-                                                                          System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
-                                                                          resultado[acumulada.length] = entrada;
-                                                                          yyval.obj = resultado;
-    }
+                                                                                                                            Operando[] acumulada = (Operando[]) val_peek(2).obj;
+                                                                                                                            Operando entrada = (Operando) val_peek(0).obj;
+                                                                                                                            Operando[] resultado = new Operando[acumulada.length+1];
+                                                                                                                            System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
+                                                                                                                            resultado[acumulada.length] = entrada;
+                                                                                                                            yyval.obj = resultado;
+                                                                                                                        }
 break;
 case 57:
-//#line 509 ".\Gramitica.y"
+//#line 478 ".\Gramitica.y"
 { System.err.println("Error sintactico : Faltan , entre las constantes( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 58:
-//#line 512 ".\Gramitica.y"
+//#line 482 ".\Gramitica.y"
 {
+                                                                                                                             EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(0).obj;
+                                                                                                                             if (identificador != null){
+                                                                                                                                String lex = (String) identificador.getLexema();
+                                                                                                                                String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                                                                                String clave = lex + ":" + ambito;
+                                                                                                                                EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
+                                                                                                                                if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex)!= null){
+                                                                                                                                    /*Si existe la variable en el ambito devuelvo un arreglo con un solo elemento que luego se unira al acumulado de la lista*/
 
-                                                                         EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(0).obj;
-                                                                         if (identificador != null){
-                                                                            String lex = (String) identificador.getLexema();
-                                                                            String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
-                                                                            String clave = lex + ":" + ambito;
-                                                                            EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
-                                                                            if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex)!= null){
-                                                                                /*Si existe la variable en el ambito devuelvo un arreglo con un solo elemento que luego se unira al acumulado de la lista*/
-
-                                                                                /*Aca sabemos que todos los identificadores que reconozcamos van a ser de tipo entero*/
-                                                                                identificador.setTipo("int");
-                                                                                OperandoPuntero op_puntero= new OperandoPuntero(identificador);
-                                                                                Operando[] resultado = {op_puntero};
-                                                                                yyval.obj = resultado;
-                                                                            }else{
-                                                                                System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                                OperandoString res = new OperandoString("null");
-                                                                                Operando[] resultado = {res};
-                                                                                yyval.obj = resultado;
-                                                                                yynerrs++;
-                                                                                }
-                                                                         }else{
-                                                                            System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                            OperandoString res = new OperandoString("null");
-                                                                            Operando[] resultado = {res};
-                                                                            yyval.obj = resultado;
-                                                                            yynerrs++;
-                                                                         }
-                                                                         }
+                                                                                                                                    /*Aca sabemos que todos los identificadores que reconozcamos van a ser de tipo entero*/
+                                                                                                                                    identificador.setTipo("int");
+                                                                                                                                    OperandoPuntero op_puntero= new OperandoPuntero(identificador);
+                                                                                                                                    Operando[] resultado = {op_puntero};
+                                                                                                                                    yyval.obj = resultado;
+                                                                                                                                }else{
+                                                                                                                                    System.err.println("Error semantico: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                    OperandoString res = new OperandoString("null");
+                                                                                                                                    Operando[] resultado = {res};
+                                                                                                                                    yyval.obj = resultado;
+                                                                                                                                    yynerrs++;
+                                                                                                                                    }
+                                                                                                                             }else{
+                                                                                                                                System.err.println("Error semantico: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                OperandoString res = new OperandoString("null");
+                                                                                                                                Operando[] resultado = {res};
+                                                                                                                                yyval.obj = resultado;
+                                                                                                                                yynerrs++;
+                                                                                                                             }
+                                                                                                                        }
 break;
 case 59:
-//#line 544 ".\Gramitica.y"
+//#line 513 ".\Gramitica.y"
 {
-                                                                         Operando[] acumulada = (Operando[]) val_peek(2).obj;
-                                                                         EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(0).obj;
-                                                                         if (identificador != null){
-                                                                            identificador.setTipo("int");
-                                                                            String lex = (String) identificador.getLexema();
-                                                                            String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
-                                                                            String clave = lex + ":" + ambito;
-                                                                            EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
-                                                                            if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex)!= null){
-                                                                                /*Si existe la variable en el ambito devuelvo un arreglo con un solo elemento que luego se unira al acumulado de la lista*/
-                                                                                OperandoPuntero op_puntero = new OperandoPuntero(identificador);
-                                                                                Operando[] resultado = new Operando[acumulada.length+1];
-                                                                                System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
-                                                                                resultado[acumulada.length] = op_puntero;
-                                                                                yyval.obj = resultado;
-                                                                            }else{
-                                                                                System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                                OperandoString res = new OperandoString("null");
-                                                                                Operando[] resultado = {res};
-                                                                                yyval.obj = resultado;
-                                                                                yynerrs++;
-                                                                         }
-                                                                         }else{
-                                                                            System.err.println("Error: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                            OperandoString res = new OperandoString("null");
-                                                                            Operando[] resultado = {res};
-                                                                            yyval.obj = resultado;
-                                                                            yynerrs++;
-                                                                         }
-
-}
+                                                                                                                             Operando[] acumulada = (Operando[]) val_peek(2).obj;
+                                                                                                                             EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(0).obj;
+                                                                                                                             if (identificador != null){
+                                                                                                                                identificador.setTipo("int");
+                                                                                                                                String lex = (String) identificador.getLexema();
+                                                                                                                                String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                                                                                String clave = lex + ":" + ambito;
+                                                                                                                                EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(clave);
+                                                                                                                                if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex)!= null){
+                                                                                                                                    /*Si existe la variable en el ambito devuelvo un arreglo con un solo elemento que luego se unira al acumulado de la lista*/
+                                                                                                                                    OperandoPuntero op_puntero = new OperandoPuntero(identificador);
+                                                                                                                                    Operando[] resultado = new Operando[acumulada.length+1];
+                                                                                                                                    System.arraycopy(acumulada, 0, resultado, 0, acumulada.length);
+                                                                                                                                    resultado[acumulada.length] = op_puntero;
+                                                                                                                                    yyval.obj = resultado;
+                                                                                                                                }else{
+                                                                                                                                    System.err.println("Error semantico: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                    OperandoString res = new OperandoString("null");
+                                                                                                                                    Operando[] resultado = {res};
+                                                                                                                                    yyval.obj = resultado;
+                                                                                                                                    yynerrs++;
+                                                                                                                             }
+                                                                                                                             }else{
+                                                                                                                                System.err.println("Error semantico: La variable a la que se quiere asignar no esta dentro del alcance o no esta definida ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                OperandoString res = new OperandoString("null");
+                                                                                                                                Operando[] resultado = {res};
+                                                                                                                                yyval.obj = resultado;
+                                                                                                                                yynerrs++;
+                                                                                                                             }
+                                                                                                                        }
 break;
 case 60:
-//#line 579 ".\Gramitica.y"
+//#line 547 ".\Gramitica.y"
 {
-        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF-ELSE detectada");
-        ManejadorTerceto.getInstance().completarSalto(true,val_peek(4).ival,val_peek(2).ival + 1);
-        ManejadorTerceto.getInstance().completarSalto(false,val_peek(2).ival,ManejadorTerceto.getInstance().getProx());
+                                                                                                                            System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF-ELSE detectada");
+                                                                                                                            ManejadorTerceto.getInstance().completarSalto(true,val_peek(4).ival,val_peek(2).ival + 1);
+                                                                                                                            ManejadorTerceto.getInstance().completarSalto(false,val_peek(2).ival,ManejadorTerceto.getInstance().getProx());
 
-        /* --- VALIDACIÓN DE FLUJO ---*/
-        /* Chequeamos si las ramas garantizan retorno*/
-        boolean ramaIf = (val_peek(3).obj instanceof Boolean) ? (Boolean)val_peek(3).obj : false;
-        boolean ramaElse = (val_peek(1).obj instanceof Boolean) ? (Boolean)val_peek(1).obj : false;
+                                                                                                                            /* --- VALIDACIÓN DE FLUJO ---*/
+                                                                                                                            /* Chequeamos si las ramas garantizan retorno*/
+                                                                                                                            boolean ramaIf = (val_peek(3).obj instanceof Boolean) ? (Boolean)val_peek(3).obj : false;
+                                                                                                                            boolean ramaElse = (val_peek(1).obj instanceof Boolean) ? (Boolean)val_peek(1).obj : false;
 
-        /* La estructura completa garantiza retorno SOLO SI ambas ramas lo hacen*/
-        yyval.obj = ramaIf && ramaElse;
-    }
+                                                                                                                            /* La estructura completa garantiza retorno SOLO SI ambas ramas lo hacen*/
+                                                                                                                            yyval.obj = ramaIf && ramaElse;
+                                                                                                                        }
 break;
 case 61:
-//#line 593 ".\Gramitica.y"
+//#line 561 ".\Gramitica.y"
 {
-        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF detectada");
-        ManejadorTerceto.getInstance().completarSalto(true,val_peek(2).ival,ManejadorTerceto.getInstance().getProx());
+                                                                                                                            System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia IF detectada");
+                                                                                                                            ManejadorTerceto.getInstance().completarSalto(true,val_peek(2).ival,ManejadorTerceto.getInstance().getProx());
 
-        /* Un IF solo NUNCA garantiza retorno completo (porque puede no entrar)*/
-        yyval.obj = false;
-    }
+                                                                                                                            /* Un IF solo NUNCA garantiza retorno completo (porque puede no entrar)*/
+                                                                                                                            yyval.obj = false;
+                                                                                                                        }
 break;
 case 62:
-//#line 600 ".\Gramitica.y"
+//#line 568 ".\Gramitica.y"
 { yyval.obj = false; }
 break;
 case 63:
-//#line 603 ".\Gramitica.y"
+//#line 571 ".\Gramitica.y"
 { yyval.ival = ManejadorTerceto.getInstance().nuevo("BI",null,null); }
 break;
 case 65:
-//#line 608 ".\Gramitica.y"
+//#line 576 ".\Gramitica.y"
 {
-                                                                        /*Si se llamo esta regla es porque hay un if*/
-                                                                        Operando op1 = (Operando) val_peek(1).obj;
-                                                                        yyval.ival = ManejadorTerceto.getInstance().nuevo("BF", op1, null);
-    }
+                                                                                                                            /*Si se llamo esta regla es porque hay un if*/
+                                                                                                                            Operando op1 = (Operando) val_peek(1).obj;
+                                                                                                                            yyval.ival = ManejadorTerceto.getInstance().nuevo("BF", op1, null);
+                                                                                                                        }
 break;
 case 66:
-//#line 613 ".\Gramitica.y"
+//#line 581 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el '(' en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 67:
-//#line 614 ".\Gramitica.y"
+//#line 582 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el ')' en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 68:
-//#line 615 ".\Gramitica.y"
+//#line 583 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta los parentesis en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 69:
-//#line 618 ".\Gramitica.y"
+//#line 586 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el ENDIF en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 70:
-//#line 619 ".\Gramitica.y"
+//#line 587 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el ENDIF en la seleccion IF( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 71:
-//#line 624 ".\Gramitica.y"
-{                                                                   ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
-                                                                        Operando op1 = (Operando) val_peek(1).obj;
-                                                                        OperandoPuntero identificador_op = new OperandoPuntero(TablaSimbolo.getInstance().get(val_peek(1).sval));
-                                                                        int id_suma = manejadorTerceto.nuevo("+",identificador_op, new OperandoString("1"));
-                                                                        manejadorTerceto.nuevo(":=", identificador_op, new OperandoTerceto(id_suma));
-                                                                        ManejadorTerceto.getInstance().nuevo("BI", op1, null);
-                                                                        ManejadorTerceto.getInstance().completarSalto(true, val_peek(1).ival, ManejadorTerceto.getInstance().getProx());
-    }
+//#line 591 ".\Gramitica.y"
+{
+                                                                                                                          ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                                                                          Operando op1 = (Operando) val_peek(1).obj;
+                                                                                                                          OperandoPuntero identificador_op = new OperandoPuntero(TablaSimbolo.getInstance().get(val_peek(1).sval));
+                                                                                                                          int id_suma = manejadorTerceto.nuevo("+",identificador_op, new OperandoString("1"));
+                                                                                                                          manejadorTerceto.nuevo(":=", identificador_op, new OperandoTerceto(id_suma));
+                                                                                                                          ManejadorTerceto.getInstance().nuevo("BI", op1, null);
+                                                                                                                          ManejadorTerceto.getInstance().completarSalto(true, val_peek(1).ival, ManejadorTerceto.getInstance().getProx());
+                                                                                                                        }
 break;
 case 72:
-//#line 635 ".\Gramitica.y"
+//#line 603 ".\Gramitica.y"
 {
-                                                                        EntradaTablaSimbolos entrada1 = (EntradaTablaSimbolos) val_peek(3).obj;
-                                                                        EntradaTablaSimbolos entrada2 = (EntradaTablaSimbolos) val_peek(1).obj;
-                                                                        EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(5).obj;
+                                                                                                                            EntradaTablaSimbolos entrada1 = (EntradaTablaSimbolos) val_peek(3).obj;
+                                                                                                                            EntradaTablaSimbolos entrada2 = (EntradaTablaSimbolos) val_peek(1).obj;
+                                                                                                                            EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(5).obj;
 
-                                                                        ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
-                                                                        TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
-                                                                        ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
-                                                                        String lexema = identificador.getLexema().toString();
-                                                                        String ambito = manejadorAmbitos.ambitoMasCercano(lexema);
+                                                                                                                            ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
+                                                                                                                            TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
+                                                                                                                            ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                                                                            String lexema = identificador.getLexema().toString();
+                                                                                                                            String ambito = manejadorAmbitos.ambitoMasCercano(lexema);
 
-                                                                        if (ambito != null) {
-                                                                            OperandoPuntero op1 = new OperandoPuntero(entrada1);
-                                                                            OperandoPuntero op2 = new OperandoPuntero(entrada2);
-                                                                            OperandoPuntero identificador_op = new OperandoPuntero(tablaSimbolo.get(lexema + ":" + ambito));
+                                                                                                                            if (ambito != null) {
+                                                                                                                                OperandoPuntero op1 = new OperandoPuntero(entrada1);
+                                                                                                                                OperandoPuntero op2 = new OperandoPuntero(entrada2);
+                                                                                                                                OperandoPuntero identificador_op = new OperandoPuntero(tablaSimbolo.get(lexema + ":" + ambito));
 
-                                                                            yyval.sval = lexema + ":" + ambito;
-                                                                            manejadorTerceto.nuevo(":=", identificador_op, op1);
-                                                                            if (Integer.parseInt(entrada1.getLexema().toString()) > Integer.parseInt(entrada2.getLexema().toString())){
-                                                                                yyval.obj = new OperandoTerceto(manejadorTerceto.nuevo(">",identificador_op,op2)); /*A este valor es donde se tiene que volver cada vez que termine el ciclo*/
-                                                                            } else if(Integer.parseInt(entrada1.getLexema().toString()) < Integer.parseInt(entrada2.getLexema().toString())){
-                                                                                yyval.obj = new OperandoTerceto(manejadorTerceto.nuevo("<",identificador_op,op2)); /*A este valor es donde se tiene que volver cada vez que termine el ciclo*/
-                                                                            } else {
-                                                                                System.err.println("Warning: Las constantes en el ciclo son iguales, nunca se va a ejecutar( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                                yyval.obj = new OperandoTerceto(manejadorTerceto.nuevo("==",identificador_op,op2)); /*A este valor es donde se tiene que volver cada vez que termine el ciclo*/
-                                                                            }
-                                                                            Operando ope1 = (Operando) yyval.obj;
-                                                                            yyval.ival = manejadorTerceto.nuevo("BF", ope1, null);
+                                                                                                                                yyval.sval = lexema + ":" + ambito;
+                                                                                                                                manejadorTerceto.nuevo(":=", identificador_op, op1);
+                                                                                                                                if (Integer.parseInt(entrada1.getLexema().toString()) > Integer.parseInt(entrada2.getLexema().toString())){
+                                                                                                                                    yyval.obj = new OperandoTerceto(manejadorTerceto.nuevo(">",identificador_op,op2)); /*A este valor es donde se tiene que volver cada vez que termine el ciclo*/
+                                                                                                                                } else if(Integer.parseInt(entrada1.getLexema().toString()) < Integer.parseInt(entrada2.getLexema().toString())){
+                                                                                                                                    yyval.obj = new OperandoTerceto(manejadorTerceto.nuevo("<",identificador_op,op2)); /*A este valor es donde se tiene que volver cada vez que termine el ciclo*/
+                                                                                                                                } else {
+                                                                                                                                    System.out.println("Warning: Las constantes en el ciclo son iguales, nunca se va a ejecutar ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                    yyval.obj = new OperandoTerceto(manejadorTerceto.nuevo("==",identificador_op,op2)); /*A este valor es donde se tiene que volver cada vez que termine el ciclo*/
+                                                                                                                                }
+                                                                                                                                Operando ope1 = (Operando) yyval.obj;
+                                                                                                                                yyval.ival = manejadorTerceto.nuevo("BF", ope1, null);
 
-                                                                        } else {
-                                                                            System.err.println("Error sintactico : El identificador pasado al for no existe en ese ambito ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
-                                                                        }
-
-
-    }
+                                                                                                                            } else {
+                                                                                                                                System.err.println("Error semantico : El identificador pasado al for no existe en ese ambito ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 73:
-//#line 670 ".\Gramitica.y"
+//#line 636 ".\Gramitica.y"
 { System.err.println("Error sintactico : Faltan los ( ) en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 74:
-//#line 671 ".\Gramitica.y"
+//#line 637 ".\Gramitica.y"
 { System.err.println("Error sintactico : Faltan  ) en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;  }
 break;
 case 75:
-//#line 672 ".\Gramitica.y"
+//#line 638 ".\Gramitica.y"
 { System.err.println("Error sintactico : Faltan  ( en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 77:
-//#line 677 ".\Gramitica.y"
+//#line 642 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el IDENTIFICADOR en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;  }
 break;
 case 78:
-//#line 678 ".\Gramitica.y"
+//#line 643 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el FROM en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 79:
-//#line 679 ".\Gramitica.y"
+//#line 644 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta la primer constante en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;  }
 break;
 case 80:
-//#line 680 ".\Gramitica.y"
+//#line 645 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el TO en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;  }
 break;
 case 81:
-//#line 681 ".\Gramitica.y"
+//#line 646 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta la segunda constante en la iteracion FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 82:
-//#line 682 ".\Gramitica.y"
+//#line 647 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta algun elemento del FOR( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 83:
-//#line 687 ".\Gramitica.y"
+//#line 651 ".\Gramitica.y"
 {
-                                                                        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de cadena detectada");
-                                                                        OperandoString cadena = new OperandoString(val_peek(1).sval);
-                                                                        ManejadorTerceto.getInstance().nuevo("print",cadena,null);
-    }
+                                                                                                                            System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de cadena detectada");
+                                                                                                                            OperandoString cadena = new OperandoString(val_peek(1).sval);
+                                                                                                                            ManejadorTerceto.getInstance().nuevo("print",cadena,null);
+                                                                                                                        }
 break;
 case 84:
-//#line 693 ".\Gramitica.y"
+//#line 657 ".\Gramitica.y"
 {
-                                                                        if (val_peek(1).obj != null){
-                                                                            Operando op1 = (Operando) val_peek(1).obj;
-                                                                            ManejadorTerceto.getInstance().nuevo("print",op1,null);
-                                                                            System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de expresión detectada");
-                                                                        }else{
-                                                                            System.err.println("Error: Estas queriendo imprimir una variable o una expresion que contiene una variable que no existe o no esta definida en ese entorno ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                            yynerrs++;
-                                                                        }
-    }
+                                                                                                                            if (val_peek(1).obj != null){
+                                                                                                                                Operando op1 = (Operando) val_peek(1).obj;
+                                                                                                                                ManejadorTerceto.getInstance().nuevo("print",op1,null);
+                                                                                                                                System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia PRINT de expresión detectada");
+                                                                                                                            }else{
+                                                                                                                                System.err.println("Error semantico: Estas queriendo imprimir una variable o una expresion que contiene una variable que no existe o no esta definida en ese entorno ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                yynerrs++;
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 86:
-//#line 706 ".\Gramitica.y"
+//#line 670 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el argumento en la impresion( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 87:
-//#line 711 ".\Gramitica.y"
-{							                                        if (zona_funcion > 0) {
-                                                                            if (val_peek(1).obj != null){
-                                                                                String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
-                                                                                 mapaRetornos.put(ambitoActual, true);
-                                                                                Operando op1 = (Operando) val_peek(1).obj;
-                                                                                ManejadorTerceto.getInstance().nuevo("return",op1,null);
-                                                                                yyval.ival = 1;            /* Esto indica que el bloque de codigo tiene un return, lo usamos en el caso de que haya un if dentro de una funcion con un return y tengamos que chequear que en el else tambien tiene que haber un return*/
+//#line 674 ".\Gramitica.y"
+{
+                                                                                                                            if (zona_funcion > 0) {
+                                                                                                                                if (val_peek(1).obj != null){
+                                                                                                                                    String ambitoActual = ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                                                                                     mapaRetornos.put(ambitoActual, true);
+                                                                                                                                    Operando op1 = (Operando) val_peek(1).obj;
+                                                                                                                                    ManejadorTerceto.getInstance().nuevo("return",op1,null);
+                                                                                                                                    yyval.ival = 1;            /* Esto indica que el bloque de codigo tiene un return, lo usamos en el caso de que haya un if dentro de una funcion con un return y tengamos que chequear que en el else tambien tiene que haber un return*/
 
-                                                                                System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia RETURN detectada");
-                                                                            }else{
-                                                                                System.err.println("Error: Estas queriendo retornar una variable o una expresion que contiene una variable que no existe o no esta definida en ese entorno ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                                yynerrs++;
-                                                                        }
-                                                                        } else {
-                                                                        	System.err.println("Error sintactico estas haciendo un retorno fuera de una funcion");
-                                                                        	yynerrs++;
-                                                                        }
-    }
+                                                                                                                                    System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia RETURN detectada");
+                                                                                                                                }else{
+                                                                                                                                    System.err.println("Error semantico: Estas queriendo retornar una variable o una expresion que contiene una variable que no existe o no esta definida en ese entorno ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                    yynerrs++;
+                                                                                                                            }
+                                                                                                                            } else {
+                                                                                                                                System.err.println("Error semantico : Estas haciendo un retorno fuera de una funcion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                yynerrs++;
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 88:
-//#line 729 ".\Gramitica.y"
-{ System.err.println("Error sintactico : Falta el argumento en el retorno( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+//#line 693 ".\Gramitica.y"
+{ System.err.println("Error sintactico : Falta el argumento en el retorno ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 89:
-//#line 736 ".\Gramitica.y"
+//#line 698 ".\Gramitica.y"
 {
-                                                                        Operando op1 = (Operando) val_peek(2).obj;
-                                                                        Operando op2 = (Operando) val_peek(0).obj;
-                                                                        TablaCompatibilidad tablaComp = TablaCompatibilidad.getInstance();
-                                                                        ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
-                                                                        int int_terceto = manejadorTerceto.nuevo("+",op1,op2);
-                                                                        Operando resultado = new OperandoTerceto(int_terceto);
-                                                                        Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
-                                                                        if (terceto.getTipo() != "null"){
-                                                                            yyval = new ParserVal(resultado);
-                                                                        }
-                                                                        else{
-                                                                            System.err.println("Error sintactico : Los tipos de la operacion son incompatibles ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
-                                                                            yyval = null;
-                                                                        }
-    }
+                                                                                                                            Operando op1 = (Operando) val_peek(2).obj;
+                                                                                                                            Operando op2 = (Operando) val_peek(0).obj;
+                                                                                                                            TablaCompatibilidad tablaComp = TablaCompatibilidad.getInstance();
+                                                                                                                            ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                                                                            int int_terceto = manejadorTerceto.nuevo("+",op1,op2);
+                                                                                                                            Operando resultado = new OperandoTerceto(int_terceto);
+                                                                                                                            Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
+                                                                                                                            if (terceto.getTipo() != "null"){
+                                                                                                                                yyval = new ParserVal(resultado);
+                                                                                                                            }
+                                                                                                                            else{
+                                                                                                                                System.err.println("Error semantico : Los tipos de la operacion son incompatibles ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                                                                                                                                yyval = null;
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 90:
-//#line 753 ".\Gramitica.y"
+//#line 715 ".\Gramitica.y"
 {
-                                                                        Operando op1 = (Operando) val_peek(2).obj;
-                                                                        Operando op2 = (Operando) val_peek(0).obj;
-                                                                        TablaCompatibilidad tablaComp = TablaCompatibilidad.getInstance();
-                                                                        ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
-                                                                        int int_terceto = manejadorTerceto.nuevo("-",op1,op2);
-                                                                        Operando resultado = new OperandoTerceto(int_terceto);
-                                                                        Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
-                                                                        if (terceto.getTipo() != "null"){
-                                                                            yyval = new ParserVal(resultado);
-                                                                        }
-                                                                        else{
-                                                                            System.err.println("Error sintactico : Los tipos de la operacion son incompatibles ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
-                                                                            yyval = null;
-                                                                        }
-    }
+                                                                                                                            Operando op1 = (Operando) val_peek(2).obj;
+                                                                                                                            Operando op2 = (Operando) val_peek(0).obj;
+                                                                                                                            TablaCompatibilidad tablaComp = TablaCompatibilidad.getInstance();
+                                                                                                                            ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                                                                            int int_terceto = manejadorTerceto.nuevo("-",op1,op2);
+                                                                                                                            Operando resultado = new OperandoTerceto(int_terceto);
+                                                                                                                            Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
+                                                                                                                            if (terceto.getTipo() != "null"){
+                                                                                                                                yyval = new ParserVal(resultado);
+                                                                                                                            }
+                                                                                                                            else{
+                                                                                                                                System.err.println("Error semantico : Los tipos de la operacion son incompatibles ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                                                                                                                                yyval = null;
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 91:
-//#line 769 ".\Gramitica.y"
+//#line 731 ".\Gramitica.y"
 { yyval = val_peek(0);}
 break;
 case 92:
-//#line 770 ".\Gramitica.y"
-{ System.err.println("Error sintactico : Falta la expresion de la derecha en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+//#line 732 ".\Gramitica.y"
+{ System.err.println("Error sintactico : Falta la expresion de la derecha en el + ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 93:
-//#line 771 ".\Gramitica.y"
-{ System.err.println("Error sintactico : Falta la expresion de la derecha en el - ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+//#line 733 ".\Gramitica.y"
+{ System.err.println("Error sintactico : Falta la expresion de la derecha en el - ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 94:
-//#line 772 ".\Gramitica.y"
-{ System.err.println("Error sintáctico: falta la expresión a la izquierda del '+' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); }
+//#line 734 ".\Gramitica.y"
+{ System.err.println("Error sintactico: falta la expresión a la izquierda del '+' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 98:
-//#line 782 ".\Gramitica.y"
+//#line 743 ".\Gramitica.y"
 {
-                                                                        Operando op1 = (Operando) val_peek(2).obj;
-                                                                        Operando op2 = (Operando) val_peek(0).obj;
-                                                                        TablaCompatibilidad tablaComp = TablaCompatibilidad.getInstance();
-                                                                        ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
-                                                                        int int_terceto = manejadorTerceto.nuevo("*",op1,op2);
-                                                                        Operando resultado = new OperandoTerceto(int_terceto);
-                                                                        Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
-                                                                        if (terceto.getTipo() != "null"){
-                                                                            yyval = new ParserVal(resultado);
-                                                                        }
-                                                                        else{
-                                                                            System.err.println("Error sintactico : Los tipos de la operacion son incompatibles ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
-                                                                            yyval = null;
-                                                                        }
-
-    }
+                                                                                                                            Operando op1 = (Operando) val_peek(2).obj;
+                                                                                                                            Operando op2 = (Operando) val_peek(0).obj;
+                                                                                                                            TablaCompatibilidad tablaComp = TablaCompatibilidad.getInstance();
+                                                                                                                            ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                                                                            int int_terceto = manejadorTerceto.nuevo("*",op1,op2);
+                                                                                                                            Operando resultado = new OperandoTerceto(int_terceto);
+                                                                                                                            Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
+                                                                                                                            if (terceto.getTipo() != "null"){
+                                                                                                                                yyval = new ParserVal(resultado);
+                                                                                                                            }
+                                                                                                                            else{
+                                                                                                                                System.err.println("Error semantico : Los tipos de la operacion son incompatibles ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                                                                                                                                yyval = null;
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 99:
-//#line 800 ".\Gramitica.y"
+//#line 760 ".\Gramitica.y"
 {
-                                                                        Operando op1 = (Operando) val_peek(2).obj;
-                                                                        Operando op2 = (Operando) val_peek(0).obj;
-                                                                        TablaCompatibilidad tablaComp = TablaCompatibilidad.getInstance();
-                                                                        ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
-                                                                        int int_terceto = manejadorTerceto.nuevo("/",op1,op2);
-                                                                        Operando resultado = new OperandoTerceto(int_terceto);
-                                                                        Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
-                                                                        if (terceto.getTipo() != "null"){
-                                                                            yyval = new ParserVal(resultado);
-                                                                        }
-                                                                        else{
-                                                                            System.err.println("Error sintactico : Los tipos de la operacion son incompatibles ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
-                                                                            yyval = null;
-                                                                        }
-    }
+                                                                                                                            Operando op1 = (Operando) val_peek(2).obj;
+                                                                                                                            Operando op2 = (Operando) val_peek(0).obj;
+                                                                                                                            TablaCompatibilidad tablaComp = TablaCompatibilidad.getInstance();
+                                                                                                                            ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                                                                            int int_terceto = manejadorTerceto.nuevo("/",op1,op2);
+                                                                                                                            Operando resultado = new OperandoTerceto(int_terceto);
+                                                                                                                            Terceto terceto = ManejadorTerceto.getInstance().getTerceto(int_terceto);
+                                                                                                                            if (terceto.getTipo() != "null"){
+                                                                                                                                yyval = new ParserVal(resultado);
+                                                                                                                            }
+                                                                                                                            else{
+                                                                                                                                System.err.println("Error semantico : Los tipos de la operacion son incompatibles ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                                                                                                                                yyval = null;
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 100:
-//#line 816 ".\Gramitica.y"
+//#line 776 ".\Gramitica.y"
 { yyval = val_peek(0);}
 break;
 case 101:
-//#line 817 ".\Gramitica.y"
+//#line 777 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el termino en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 102:
-//#line 818 ".\Gramitica.y"
+//#line 778 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el termino en el / ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 103:
-//#line 819 ".\Gramitica.y"
+//#line 779 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta el término a la izquierda del '*' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 104:
-//#line 820 ".\Gramitica.y"
+//#line 780 ".\Gramitica.y"
 { System.err.println("Error sintáctico: falta el término a la izquierda del '/' (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 105:
-//#line 821 ".\Gramitica.y"
+//#line 781 ".\Gramitica.y"
 { System.err.println("Error sintactico : Faltan los terminos en el * ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
 break;
 case 106:
-//#line 822 ".\Gramitica.y"
+//#line 782 ".\Gramitica.y"
 { System.err.println("Error sintactico : Faltan los terminos en el / ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 107:
-//#line 827 ".\Gramitica.y"
+//#line 787 ".\Gramitica.y"
 {
-                                                                        /*Aca agarras lo que te da la accion semantica en el yylval al detectar un identificador (osea una entrada a la tabla de simbolos) y la pones en*/
-                                                                        /*un nuevo objeto para construir con ese un operador para pasarlo arriba con $$*/
-                                                                        /*ANTES IGUAL VAMOS A CHEQUAR QUE EXISTA EN EL AMBITO Y EN LA TABLA DE SIMBOLOS*/
+                                                                                                                            /*Aca agarras lo que te da la accion semantica en el yylval al detectar un identificador (osea una entrada a la tabla de simbolos) y la pones en*/
+                                                                                                                            /*un nuevo objeto para construir con ese un operador para pasarlo arriba con $$*/
+                                                                                                                            /*ANTES IGUAL VAMOS A CHEQUAR QUE EXISTA EN EL AMBITO Y EN LA TABLA DE SIMBOLOS*/
 
-                                                                        EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(0).obj;
+                                                                                                                            EntradaTablaSimbolos identificador = (EntradaTablaSimbolos) val_peek(0).obj;
 
-                                                                        if (identificador != null){
-                                                                            String lex = (String) identificador.getLexema();
-                                                                            String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
-                                                                            EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(lex +":"+ManejadorAmbitos.getInstance().ambitoMasCercano(lex));
-                                                                            /*Si esta en la tabla de simbolos (Con el mismo ambito) o esta en otro ambito del padre o abuelo...*/
-                                                                            if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex)!= null){
-                                                                                OperandoPuntero resultado = new OperandoPuntero(entrada_existente);
-                                                                                yyval = new ParserVal(resultado);
-                                                                            }else{
-                                                                                yyval.obj = new OperandoString("Error");
-                                                                                System.err.println("Error: No se encuentra la variable "+lex+" en el ambito( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                                yynerrs++;
-                                                                            }
-                                                                        }
-                                                                        else{
-                                                                            yyval.obj = new OperandoString("Error");
-                                                                            System.err.println("Error: No se encuentra la variable  en el ambito( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                            yynerrs++;
-                                                                        }
-    }
+                                                                                                                            if (identificador != null){
+                                                                                                                                String lex = (String) identificador.getLexema();
+                                                                                                                                String ambito = ManejadorAmbitos.getInstance().getAmbitoActual();
+                                                                                                                                EntradaTablaSimbolos entrada_existente = TablaSimbolo.getInstance().get(lex +":"+ManejadorAmbitos.getInstance().ambitoMasCercano(lex));
+                                                                                                                                /*Si esta en la tabla de simbolos (Con el mismo ambito) o esta en otro ambito del padre o abuelo...*/
+                                                                                                                                if (entrada_existente != null || ManejadorAmbitos.getInstance().ambitoMasCercano(lex)!= null){
+                                                                                                                                    OperandoPuntero resultado = new OperandoPuntero(entrada_existente);
+                                                                                                                                    yyval = new ParserVal(resultado);
+                                                                                                                                }else{
+                                                                                                                                    yyval.obj = new OperandoString("Error");
+                                                                                                                                    System.err.println("Error semantico : No se encuentra la variable "+lex+" en el ambito ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                    yynerrs++;
+                                                                                                                                }
+                                                                                                                            }
+                                                                                                                            else{
+                                                                                                                                yyval.obj = new OperandoString("Error");
+                                                                                                                                System.err.println("Error semantico : No se encuentra la variable en el ambito ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                yynerrs++;
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 113:
-//#line 863 ".\Gramitica.y"
+//#line 822 ".\Gramitica.y"
 {
-        EntradaTablaSimbolos nombreFuncion = (EntradaTablaSimbolos) val_peek(3).obj;
-        /* SOLUCIONADO: Casteamos a List, no a arreglo*/
-        List<Operando[]> lista_args = (List<Operando[]>) val_peek(1).obj;
+                                                                                                                            /*Traemos todas las cosas que necesitamos*/
+                                                                                                                            EntradaTablaSimbolos nombreFuncion = (EntradaTablaSimbolos) val_peek(3).obj;
+                                                                                                                            List<Operando[]> lista_args = (List<Operando[]>) val_peek(1).obj;
+                                                                                                                            TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
+                                                                                                                            ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
+                                                                                                                            ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+                                                                                                                            String ambitoActual = manejadorAmbitos.getAmbitoActual();
 
-        TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
-        ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
-        ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
-        String ambitoActual = manejadorAmbitos.getAmbitoActual();
+                                                                                                                            if (nombreFuncion != null){
+                                                                                                                                String lexemaFuncion = (String) nombreFuncion.getLexema();
 
-        if (nombreFuncion != null){
-            String lexemaFuncion = (String) nombreFuncion.getLexema();
+                                                                                                                                /* Buscamos en qué ámbito vive la función realmente*/
+                                                                                                                                String ambitoDefinicion = manejadorAmbitos.ambitoMasCercano(lexemaFuncion);
 
-            /* Buscamos en qué ámbito vive la función realmente*/
-            String ambitoDefinicion = manejadorAmbitos.ambitoMasCercano(lexemaFuncion);
+                                                                                                                                if (ambitoDefinicion == null) {
+                                                                                                                                     System.err.println("Error semantico : La funcion " + lexemaFuncion + " no existe ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                     yynerrs++;
+                                                                                                                                     yyval.obj = new OperandoString("Error");
+                                                                                                                                }
 
-            if (ambitoDefinicion == null) {
-                 System.err.println("Error: La funcion " + lexemaFuncion + " no existe.");
-                 yynerrs++;
-            }
+                                                                                                                                EntradaTablaSimbolos entradaFuncion = tablaSimbolo.get(lexemaFuncion + ":" + ambitoDefinicion);
 
-            EntradaTablaSimbolos entradaFuncion = tablaSimbolo.get(lexemaFuncion + ":" + ambitoDefinicion);
+                                                                                                                                /* Caso de funcion*/
+                                                                                                                                if (entradaFuncion != null && Objects.equals(entradaFuncion.getUso(), "funcion")){
 
-            /* --- CASO 1: FUNCIÓN NORMAL ---*/
-            if (entradaFuncion != null && Objects.equals(entradaFuncion.getUso(), "funcion")){
+                                                                                                                                    Operando op1 = new OperandoPuntero(entradaFuncion);
+                                                                                                                                    String ambitoFuncion = ambitoDefinicion + ":" + lexemaFuncion;
+                                                                                                                                    int cantParametrosPasados = 0;
 
-                Operando op1 = new OperandoPuntero(entradaFuncion);
-                String ambitoFuncion = ambitoDefinicion + ":" + lexemaFuncion;
-                int cantParametrosPasados = 0;
+                                                                                                                                    for (Operando[] par : lista_args){
+                                                                                                                                        Operando opReal = par[0];
+                                                                                                                                        Operando opFormal = par[1];
 
-                for (Operando[] par : lista_args){
-                    Operando opReal = par[0];
-                    Operando opFormal = par[1];
+                                                                                                                                        /* Validacion de si se uso flecha*/
+                                                                                                                                        if (opFormal == null) {
+                                                                                                                                             System.err.println("Error sintactico : Las funciones requieren invocación con nombre (->) ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                             yynerrs++;
+                                                                                                                                             continue;
+                                                                                                                                        }
 
-                    /* Validación de si se uso flecha*/
-                    if (opFormal == null) {
-                         System.err.println("Error: En esta gramática las funciones normales requieren invocación con nombre (->).");
-                         yynerrs++;
-                         continue;
-                    }
+                                                                                                                                        /* Buscamos el parametro formal en el ambito de la funcion*/
+                                                                                                                                        EntradaTablaSimbolos entradaFormal = tablaSimbolo.get(opFormal.toString() + ":" + ambitoFuncion);
 
-                    /* Buscamos el parámetro formal en el ámbito de la función*/
-                    EntradaTablaSimbolos entradaFormal = tablaSimbolo.get(opFormal.toString() + ":" + ambitoFuncion);
+                                                                                                                                        if (entradaFormal != null) {
+                                                                                                                                            cantParametrosPasados++;
+                                                                                                                                            opFormal = new OperandoPuntero(entradaFormal);
 
-                    if (entradaFormal != null) {
-                        cantParametrosPasados++;
-                        opFormal = new OperandoPuntero(entradaFormal);
+                                                                                                                                            /* Chequeo de Tipos*/
+                                                                                                                                            /* Nota: opReal.getTipo() a veces devuelve null si es compleja, asegurate de tener el tipo*/
+                                                                                                                                            if (!Objects.equals(entradaFormal.getTipo(), opReal.getTipo())){
+                                                                                                                                                 System.err.println("Error semantico : Tipo incompatible en parametro " + entradaFormal.getLexema() + " ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                                 yynerrs++;
+                                                                                                                                            }
 
-                        /* Chequeo de Tipos*/
-                        /* Nota: opReal.getTipo() a veces devuelve null si es compleja, asegurate de tener el tipo*/
-                        if (!Objects.equals(entradaFormal.getTipo(), opReal.getTipo())){
-                             System.err.println("Error: Tipo incompatible en parametro " + entradaFormal.getLexema());
-                             yynerrs++;
-                        }
+                                                                                                                                            /* Generacion de Copia de Entrada*/
+                                                                                                                                            if (Objects.equals(entradaFormal.getTipoParametro(), "copia") || Objects.equals(entradaFormal.getTipoParametro(), "lambda") ) {
+                                                                                                                                                manejadorTerceto.nuevo(":=", opFormal, opReal);
+                                                                                                                                            }
 
-                        /* Generación de Copia de Entrada*/
-                        if (Objects.equals(entradaFormal.getTipoParametro(), "copia") || Objects.equals(entradaFormal.getTipoParametro(), "lambda") ) {
-                            manejadorTerceto.nuevo(":=", opFormal, opReal);
-                        }
+                                                                                                                                            /* Inicializamos el copia-resultado en 0*/
+                                                                                                                                            if (Objects.equals(entradaFormal.getTipoParametro(), "copia-resultado")) {
+                                                                                                                                                manejadorTerceto.nuevo(":=", opFormal, new OperandoString("0"));
+                                                                                                                                            }
 
-                        /* Inicializamos el copia-resultado en 0*/
-                        if (Objects.equals(entradaFormal.getTipoParametro(), "copia-resultado")) {
+                                                                                                                                        } else {
+                                                                                                                                            System.err.println("Error semantico : El parametro " + par[1].toString() + " no existe en la funcion " + lexemaFuncion + "  ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                            yynerrs++;
+                                                                                                                                        }
+                                                                                                                                    }
 
-                            manejadorTerceto.nuevo(":=", opFormal, new OperandoString("0"));
+                                                                                                                                    /* Verificamos cantidad*/
+                                                                                                                                    if(entradaFuncion.getCantParametros() != cantParametrosPasados){
+                                                                                                                                         System.err.println("Error semantico : Cantidad de parametros incorrecta  ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                         yynerrs++;
+                                                                                                                                    }
 
-                        }
+                                                                                                                                    /* Generar el CALL*/
+                                                                                                                                    StringJoiner sj = new StringJoiner("-");
+                                                                                                                                    for (Operando[] par : lista_args) {
+                                                                                                                                        if (par[1] != null) sj.add(par[1].toString());
+                                                                                                                                    }
 
-                    } else {
-                        System.err.println("Error: El parametro " + par[1].toString() + " no existe en la funcion " + lexemaFuncion);
-                        yynerrs++;
-                    }
-                }
+                                                                                                                                    OperandoTerceto id_llamada = new OperandoTerceto(manejadorTerceto.nuevo("CALL", op1, new OperandoString(sj.toString())));
+                                                                                                                                    System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Llamada a funcion detectada.");
+                                                                                                                                    yyval.obj = id_llamada;
 
-                /* Verificamos cantidad*/
-                if(entradaFuncion.getCantParametros() != cantParametrosPasados){
-                     System.err.println("Error: Cantidad de parametros incorrecta.");
-                     yynerrs++;
-                }
+                                                                                                                                    /* Copia de Salida (copia-resultado)*/
+                                                                                                                                    for (Operando[] par: lista_args){
+                                                                                                                                        if (par[1] == null) continue;
+                                                                                                                                        Operando opReal = par[0];
+                                                                                                                                        Operando opFormal = new OperandoPuntero(tablaSimbolo.get(par[1].toString() + ":" + ambitoFuncion));
+                                                                                                                                        EntradaTablaSimbolos entradaF = tablaSimbolo.get(par[1].toString() + ":" + ambitoFuncion);
 
-                /* Generar el CALL*/
-                StringJoiner sj = new StringJoiner("-");
-                for (Operando[] par : lista_args) {
-                    if (par[1] != null) sj.add(par[1].toString());
-                }
+                                                                                                                                        if (entradaF != null && Objects.equals(entradaF.getTipoParametro(), "copia-resultado")) {
+                                                                                                                                            String amb = manejadorAmbitos.ambitoMasCercano(opReal.toString());
+                                                                                                                                            EntradaTablaSimbolos entradaR = tablaSimbolo.get(opReal.toString() + ":" + amb);
+                                                                                                                                            if (entradaR != null && Objects.equals(entradaR.getUso(), "variable")) {
+                                                                                                                                                manejadorTerceto.nuevo(":=", opReal, opFormal);
+                                                                                                                                            }else{
+                                                                                                                                                System.err.println("Error sintactico : El parametro real debe ser una variable no una constante ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                                                                                                                                            }
 
-                OperandoTerceto id_llamada = new OperandoTerceto(manejadorTerceto.nuevo("CALL", op1, new OperandoString(sj.toString())));
-                System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Llamada a funcion detectada.");
-                yyval.obj = id_llamada;
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                }
 
-                /* Copia de Salida (Copia-Resultado)*/
-                for (Operando[] par: lista_args){
-                    if (par[1] == null) continue;
-                    Operando opReal = par[0];
-                    Operando opFormal = new OperandoPuntero(tablaSimbolo.get(par[1].toString() + ":" + ambitoFuncion));
-                    EntradaTablaSimbolos entradaF = tablaSimbolo.get(par[1].toString() + ":" + ambitoFuncion);
+                                                                                                                                /* llamada a lambda*/
+                                                                                                                                /* Verificamos que sea un parametro de tipo "lambda"*/
+                                                                                                                                else if (entradaFuncion != null && Objects.equals(entradaFuncion.getTipoParametro(), "lambda")){
 
-                    if (entradaF != null && Objects.equals(entradaF.getTipoParametro(), "copia-resultado")) {
-                        String amb = manejadorAmbitos.ambitoMasCercano(opReal.toString());
-                        EntradaTablaSimbolos entradaR = tablaSimbolo.get(opReal.toString() + ":" + amb);
-                        if (entradaR != null && Objects.equals(entradaR.getUso(), "variable")) {
-                            manejadorTerceto.nuevo(":=", opReal, opFormal);
-                        }else{
-                            System.err.println("Error sintactico : El parametro real debe ser una variable no una constante ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
-                        }
-                    }
-                }
-            }
+                                                                                                                                    /* Nos fijamos que no tenga la flecha*/
+                                                                                                                                    Operando[] primerArgumento = lista_args.get(0);
+                                                                                                                                    if (primerArgumento[1] != null) {
+                                                                                                                                        System.err.println("Error sintactico : Las lambdas se invocan posicionalmente, sin flecha (->)  ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                        yynerrs++;
+                                                                                                                                    } else {
+                                                                                                                                        Operando op1 = new OperandoPuntero(entradaFuncion);
+                                                                                                                                        Operando argumentoReal = primerArgumento[0];
 
-            /* --- CASO 2: VARIABLE TIPO LAMBDA ( X(Y) ) ---*/
-            /* Verificamos que sea un parametro y que su tipo sea "lambda"*/
-            else if (entradaFuncion != null && Objects.equals(entradaFuncion.getTipoParametro(), "lambda")){
-
-                /* Validamos que NO se use flecha en lambdas (simplificación común)*/
-                Operando[] primerArgumento = lista_args.get(0);
-                if (primerArgumento[1] != null) {
-                    System.err.println("Error: Las lambdas se invocan posicionalmente, sin flecha '->'.");
-                    yynerrs++;
-                } else {
-                    Operando op1 = new OperandoPuntero(entradaFuncion);
-                    Operando argumentoReal = primerArgumento[0];
-
-                    /* CALL especial para lambda*/
-                    OperandoTerceto id_llamada = new OperandoTerceto(manejadorTerceto.nuevo("CALL_lambda", op1, argumentoReal));
-                    System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Invocacion de variable lambda detectada.");
-                    yyval.obj = id_llamada;
-                }
-            } else {
-                System.err.println("Error: " + lexemaFuncion + " no es una funcion ni una variable lambda invocable.");
-                yynerrs++;
-            }
-        }
-    }
+                                                                                                                                        /* CALL especial para lambda*/
+                                                                                                                                        OperandoTerceto id_llamada = new OperandoTerceto(manejadorTerceto.nuevo("CALL_lambda", op1, argumentoReal));
+                                                                                                                                        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Invocacion de variable lambda detectada.");
+                                                                                                                                        yyval.obj = id_llamada;
+                                                                                                                                    }
+                                                                                                                                } else {
+                                                                                                                                    System.err.println("Error semantico : " + lexemaFuncion + " no es una funcion ni una variable lambda invocable  ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                    yynerrs++;
+                                                                                                                                }
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 114:
-//#line 999 ".\Gramitica.y"
+//#line 954 ".\Gramitica.y"
 {
-                                                                          /* $1.obj ahora es Operando[] {real, formal} se agrega a una lista de arreglos*/
-                                                                          Operando[] par = (Operando[]) val_peek(0).obj;
-                                                                          List<Operando[]> lista = new ArrayList<>();
-                                                                          lista.add(par);
-                                                                          yyval.obj = lista;
-
-    }
+                                                                                                                          /* $1.obj ahora es Operando[] {real, formal} se agrega a una lista de arreglos*/
+                                                                                                                          Operando[] par = (Operando[]) val_peek(0).obj;
+                                                                                                                          List<Operando[]> lista = new ArrayList<>();
+                                                                                                                          lista.add(par);
+                                                                                                                          yyval.obj = lista;
+                                                                                                                        }
 break;
 case 115:
-//#line 1007 ".\Gramitica.y"
+//#line 962 ".\Gramitica.y"
 {
-                                                                        /* Se lee la lista que se trae de lista_argumentos y se agrega el par que viene de argumento*/
-                                                                        List<Operando[]> lista = (List<Operando[]>) val_peek(2).obj;
-                                                                        Operando[] par = (Operando[]) val_peek(0).obj;
-                                                                        lista.add(par);
-                                                                        yyval.obj = lista;
-
-
-    }
+                                                                                                                            /* Se lee la lista que se trae de lista_argumentos y se agrega el par que viene de argumento*/
+                                                                                                                            List<Operando[]> lista = (List<Operando[]>) val_peek(2).obj;
+                                                                                                                            Operando[] par = (Operando[]) val_peek(0).obj;
+                                                                                                                            lista.add(par);
+                                                                                                                            yyval.obj = lista;
+                                                                                                                        }
 break;
 case 116:
-//#line 1019 ".\Gramitica.y"
+//#line 972 ".\Gramitica.y"
 {
-                                                                        /*Aca hay que chequear que el identificador pertenezca al ambito de la funcion y este en la tabla de simbolos*/
-                                                                        /*Ademas de chequear que si la expresion contiene variables, que estas esten en el rango de la llamada de la funcion*/
-                                                                        /*Como no le puedo hacer llegar el ambito de la funcion que se esta llamando, se lo paso a la llamada y que lo verifique ella*/
-                                                                        /*Del chequeo de lo que ponga del lado izquierdo de la flecha se encarga la regla de expresion*/
+                                                                                                                            /*Aca hay que chequear que el identificador pertenezca al ambito de la funcion y este en la tabla de simbolos*/
+                                                                                                                            /*Ademas de chequear que si la expresion contiene variables, que estas esten en el rango de la llamada de la funcion*/
+                                                                                                                            /*Como no le puedo hacer llegar el ambito de la funcion que se esta llamando, se lo paso a la llamada y que lo verifique ella*/
+                                                                                                                            /*Del chequeo de lo que ponga del lado izquierdo de la flecha se encarga la regla de expresion*/
 
-                                                                        EntradaTablaSimbolos paramFormal = (EntradaTablaSimbolos) val_peek(0).obj;
-                                                                        OperandoPuntero operandoFormal = new OperandoPuntero(paramFormal);
+                                                                                                                            EntradaTablaSimbolos paramFormal = (EntradaTablaSimbolos) val_peek(0).obj;
+                                                                                                                            OperandoPuntero operandoFormal = new OperandoPuntero(paramFormal);
 
-                                                                        /*Chequeamos que la expresion no sea un float*/
-                                                                        Operando operandoReal = (Operando) val_peek(2).obj;
-                                                                        if (operandoReal != null && operandoReal.getTipo().equals("float")){
-                                                                            System.err.println("Error sintactico : El tipo del parametro real no puede ser float ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
-                                                                        }
-                                                                        yyval.obj = new Operando[]{operandoReal,operandoFormal};
-                                                                        }
+                                                                                                                            /*Chequeamos que la expresion no sea un float*/
+                                                                                                                            Operando operandoReal = (Operando) val_peek(2).obj;
+                                                                                                                            if (operandoReal != null && operandoReal.getTipo().equals("float")){
+                                                                                                                                System.err.println("Error sintactico : El tipo del parametro real no puede ser float ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                                                                                                                            }
+                                                                                                                            yyval.obj = new Operando[]{operandoReal,operandoFormal};
+                                                                                                                        }
 break;
 case 117:
-//#line 1035 ".\Gramitica.y"
+//#line 989 ".\Gramitica.y"
 {
-                                                                            /*Aca, por si estas llamando una lambda, todavia no lo tomamos como error, lo pasamos a la regla de arriba y que ella (teniendo el identificador) se fije si era una lambda o no.*/
+                                                                                                                            /*Aca, por si estas llamando una lambda, todavia no lo tomamos como error, lo pasamos a la regla de arriba y que ella (teniendo el identificador) se fije si era una lambda o no.*/
+                                                                                                                            /*Chequeamos que la expresion no sea un float*/
+                                                                                                                            Operando expresion = (Operando) val_peek(0).obj;
 
-                                                                            /*Chequeamos que la expresion no sea un float*/
-                                                                            Operando expresion = (Operando) val_peek(0).obj;
-
-                                                                            if (expresion != null && Objects.equals(expresion.getTipo(), "float")){
-                                                                                System.err.println("Error sintactico : El tipo del parametro real no puede ser float ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
-                                                                            }else{
-                                                                                yyval.obj = new Operando[] {expresion,null};
-                                                                            }
-                                                                        }
+                                                                                                                            if (expresion != null && Objects.equals(expresion.getTipo(), "float")){
+                                                                                                                                System.err.println("Error sintactico : El tipo del parametro real no puede ser float ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;
+                                                                                                                            }else{
+                                                                                                                                yyval.obj = new Operando[] {expresion,null};
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 119:
-//#line 1050 ".\Gramitica.y"
-{ System.err.println("Error sintactico : Falta el parametro formal( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
+//#line 1003 ".\Gramitica.y"
+{ System.err.println("Error sintactico : Falta el parametro formal ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
 break;
 case 120:
-//#line 1053 ".\Gramitica.y"
+//#line 1007 ".\Gramitica.y"
 {
-                                                                            if (val_peek(1).obj != null){
-                                                                                Operando op1 = (Operando) val_peek(1).obj;
-                                                                                op1.setTipo("int");
+                                                                                                                            if (val_peek(1).obj != null){
+                                                                                                                                Operando op1 = (Operando) val_peek(1).obj;
+                                                                                                                                op1.setTipo("int");
 
-                                                                                OperandoTerceto op_truncado = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("trunc",op1,null));
-                                                                                yyval.obj = op_truncado;
-                                                                                System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia TRUNC de expresión detectada");
-                                                                            }else{
-                                                                                System.err.println("Error: Estas queriendo truncar una variable o una expresion que contiene una variable que no existe o no esta definida en ese entorno ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                                yynerrs++;
-                                                                            }
-                                                                        }
+                                                                                                                                OperandoTerceto op_truncado = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo("trunc",op1,null));
+                                                                                                                                yyval.obj = op_truncado;
+                                                                                                                                System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Sentencia TRUNC de expresión detectada");
+                                                                                                                            }else{
+                                                                                                                                System.err.println("Error semantico : Estas queriendo truncar una variable o una expresion que contiene una variable que no existe o no esta definida en ese entorno ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                yynerrs++;
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 121:
-//#line 1068 ".\Gramitica.y"
+//#line 1020 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el ')' en la sentencia trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 122:
-//#line 1069 ".\Gramitica.y"
+//#line 1021 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta la expresion dentro de trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 123:
-//#line 1070 ".\Gramitica.y"
+//#line 1022 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el '(' en la sentencia trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++;}
 break;
 case 124:
-//#line 1071 ".\Gramitica.y"
+//#line 1023 ".\Gramitica.y"
 { System.err.println("Error sintactico : Expresion invalida dentro de trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 126:
-//#line 1076 ".\Gramitica.y"
+//#line 1027 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta '(' y ')' en la sentencia trunc( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 127:
-//#line 1081 ".\Gramitica.y"
+//#line 1032 ".\Gramitica.y"
 {
-                                                                        System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Expresion Lambda detectada");
-                                                                        ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
+                                                                                                                            System.out.println("Línea " + AnalizadorLexico.getcontador_lineas().get() + ": Expresion Lambda detectada");
+                                                                                                                            ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
 
-                                                                        /* Generar el salto para que el flujo principal no entre a la lambda*/
-                                                                        ManejadorTerceto.getInstance().nuevo("lambda-"+manejadorAmbitos.getCant_lambdas()+"_END", null, null);
+                                                                                                                            /* Generar el salto para que el flujo principal no entre a la lambda*/
+                                                                                                                            ManejadorTerceto.getInstance().nuevo("lambda-"+manejadorAmbitos.getCant_lambdas()+"_END", null, null);
 
-                                                                        /* Propagar la dirección de la lambda hacia arriba*/
-                                                                        /* $1 es lo que devolvió inicio_lambda*/
-                                                                        yyval = val_peek(1);
-    }
+                                                                                                                            /* Propagar la dirección de la lambda hacia arriba*/
+                                                                                                                            /* $1 es lo que devolvió inicio_lambda*/
+                                                                                                                            yyval = val_peek(1);
+                                                                                                                        }
 break;
 case 128:
-//#line 1095 ".\Gramitica.y"
+//#line 1046 ".\Gramitica.y"
 {
-                                                                     EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) val_peek(2).obj;
-                                                                     ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
-                                                                     zona_funcion++;
-                                                                     /* 1. Gestión de Ámbitos*/
-                                                                     manejadorAmbitos.aumentarLambdas();
-                                                                     String nombreLambda = "lambda-" + manejadorAmbitos.getCant_lambdas();
-                                                                     String ambitoActual = manejadorAmbitos.getAmbitoActual();
-                                                                     manejadorAmbitos.nuevoAmbito(ambitoActual + ":" + nombreLambda);
+                                                                                                                             EntradaTablaSimbolos entrada = (EntradaTablaSimbolos) val_peek(2).obj;
+                                                                                                                             ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
+                                                                                                                             zona_funcion++;
+                                                                                                                             /* 1. Gestión de Ámbitos*/
+                                                                                                                             manejadorAmbitos.aumentarLambdas();
+                                                                                                                             String nombreLambda = "lambda-" + manejadorAmbitos.getCant_lambdas();
+                                                                                                                             String ambitoActual = manejadorAmbitos.getAmbitoActual();
+                                                                                                                             manejadorAmbitos.nuevoAmbito(ambitoActual + ":" + nombreLambda);
 
-                                                                     /* 2. Gestión del Parámetro*/
-                                                                     entrada.setTipo("int");
-                                                                     entrada.setUso("parametro");
-                                                                     entrada.setTipoParametro("lambda");
-                                                                     entrada.setAmbito(manejadorAmbitos.getAmbitoActual());
-                                                                     TablaSimbolo.getInstance().agregarSimbolo(entrada.getLexema() + ":" + manejadorAmbitos.getAmbitoActual(), entrada);
+                                                                                                                             /* 2. Gestión del Parámetro*/
+                                                                                                                             entrada.setTipo("int");
+                                                                                                                             entrada.setUso("parametro");
+                                                                                                                             entrada.setTipoParametro("lambda");
+                                                                                                                             entrada.setAmbito(manejadorAmbitos.getAmbitoActual());
+                                                                                                                             TablaSimbolo.getInstance().agregarSimbolo(entrada.getLexema() + ":" + manejadorAmbitos.getAmbitoActual(), entrada);
 
-                                                                     /* 3. Generación del Terceto de Inicio*/
-                                                                     /* Creamos el terceto que marca el inicio de la función*/
-                                                                     int indiceInicio = ManejadorTerceto.getInstance().nuevo(nombreLambda, null, null);
-                                                                     Operando opParametro = new OperandoPuntero(entrada);
-                                                                     ManejadorTerceto.getInstance().nuevo("req_param", opParametro, null);
-                                                                     /* CRÍTICO: Devolvemos una referencia a ESTE terceto, no al parámetro.*/
-                                                                     /* Esto es lo que se guardará en la variable 'A' o se pasará como argumento.*/
-                                                                     yyval.obj = new OperandoTerceto(indiceInicio);
-    }
+                                                                                                                             /* 3. Generación del Terceto de Inicio*/
+                                                                                                                             /* Creamos el terceto que marca el inicio de la función*/
+                                                                                                                             int indiceInicio = ManejadorTerceto.getInstance().nuevo(nombreLambda, null, null);
+                                                                                                                             Operando opParametro = new OperandoPuntero(entrada);
+                                                                                                                             ManejadorTerceto.getInstance().nuevo("req_param", opParametro, null);
+                                                                                                                             /* CRÍTICO: Devolvemos una referencia a ESTE terceto, no al parámetro.*/
+                                                                                                                             /* Esto es lo que se guardará en la variable 'A' o se pasará como argumento.*/
+                                                                                                                             yyval.obj = new OperandoTerceto(indiceInicio);
+                                                                                                                        }
 break;
 case 129:
-//#line 1123 ".\Gramitica.y"
+//#line 1075 ".\Gramitica.y"
 {
-                                                                             ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
-                                                                             String ambitoActual = manejadorAmbitos.getAmbitoActual();
-                                                                             manejadorAmbitos.cerrarAmbito();
-                                                                             zona_funcion--;
-                                                                             /* --- VALIDACIÓN FINAL ---*/
-                                                                             boolean retornoGarantizado = (val_peek(1).obj instanceof Boolean) ? (Boolean)val_peek(1).obj : false;
+                                                                                                                             ManejadorAmbitos manejadorAmbitos = ManejadorAmbitos.getInstance();
+                                                                                                                             String ambitoActual = manejadorAmbitos.getAmbitoActual();
+                                                                                                                             manejadorAmbitos.cerrarAmbito();
+                                                                                                                             zona_funcion--;
+                                                                                                                             /* --- VALIDACIÓN FINAL ---*/
+                                                                                                                             boolean retornoGarantizado = (val_peek(1).obj instanceof Boolean) ? (Boolean)val_peek(1).obj : false;
 
-                                                                             if (!retornoGarantizado) {
-                                                                                System.err.println("Error Semántico: La función lambda '" + ambitoActual + "' tiene caminos que no retornan valor (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                                yynerrs++;
-                                                                             }
-    }
+                                                                                                                             if (!retornoGarantizado) {
+                                                                                                                                System.err.println("Error semantico: La función lambda '" + ambitoActual + "' tiene caminos que no retornan valor (Linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                yynerrs++;
+                                                                                                                             }
+                                                                                                                        }
 break;
 case 130:
-//#line 1140 ".\Gramitica.y"
+//#line 1092 ".\Gramitica.y"
 {
-                                                                        Operando op1 = (Operando) val_peek(2).obj;
-                                                                        Operando op2 = (Operando) val_peek(0).obj;
-                                                                        yyval.obj = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo(val_peek(1).sval, op1, op2));
-     }
+                                                                                                                            Operando op1 = (Operando) val_peek(2).obj;
+                                                                                                                            Operando op2 = (Operando) val_peek(0).obj;
+                                                                                                                            yyval.obj = new OperandoTerceto(ManejadorTerceto.getInstance().nuevo(val_peek(1).sval, op1, op2));
+                                                                                                                        }
 break;
 case 132:
-//#line 1148 ".\Gramitica.y"
+//#line 1100 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta una expresion en la condicion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 133:
-//#line 1149 ".\Gramitica.y"
+//#line 1101 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el comparador en la condicion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 134:
-//#line 1150 ".\Gramitica.y"
+//#line 1102 ".\Gramitica.y"
 { System.err.println("Error sintactico : Falta el comparador en la condicion ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 141:
-//#line 1164 ".\Gramitica.y"
+//#line 1114 ".\Gramitica.y"
 { yyval.obj = (val_peek(1).obj instanceof Boolean) ? val_peek(1).obj : false; }
 break;
 case 142:
-//#line 1165 ".\Gramitica.y"
+//#line 1115 ".\Gramitica.y"
 { yyval.obj = (val_peek(1).obj instanceof Boolean) ? val_peek(1).obj : false; }
 break;
 case 143:
-//#line 1166 ".\Gramitica.y"
+//#line 1116 ".\Gramitica.y"
 { yyval.obj = false; }
 break;
 case 144:
-//#line 1171 ".\Gramitica.y"
+//#line 1120 ".\Gramitica.y"
 {
-        boolean ant = (val_peek(2).obj instanceof Boolean) ? (Boolean)val_peek(2).obj : false;
-        boolean act = (val_peek(1).obj instanceof Boolean) ? (Boolean)val_peek(1).obj : false;
-        yyval.obj = ant || act;
-    }
+                                                                                                                            boolean ant = (val_peek(2).obj instanceof Boolean) ? (Boolean)val_peek(2).obj : false;
+                                                                                                                            boolean act = (val_peek(1).obj instanceof Boolean) ? (Boolean)val_peek(1).obj : false;
+                                                                                                                            yyval.obj = ant || act;
+                                                                                                                        }
 break;
 case 145:
-//#line 1177 ".\Gramitica.y"
-{
-        yyval.obj = (val_peek(1).obj instanceof Boolean) ? val_peek(1).obj : false;
-    }
+//#line 1125 ".\Gramitica.y"
+{ yyval.obj = (val_peek(1).obj instanceof Boolean) ? val_peek(1).obj : false;}
 break;
 case 146:
-//#line 1181 ".\Gramitica.y"
+//#line 1126 ".\Gramitica.y"
 {
-        /* ... manejo de error ...*/
-        yyval.obj = false;
-    }
+                                                                                                                            yyval.obj = false;
+                                                                                                                            System.err.println("Error sintactico : Falta el ; ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                            yynerrs++;
+                                                                                                                        }
 break;
 case 147:
-//#line 1187 ".\Gramitica.y"
-{ System.err.println("Error sintactico : Falta el contenido del bloque( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+//#line 1133 ".\Gramitica.y"
+{ System.err.println("Error sintactico : Falta el contenido del bloque ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 148:
-//#line 1188 ".\Gramitica.y"
-{ System.err.println("Error sintactico : Hay una declaracion en el contenido del bloque( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
+//#line 1134 ".\Gramitica.y"
+{ System.err.println("Error sintactico : Hay una declaracion en el contenido del bloque ( linea " + AnalizadorLexico.getcontador_lineas().get() + ")"); yynerrs++; }
 break;
 case 149:
-//#line 1193 ".\Gramitica.y"
+//#line 1139 ".\Gramitica.y"
 {
-                                                                            TablaSimbolo ts = TablaSimbolo.getInstance();
+                                                                                                                            TablaSimbolo ts = TablaSimbolo.getInstance();
 
-                                                                            /* Obtenemos la constante positiva (la reconoció el analizador léxico)*/
-                                                                            EntradaTablaSimbolos entradaPos = (EntradaTablaSimbolos) val_peek(0).obj;
-                                                                            String lexemaPos = entradaPos.getLexema().toString();
+                                                                                                                            /* Obtenemos la constante positiva (la reconoció el analizador léxico)*/
+                                                                                                                            EntradaTablaSimbolos entradaPos = (EntradaTablaSimbolos) val_peek(0).obj;
+                                                                                                                            String lexemaPos = entradaPos.getLexema().toString();
 
-                                                                            if (!UtilidadesConstantes.validarPositivo(lexemaPos)){
-                                                                                System.err.println("Error semantico: constante positiva " + lexemaPos + " fuera de rango (linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
-                                                                                entradaPos.setLexema(32767);
-                                                                                Operando resultado_error = new OperandoPuntero(entradaPos);
-                                                                                yyval = new ParserVal(resultado_error);
-                                                                            }else{
-                                                                                Operando resultado = new OperandoPuntero(entradaPos);
-                                                                                yyval = new ParserVal(resultado);
-                                                                            }
-    }
+                                                                                                                            if (!UtilidadesConstantes.validarPositivo(lexemaPos)){
+                                                                                                                                System.err.println("Error semantico: constante positiva " + lexemaPos + " fuera de rango (linea " + AnalizadorLexico.getcontador_lineas().get() + ")");
+                                                                                                                                entradaPos.setLexema(32767);
+                                                                                                                                Operando resultado_error = new OperandoPuntero(entradaPos);
+                                                                                                                                yyval = new ParserVal(resultado_error);
+                                                                                                                            }else{
+                                                                                                                                Operando resultado = new OperandoPuntero(entradaPos);
+                                                                                                                                yyval = new ParserVal(resultado);
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 150:
-//#line 1211 ".\Gramitica.y"
+//#line 1157 ".\Gramitica.y"
 {
-                                                                        TablaSimbolo ts = TablaSimbolo.getInstance();
+                                                                                                                            TablaSimbolo ts = TablaSimbolo.getInstance();
 
-                                                                        /* Obtenemos la constante positiva (la reconoció el analizador léxico)*/
-                                                                        EntradaTablaSimbolos entradaPos = (EntradaTablaSimbolos) val_peek(0).obj;
-                                                                        String lexemaPos = entradaPos.getLexema().toString();
-                                                                        String tipo = entradaPos.getTipo();
+                                                                                                                            /* Obtenemos la constante positiva (la reconoció el analizador léxico)*/
+                                                                                                                            EntradaTablaSimbolos entradaPos = (EntradaTablaSimbolos) val_peek(0).obj;
+                                                                                                                            String lexemaPos = entradaPos.getLexema().toString();
+                                                                                                                            String tipo = entradaPos.getTipo();
 
-                                                                        /* Validamos rango solo para negativos*/
-                                                                        if (!UtilidadesConstantes.validarNegativo(lexemaPos)) {
-                                                                            System.err.println(
-                                                                            "Error semántico: constante negativa -" + lexemaPos +
-                                                                            " fuera de rango (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"
-                                                                            );
-                                                                        }else{
-                                                                            String lexemaNeg = "-" + lexemaPos;
+                                                                                                                            /* Validamos rango solo para negativos*/
+                                                                                                                            if (!UtilidadesConstantes.validarNegativo(lexemaPos)) {
+                                                                                                                                System.err.println(
+                                                                                                                                "Error semántico: constante negativa -" + lexemaPos +
+                                                                                                                                " fuera de rango (línea " + AnalizadorLexico.getcontador_lineas().get() + ")"
+                                                                                                                                );
+                                                                                                                                yynerrs++;
+                                                                                                                            }else{
+                                                                                                                                String lexemaNeg = "-" + lexemaPos;
 
-                                                                            /* Evitamos duplicados en la tabla*/
-                                                                            if (!ts.contiene(lexemaNeg)){
-                                                                                EntradaTablaSimbolos entradaNeg = new EntradaTablaSimbolos(
-                                                                                    tipo,                      /* mismo tipo (int o float)*/
-                                                                                    lexemaNeg,                 /* valor con el signo*/
-                                                                                    "constante",               /* uso*/
-                                                                                    AnalizadorLexico.getcontador_lineas().get(), /* línea actual*/
-                                                                                    null
-                                                                                );
-                                                                                ts.agregarSimbolo(lexemaNeg, entradaNeg);
-                                                                            }
-                                                                            OperandoPuntero resultado = new OperandoPuntero(ts.get(lexemaNeg));
-                                                                            yyval.obj = resultado;
-                                                                        }
-    }
+                                                                                                                                /* Evitamos duplicados en la tabla*/
+                                                                                                                                if (!ts.contiene(lexemaNeg)){
+                                                                                                                                    EntradaTablaSimbolos entradaNeg = new EntradaTablaSimbolos(
+                                                                                                                                        tipo,                      /* mismo tipo (int o float)*/
+                                                                                                                                        lexemaNeg,                 /* valor con el signo*/
+                                                                                                                                        "constante",               /* uso*/
+                                                                                                                                        AnalizadorLexico.getcontador_lineas().get(), /* línea actual*/
+                                                                                                                                        null
+                                                                                                                                    );
+                                                                                                                                    ts.agregarSimbolo(lexemaNeg, entradaNeg);
+                                                                                                                                }
+                                                                                                                                OperandoPuntero resultado = new OperandoPuntero(ts.get(lexemaNeg));
+                                                                                                                                yyval.obj = resultado;
+                                                                                                                            }
+                                                                                                                        }
 break;
 case 151:
-//#line 1245 ".\Gramitica.y"
-{ EntradaTablaSimbolos s = (EntradaTablaSimbolos) val_peek(0).obj;
-                                                                              s.setTipo("int");
-                                                                              }
+//#line 1193 ".\Gramitica.y"
+{
+                                                                                                                            EntradaTablaSimbolos s = (EntradaTablaSimbolos) val_peek(0).obj;
+                                                                                                                            s.setTipo("int");
+                                                                                                                        }
 break;
 case 152:
-//#line 1248 ".\Gramitica.y"
-{ EntradaTablaSimbolos s = (EntradaTablaSimbolos) val_peek(0).obj;
-                                                                              s.setTipo("float");
-                                                                              }
+//#line 1198 ".\Gramitica.y"
+{
+                                                                                                                            EntradaTablaSimbolos s = (EntradaTablaSimbolos) val_peek(0).obj;
+                                                                                                                            s.setTipo("float");
+                                                                                                                        }
 break;
-//#line 2125 "Parser.java"
+//#line 2107 "Parser.java"
 //########## END OF USER-SUPPLIED ACTIONS ##########
     }//switch
     //#### Now let's reduce... ####
@@ -2235,6 +2221,9 @@ break;
       val_push(yyval);         //for next action
       }
     }//main loop
+  if (yynerrs != 0){
+    return 1;
+  }
   return 0;//yyaccept!!
 }
 //## end of method parse() ######################################

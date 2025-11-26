@@ -3,10 +3,14 @@ PROGRAMA{
     int B, C, D;
     B, C, D = 10I, -10I;
     A := 10I;
+    D := 3I;
+    C := trunc(10.3 + 5.1 - 10I) + 10I;
     B := C * 10I - D;
-    C := trunc(10.3 + 5.2 - 10I) + 10I;
+    print(B);
+    D := D + A;
+    print(D);
+
     print(C);
-    B, C, D = 10I, -10I;
     if ( A >= B){
         B := A;
     }else{
@@ -16,7 +20,10 @@ PROGRAMA{
         print(C);
     };
     int FUNCION(int X, cr int Y, lambda W){
+        print(A);
+        print(X);
+        print(W(X));
         return(W(X));
     };
-    D := FUNCION(A->X, B->Y, (int H){if ( A > B ){ print(H); return(A); }endif; return(H); } -> W);
+    D := FUNCION(A->X, B->Y, (int H){if ( A >= B ){ print(H); return(A); }endif; return(H); } -> W);
 }

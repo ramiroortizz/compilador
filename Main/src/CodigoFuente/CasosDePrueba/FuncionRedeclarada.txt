@@ -9,4 +9,3 @@ PROGRAMA{
         return(A);
     };
 }
-VER

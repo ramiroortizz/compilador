@@ -17,7 +17,7 @@ public class Compilador {
     // Rutas de recursos dentro del JAR
     private final String recurso_CSV_matriz_estados = "/CSVs/transicion.csv";
     private final String recurso_CSV_matriz_accion_semantica = "/CSVs/accionesSemanticas.csv";
-    private String recurso_codigo_fuente = "Main/src/CodigoFuente/CodigoFuente.txt";
+    private String recurso_codigo_fuente = "/CodigoFuente/CodigoFuente.txt";
 
     public Compilador(String ruta_codigo_fuente){
         //Se crea la tabla de simbolos

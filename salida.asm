@@ -14,35 +14,32 @@ _titulo_error DB "Error de Ejecucion (Grupo 4)", 0
 _err_div_cero DB "Error: Division por cero", 0
 _err_recursion DB "Error: Recursion detectada en funcion", 0
 _err_conv_loss DB "Error: Perdida de informacion (Overflow) en conversion Float->Int", 0
-_max_int_float REAL4 2147483647.0
-_min_int_float REAL4 -2147483648.0
+_max_int_float REAL4 32767.0
+_min_int_float REAL4 -32768.0
 _titulo_ventana DB "Salida del Programa", 0
 _buffer_conversion DB 64 DUP(0)
 _formato_print_int DB "%d", 0
 _formato_print_float DB "%f", 0
 _formato_print_str DB "%s", 0
-_print_msg_21 DB "&ESTOY ADENTRO DE LA LAMBDA PAPURRO&", 0
 
 ; --- Variables de Usuario ---
-_21473848362007_4 DD 2.1473849E13
-_CLAUDIA_GLOBAL_CARLOS DD ?
-_P_GLOBAL_lambda_1 DD ?
+_H_GLOBAL_lambda_1 DD ?
 _B_GLOBAL DD ?
-_X_GLOBAL DD ?
-_2_78 DD 2.78
+_D_GLOBAL DD ?
+__10 DD -10
+_Y_GLOBAL_FUNCION DD ?
 _A_GLOBAL DD ?
-_J_GLOBAL_FUNCIONLAMBDA DD ?
 _C_GLOBAL DD ?
-_5 DD 5
-_T_GLOBAL_FUNCIONLAMBDA DD ?
-_F_GLOBAL_FUNCIONLAMBDA DD ?
-_60 DD 60
-_40 DD 40
+_W_GLOBAL_FUNCION DD ?
+_3 DD 3
+_10_3 REAL4 10.3
+_5_1 REAL4 5.1
+_20 DD 20
+_X_GLOBAL_FUNCION DD ?
 _10 DD 10
 
 ; --- Flags de Recursion ---
-_flag_rec__CARLOS_GLOBAL DD 0
-_flag_rec__FUNCIONLAMBDA_GLOBAL DD 0
+_flag_rec__FUNCION_GLOBAL DD 0
 _flag_rec__lambda_1 DD 0
 _flag_rec__req_param DD 0
 
@@ -80,6 +77,25 @@ _flag_rec__req_param DD 0
 @aux31 DD ?
 @aux32 DD ?
 @aux33 DD ?
+@aux34 DD ?
+@aux35 DD ?
+@aux36 DD ?
+@aux37 DD ?
+@aux38 DD ?
+@aux39 DD ?
+@aux40 DD ?
+@aux41 DD ?
+@aux42 DD ?
+@aux43 DD ?
+@aux44 DD ?
+@aux45 DD ?
+@aux46 DD ?
+@aux47 DD ?
+@aux48 DD ?
+@aux49 DD ?
+@aux50 DD ?
+@aux51 DD ?
+@aux52 DD ?
 
 .CODE
 ErrorDivCero:
@@ -96,14 +112,52 @@ invoke ExitProcess, 1
 
 start:
 Label1:
-; Terceto 1: :=
+; Terceto 1: =
 MOV EAX, _10
 MOV _B_GLOBAL, EAX
 MOV @aux1, EAX
 
 Label2:
-; Terceto 2: trunc
-FLD _21473848362007_4
+; Terceto 2: =
+MOV EAX, __10
+MOV _C_GLOBAL, EAX
+MOV @aux2, EAX
+
+Label3:
+; Terceto 3: =
+MOV EAX, 0
+MOV _D_GLOBAL, EAX
+MOV @aux3, EAX
+
+Label4:
+; Terceto 4: :=
+MOV EAX, _10
+MOV _A_GLOBAL, EAX
+MOV @aux4, EAX
+
+Label5:
+; Terceto 5: :=
+MOV EAX, _3
+MOV _D_GLOBAL, EAX
+MOV @aux5, EAX
+
+Label6:
+; Terceto 6: +
+FLD _10_3
+FLD _5_1
+FADD
+FSTP @aux6
+
+Label7:
+; Terceto 7: -
+FLD @aux6
+FILD _10
+FSUB
+FSTP @aux7
+
+Label8:
+; Terceto 8: trunc
+FLD @aux7
 FCOM _max_int_float
 FSTSW AX
 SAHF
@@ -112,196 +166,279 @@ FCOM _min_int_float
 FSTSW AX
 SAHF
 JB ErrorConvLoss
-FISTP @aux2
-
-Label3:
-; Terceto 3: :=
-MOV EAX, @aux2
-MOV _C_GLOBAL, EAX
-MOV @aux3, EAX
-
-Label4:
-; Terceto 4: CARLOS
-JMP SkipFunc4
-_CARLOS_GLOBAL PROC
-CMP _flag_rec__CARLOS_GLOBAL, 1
-JE ErrorRecursion
-MOV _flag_rec__CARLOS_GLOBAL, 1
-
-Label5:
-; Terceto 5: return
-MOV _flag_rec__CARLOS_GLOBAL, 0
-MOV EAX, _CLAUDIA_GLOBAL_CARLOS
-RET
-
-Label6:
-; Terceto 6: CARLOS_END
-RET
-_CARLOS_GLOBAL ENDP
-SkipFunc4:
-
-Label7:
-; Terceto 7: :=
-MOV EAX, _B_GLOBAL
-MOV _CLAUDIA_GLOBAL_CARLOS, EAX
-MOV @aux7, EAX
-
-Label8:
-; Terceto 8: CALL
-CALL _CARLOS_GLOBAL
-MOV @aux8, EAX
+FISTP @aux8
 
 Label9:
-; Terceto 9: :=
+; Terceto 9: +
 MOV EAX, @aux8
-MOV _A_GLOBAL, EAX
+ADD EAX, _10
 MOV @aux9, EAX
 
 Label10:
-; Terceto 10: FUNCIONLAMBDA
-JMP SkipFunc10
-_FUNCIONLAMBDA_GLOBAL PROC
-CMP _flag_rec__FUNCIONLAMBDA_GLOBAL, 1
-JE ErrorRecursion
-MOV _flag_rec__FUNCIONLAMBDA_GLOBAL, 1
+; Terceto 10: :=
+MOV EAX, @aux9
+MOV _C_GLOBAL, EAX
+MOV @aux10, EAX
 
 Label11:
-; Terceto 11: :=
-MOV EAX, _5
-MOV _J_GLOBAL_FUNCIONLAMBDA, EAX
+; Terceto 11: *
+MOV EAX, _C_GLOBAL
+IMUL EAX, _10
 MOV @aux11, EAX
 
 Label12:
-; Terceto 12: CALL_lambda
-MOV EAX, _J_GLOBAL_FUNCIONLAMBDA
-CALL _T_GLOBAL_FUNCIONLAMBDA
+; Terceto 12: -
+MOV EAX, @aux11
+SUB EAX, _D_GLOBAL
 MOV @aux12, EAX
 
 Label13:
-; Terceto 13: print
-invoke crt_sprintf, addr _buffer_conversion, addr _formato_print_int, @aux12
-invoke MessageBox, NULL, addr _buffer_conversion, addr _titulo_ventana, MB_OK
+; Terceto 13: :=
+MOV EAX, @aux12
+MOV _B_GLOBAL, EAX
+MOV @aux13, EAX
 
 Label14:
 ; Terceto 14: print
-invoke crt_sprintf, addr _buffer_conversion, addr _formato_print_int, _J_GLOBAL_FUNCIONLAMBDA
+invoke crt_sprintf, addr _buffer_conversion, addr _formato_print_int, _B_GLOBAL
 invoke MessageBox, NULL, addr _buffer_conversion, addr _titulo_ventana, MB_OK
 
 Label15:
-; Terceto 15: print
-invoke crt_sprintf, addr _buffer_conversion, addr _formato_print_int, _F_GLOBAL_FUNCIONLAMBDA
-invoke MessageBox, NULL, addr _buffer_conversion, addr _titulo_ventana, MB_OK
+; Terceto 15: +
+MOV EAX, _D_GLOBAL
+ADD EAX, _A_GLOBAL
+MOV @aux15, EAX
 
 Label16:
-; Terceto 16: return
-MOV _flag_rec__FUNCIONLAMBDA_GLOBAL, 0
-MOV EAX, _J_GLOBAL_FUNCIONLAMBDA
-RET
+; Terceto 16: :=
+MOV EAX, @aux15
+MOV _D_GLOBAL, EAX
+MOV @aux16, EAX
 
 Label17:
-; Terceto 17: FUNCIONLAMBDA_END
-RET
-_FUNCIONLAMBDA_GLOBAL ENDP
-SkipFunc10:
+; Terceto 17: print
+invoke crt_sprintf, addr _buffer_conversion, addr _formato_print_int, _D_GLOBAL
+invoke MessageBox, NULL, addr _buffer_conversion, addr _titulo_ventana, MB_OK
 
 Label18:
-; Terceto 18: :=
-MOV EAX, _60
-MOV _X_GLOBAL, EAX
-MOV @aux18, EAX
+; Terceto 18: print
+invoke crt_sprintf, addr _buffer_conversion, addr _formato_print_int, _C_GLOBAL
+invoke MessageBox, NULL, addr _buffer_conversion, addr _titulo_ventana, MB_OK
 
 Label19:
-; Terceto 19: lambda-1
-JMP SkipFunc19
+; Terceto 19: >=
+MOV EAX, _A_GLOBAL
+CMP EAX, _B_GLOBAL
+JGE True19
+MOV EAX, 0
+JMP EndComp19
+True19:
+MOV EAX, 1
+EndComp19:
+MOV @aux19, EAX
+
+Label20:
+; Terceto 20: BF
+MOV EAX, @aux19
+CMP EAX, 0
+JE Label23
+
+Label21:
+; Terceto 21: :=
+MOV EAX, _A_GLOBAL
+MOV _B_GLOBAL, EAX
+MOV @aux21, EAX
+
+Label22:
+; Terceto 22: BI
+JMP Label24
+
+Label23:
+; Terceto 23: :=
+MOV EAX, _B_GLOBAL
+MOV _A_GLOBAL, EAX
+MOV @aux23, EAX
+
+Label24:
+; Terceto 24: :=
+MOV EAX, _10
+MOV _C_GLOBAL, EAX
+MOV @aux24, EAX
+
+Label25:
+; Terceto 25: <
+MOV EAX, _C_GLOBAL
+CMP EAX, _20
+JL True25
+MOV EAX, 0
+JMP EndComp25
+True25:
+MOV EAX, 1
+EndComp25:
+MOV @aux25, EAX
+
+Label26:
+; Terceto 26: BF
+MOV EAX, @aux25
+CMP EAX, 0
+JE Label31
+
+Label27:
+; Terceto 27: print
+invoke crt_sprintf, addr _buffer_conversion, addr _formato_print_int, _C_GLOBAL
+invoke MessageBox, NULL, addr _buffer_conversion, addr _titulo_ventana, MB_OK
+
+Label28:
+; Terceto 28: +
+MOV EAX, _C_GLOBAL
+ADD EAX, 1
+MOV @aux28, EAX
+
+Label29:
+; Terceto 29: :=
+MOV EAX, @aux28
+MOV _C_GLOBAL, EAX
+MOV @aux29, EAX
+
+Label30:
+; Terceto 30: BI
+JMP Label25
+
+Label31:
+; Terceto 31: FUNCION
+JMP SkipFunc31
+_FUNCION_GLOBAL PROC
+CMP _flag_rec__FUNCION_GLOBAL, 1
+JE ErrorRecursion
+MOV _flag_rec__FUNCION_GLOBAL, 1
+
+Label32:
+; Terceto 32: print
+invoke crt_sprintf, addr _buffer_conversion, addr _formato_print_int, _A_GLOBAL
+invoke MessageBox, NULL, addr _buffer_conversion, addr _titulo_ventana, MB_OK
+
+Label33:
+; Terceto 33: print
+invoke crt_sprintf, addr _buffer_conversion, addr _formato_print_int, _X_GLOBAL_FUNCION
+invoke MessageBox, NULL, addr _buffer_conversion, addr _titulo_ventana, MB_OK
+
+Label34:
+; Terceto 34: CALL_lambda
+MOV EAX, _X_GLOBAL_FUNCION
+CALL _W_GLOBAL_FUNCION
+MOV @aux34, EAX
+
+Label35:
+; Terceto 35: print
+invoke crt_sprintf, addr _buffer_conversion, addr _formato_print_int, @aux34
+invoke MessageBox, NULL, addr _buffer_conversion, addr _titulo_ventana, MB_OK
+
+Label36:
+; Terceto 36: CALL_lambda
+MOV EAX, _X_GLOBAL_FUNCION
+CALL _W_GLOBAL_FUNCION
+MOV @aux36, EAX
+
+Label37:
+; Terceto 37: return
+MOV _flag_rec__FUNCION_GLOBAL, 0
+MOV EAX, @aux36
+RET
+
+Label38:
+; Terceto 38: FUNCION_END
+RET
+_FUNCION_GLOBAL ENDP
+SkipFunc31:
+
+Label39:
+; Terceto 39: lambda-1
+JMP SkipFunc39
 _lambda_1 PROC
 CMP _flag_rec__lambda_1, 1
 JE ErrorRecursion
 MOV _flag_rec__lambda_1, 1
 
-Label20:
-; Terceto 20: req_param
-MOV _P_GLOBAL_lambda_1, EAX
+Label40:
+; Terceto 40: req_param
+MOV _H_GLOBAL_lambda_1, EAX
 
-Label21:
-; Terceto 21: print
-invoke MessageBox, NULL, addr _print_msg_21, addr _titulo_ventana, MB_OK
+Label41:
+; Terceto 41: >=
+MOV EAX, _A_GLOBAL
+CMP EAX, _B_GLOBAL
+JGE True41
+MOV EAX, 0
+JMP EndComp41
+True41:
+MOV EAX, 1
+EndComp41:
+MOV @aux41, EAX
 
-Label22:
-; Terceto 22: trunc
-FLD _2_78
-FCOM _max_int_float
-FSTSW AX
-SAHF
-JA ErrorConvLoss
-FCOM _min_int_float
-FSTSW AX
-SAHF
-JB ErrorConvLoss
-FISTP @aux22
+Label42:
+; Terceto 42: BF
+MOV EAX, @aux41
+CMP EAX, 0
+JE Label45
 
-Label23:
-; Terceto 23: +
-MOV EAX, _P_GLOBAL_lambda_1
-ADD EAX, @aux22
-MOV @aux23, EAX
+Label43:
+; Terceto 43: print
+invoke crt_sprintf, addr _buffer_conversion, addr _formato_print_int, _H_GLOBAL_lambda_1
+invoke MessageBox, NULL, addr _buffer_conversion, addr _titulo_ventana, MB_OK
 
-Label24:
-; Terceto 24: return
+Label44:
+; Terceto 44: return
 MOV _flag_rec__lambda_1, 0
-MOV EAX, @aux23
+MOV EAX, _A_GLOBAL
 RET
 
-Label25:
-; Terceto 25: lambda-1_END
+Label45:
+; Terceto 45: return
+MOV _flag_rec__lambda_1, 0
+MOV EAX, _H_GLOBAL_lambda_1
+RET
+
+Label46:
+; Terceto 46: lambda-1_END
 RET
 _lambda_1 ENDP
-SkipFunc19:
+SkipFunc39:
 
-Label26:
-; Terceto 26: :=
-MOV EAX, OFFSET _lambda_1
-MOV _T_GLOBAL_FUNCIONLAMBDA, EAX
-MOV @aux26, EAX
+Label47:
+; Terceto 47: :=
+MOV EAX, _A_GLOBAL
+MOV _X_GLOBAL_FUNCION, EAX
+MOV @aux47, EAX
 
-Label27:
-; Terceto 27: :=
+Label48:
+; Terceto 48: :=
 MOV EAX, 0
-MOV _J_GLOBAL_FUNCIONLAMBDA, EAX
-MOV @aux27, EAX
+MOV _Y_GLOBAL_FUNCION, EAX
+MOV @aux48, EAX
 
-Label28:
-; Terceto 28: :=
-MOV EAX, _40
-MOV _F_GLOBAL_FUNCIONLAMBDA, EAX
-MOV @aux28, EAX
+Label49:
+; Terceto 49: :=
+MOV EAX, OFFSET _lambda_1
+MOV _W_GLOBAL_FUNCION, EAX
+MOV @aux49, EAX
 
-Label29:
-; Terceto 29: CALL
-CALL _FUNCIONLAMBDA_GLOBAL
-MOV @aux29, EAX
+Label50:
+; Terceto 50: CALL
+CALL _FUNCION_GLOBAL
+MOV @aux50, EAX
 
-Label30:
-; Terceto 30: :=
-MOV EAX, _J_GLOBAL_FUNCIONLAMBDA
-MOV _X_GLOBAL, EAX
-MOV @aux30, EAX
-
-Label31:
-; Terceto 31: :=
-MOV EAX, @aux29
+Label51:
+; Terceto 51: :=
+MOV EAX, _Y_GLOBAL_FUNCION
 MOV _B_GLOBAL, EAX
-MOV @aux31, EAX
+MOV @aux51, EAX
 
-Label32:
-; Terceto 32: print
-invoke crt_sprintf, addr _buffer_conversion, addr _formato_print_int, _X_GLOBAL
-invoke MessageBox, NULL, addr _buffer_conversion, addr _titulo_ventana, MB_OK
+Label52:
+; Terceto 52: :=
+MOV EAX, @aux50
+MOV _D_GLOBAL, EAX
+MOV @aux52, EAX
 
-Label33:
-; Terceto 33: print
-invoke crt_sprintf, addr _buffer_conversion, addr _formato_print_int, _B_GLOBAL
-invoke MessageBox, NULL, addr _buffer_conversion, addr _titulo_ventana, MB_OK
-
-Label34:
+Label53:
 invoke ExitProcess, 0
 end start
