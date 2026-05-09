@@ -7,13 +7,12 @@ import main.utilidades.Par;
 import java.util.Map;
 
 public class Compilador {
-    private Map<Par,Integer> matriz_transicion;
-    private Map<Par, AccionSemantica> matriz_acciones;
-    private AnalizadorLexico a_lexico;
-    private Parser a_sintactico;
+    private final Map<Par,Integer> matriz_transicion;
+    private final Map<Par, AccionSemantica> matriz_acciones;
+    private final AnalizadorLexico a_lexico;
+    private final Parser a_sintactico;
     private ParserVal yylval;
-    private TablaSimbolo tablaSimbolo;
-    private ManejadorTerceto tercetoManager;
+    private final TablaSimbolo tablaSimbolo;
     // Rutas de recursos dentro del JAR
     private final String recurso_CSV_matriz_estados = "/CSVs/transicion.csv";
     private final String recurso_CSV_matriz_accion_semantica = "/CSVs/accionesSemanticas.csv";
@@ -26,7 +25,7 @@ public class Compilador {
         //Carga de matrices desde recursos
         this.matriz_transicion = CargadorMatrices.cargarMatrizEstados(recurso_CSV_matriz_estados);
         this.matriz_acciones = CargadorMatrices.cargarMatrizAcciones(recurso_CSV_matriz_accion_semantica);
-        this.tercetoManager = ManejadorTerceto.getInstance();
+        ManejadorTerceto tercetoManager = ManejadorTerceto.getInstance();
         //Instancias de A.Lexico y A.Sintactico
 
         this.recurso_codigo_fuente = ruta_codigo_fuente;

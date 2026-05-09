@@ -4,7 +4,7 @@ public class Token {
     private int token;
     private double valor;
     private String lexema;
-    private int linea;
+    private final int linea;
     
     // Tokens especiales
     public static final int EOF = -1;

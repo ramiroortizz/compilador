@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class ManejadorAmbitos {
-    private List<String> lista_ambitos;
+    private final List<String> lista_ambitos;
     private static ManejadorAmbitos instancia;
     private int cant_lambdas;
 
@@ -19,8 +19,7 @@ public class ManejadorAmbitos {
     }
     public String ambitoMasCercanoPrefijado(String ambito){
         //A este buscador de ambitos le pasamos la parte izquierda del prefijado, nos va a devolver el ambito mas cercano que tenga lo que le pasamos
-        List<String> copia_lista = new ArrayList<>();
-        copia_lista.addAll(lista_ambitos);
+        List<String> copia_lista = new ArrayList<>(lista_ambitos);
         while (!copia_lista.isEmpty()){
             String amb= copia_lista.getLast();
             String[] ambitosSeparados = amb.split(":");
@@ -32,8 +31,7 @@ public class ManejadorAmbitos {
         return null;
     }
     public String ambitoMasCercano(String lexema) {
-        List<String> copia_lista = new ArrayList<>();
-        copia_lista.addAll(lista_ambitos);
+        List<String> copia_lista = new ArrayList<>(lista_ambitos);
 
         while (!copia_lista.isEmpty()){
             String amb= copia_lista.getLast();

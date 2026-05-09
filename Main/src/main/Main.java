@@ -2,7 +2,7 @@ package main;
 
 import main.compilador.Compilador;
 import main.compilador.ManejadorTerceto;
-import main.compilador.TablaCompatibilidad;
+
 import main.compilador.TablaSimbolo;
 
 public class Main {

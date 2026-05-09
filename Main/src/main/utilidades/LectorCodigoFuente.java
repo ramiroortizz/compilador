@@ -5,7 +5,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 
 public class LectorCodigoFuente {
-    private BufferedReader reader;
+    private final BufferedReader reader;
     private int currentChar;
 
     public LectorCodigoFuente(String recursoArchivo) {
@@ -49,6 +49,6 @@ public class LectorCodigoFuente {
     }
 
     public void close() {
-        try { reader.close(); } catch (Exception e) { e.printStackTrace(); }
+        try { reader.close(); } catch (Exception e) { System.err.println ("no se pudo cerrar el archivo"); }
     }
 }

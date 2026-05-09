@@ -19,7 +19,6 @@
 //#line 2 ".\Gramitica.y"
 	package main.compilador;
 	import main.compilador.AnalizadorLexico;
-	import java.io.*;
     import main.utilidades.*;
 	import main.compilador.ManejadorAmbitos;
 	import java.util.*;
@@ -52,7 +51,7 @@ void debug(String msg)
 
 //########## STATE STACK ##########
 final static int YYSTACKSIZE = 500;  //maximum stack size
-int statestk[] = new int[YYSTACKSIZE]; //state stack
+int[] statestk = new int[YYSTACKSIZE]; //state stack
 int stateptr;
 int stateptrmax;                     //highest index of stackptr
 int statemax;                        //state when highest index reached
@@ -115,7 +114,7 @@ int i;
 String   yytext;//user variable to return contextual strings
 ParserVal yyval; //used to return semantic vals from action routines
 public static ParserVal yylval;//the 'lval' (result) I got from yylex()
-ParserVal valstk[];
+ParserVal[] valstk;
 int valptr;
 //###############################################################
 // methods: value stack push,pop,drop,peek.
@@ -198,7 +197,7 @@ public final static short MAYOR=276;
 public final static short MENOR=277;
 public final static short UMINUS=278;
 public final static short YYERRCODE=256;
-final static short yylhs[] = {                           -1,
+final static short[] yylhs = {                           -1,
     0,    0,    0,    2,    2,    2,    2,    1,    1,    3,
     3,    3,    4,    4,    4,    4,    6,    7,    7,    7,
     9,    9,   10,    8,   11,   11,   11,   12,   12,   12,
@@ -216,7 +215,7 @@ final static short yylhs[] = {                           -1,
    27,   27,   27,   48,   48,   48,   49,   49,   25,   25,
    50,   50,
 };
-final static short yylen[] = {                            2,
+final static short[] yylen = {                            2,
     4,    3,    1,    3,    3,    3,    2,    2,    1,    1,
     2,    2,    3,    3,    2,    2,    1,    1,    3,    3,
     1,    1,    3,    2,    3,    5,    5,    5,    3,    3,
@@ -234,7 +233,7 @@ final static short yylen[] = {                            2,
     2,    3,    1,    3,    2,    3,    2,    3,    1,    2,
     1,    1,
 };
-final static short yydefred[] = {                         0,
+final static short[] yydefred = {                         0,
     0,    0,    0,    3,    0,    0,    0,    0,    0,    0,
    17,    0,    0,    9,   10,    0,    0,    0,   58,    0,
     0,   44,   45,   46,   47,   48,    0,   62,   85,    0,
@@ -263,14 +262,14 @@ final static short yydefred[] = {                         0,
    60,   31,   28,   75,   78,   80,    0,   81,   79,   77,
    72,
 };
-final static short yydgoto[] = {                          3,
+final static short[] yydgoto = {                          3,
    13,    4,   14,   15,   16,   17,   82,   18,   19,   48,
    21,   92,   93,   94,   95,   96,   22,   23,   24,   25,
    26,   67,   27,  159,   50,   68,  112,  203,   28,   69,
    36,   37,   29,   51,  188,   52,   53,   54,   55,  176,
   177,  178,   56,   57,  128,   70,   71,  170,  113,   58,
 };
-final static short yysindex[] = {                       -88,
+final static short[] yysindex = {                       -88,
   242, -114,    0,    0,  -31,  -30,  375,  152,  -19,   47,
     0,  461,  472,    0,    0,  -26,  -15,  -14,    0, -171,
  -120,    0,    0,    0,    0,    0,   67,    0,    0,  478,
@@ -299,7 +298,7 @@ final static short yysindex[] = {                       -88,
     0,    0,    0,    0,    0,    0,  372,    0,    0,    0,
     0,
 };
-final static short yyrindex[] = {                         0,
+final static short[] yyrindex = {                         0,
     0,    0,    0,    0,   70,    0,    0,    0,    0,    0,
     0,    0,  419,    0,    0,    0,    0,    0,    0,  100,
     0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
@@ -328,7 +327,7 @@ final static short yyrindex[] = {                         0,
     0,    0,    0,    0,    0,    0,  435,    0,    0,    0,
     0,
 };
-final static short yygindex[] = {                         0,
+final static short[] yygindex = {                         0,
    93,    0,   51,  324,  367,  467,    0,    0,   43,  339,
     0,    0,   11,  284,    0,    0,    0,    0,    0,    0,
     0,  451,    0,    0,  -32,    0,  -51,    0,    0,  377,
@@ -336,7 +335,7 @@ final static short yygindex[] = {                         0,
   216,    0,    0,    0,    0,   50,    0,    0,    0,  402,
 };
 final static int YYTABLESIZE=812;
-static short yytable[];
+static short[] yytable;
 static { yytable();}
 static void yytable(){
 yytable = new short[]{                         47,
@@ -424,7 +423,7 @@ yytable = new short[]{                         47,
    10,   11,
 };
 }
-static short yycheck[];
+static short[] yycheck;
 static { yycheck(); }
 static void yycheck() {
 yycheck = new short[] {                         40,
@@ -514,7 +513,7 @@ yycheck = new short[] {                         40,
 }
 final static short YYFINAL=3;
 final static short YYMAXTOKEN=287;
-final static String yyname[] = {
+final static String[] yyname = {
 "end-of-file",null,null,null,null,null,null,null,null,null,null,null,null,null,
 null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
 null,null,null,null,null,null,null,null,null,null,"'('","')'","'*'","'+'","','",
@@ -536,7 +535,7 @@ null,null,null,null,null,null,"IDENTIFICADOR","ENTERO_I","FLOAT_F","CADENA",
 "IGUAL","DISTINTO","MAYOR_IGUAL","MENOR_IGUAL","FLECHA","MAYOR","MENOR",
 "UMINUS",null,"IF","ELSE","ENDIF","PRINT","RETURN","INT","FLOAT","VAR",
 };
-final static String yyrule[] = {
+final static String[] yyrule = {
 "$accept : programa",
 "programa : IDENTIFICADOR '{' lista_sentencias '}'",
 "programa : IDENTIFICADOR '{' '}'",
@@ -695,7 +694,7 @@ final static String yyrule[] = {
 //#line 1204 ".\Gramitica.y"
 	private AnalizadorLexico a_lexico;
 	private int zona_funcion = 0;
-	private Map<String, Boolean> mapaRetornos = new HashMap<>();
+	private final Map<String, Boolean> mapaRetornos = new HashMap<>();
 	public Parser(AnalizadorLexico a_lexico){
         this.a_lexico = a_lexico;
     }

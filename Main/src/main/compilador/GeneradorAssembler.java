@@ -9,12 +9,12 @@ import java.util.Map;
 import java.util.Stack;
 
 public class GeneradorAssembler {
-    private ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
-    private TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
+    private final ManejadorTerceto manejadorTerceto = ManejadorTerceto.getInstance();
+    private final TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
     private static GeneradorAssembler instance = null;
 
     // Pila para controlar etiquetas de salto al definir funciones dentro del flujo
-    private Stack<String> pilaEtiquetasFinFuncion = new Stack<>();
+    private final Stack<String> pilaEtiquetasFinFuncion = new Stack<>();
     private String funcionActual = "";
 
     private GeneradorAssembler() {}
@@ -38,7 +38,7 @@ public class GeneradorAssembler {
             System.out.println("2. \\masm32\\bin\\Link /SUBSYSTEM:WINDOWS salida.obj"); // Nota: SUBSYSTEM:WINDOWS es mejor para MessageBox, pero CONSOLE funciona igual
             System.out.println("3. salida.exe");
         } catch (IOException e) {
-            e.printStackTrace();
+
             System.err.println(">>> ERROR CRÍTICO al escribir el archivo assembler.");
         }
     }
@@ -125,7 +125,7 @@ public class GeneradorAssembler {
         for (Terceto t : tercetos) {
             String op = t.getOperador();
             // Evitamos generar flags para palabras reservadas o return
-            if (!esOperadorReservado(op) && !op.endsWith("_END") && !op.equalsIgnoreCase("return")) {
+            if (esOperadorReservado(op) && !op.endsWith("_END") && !op.equalsIgnoreCase("return")) {
                 String nombreReal = buscarNombreRealEnTabla(op);
                 String nombreFlag = "_flag_rec_" + getNombreVariableASM(nombreReal);
                 writer.write(nombreFlag + " DD 0\n");
@@ -331,7 +331,7 @@ public class GeneradorAssembler {
                         System.out.println("      (Fin de función/lambda: " + nombreReal + ")");
                         funcionActual = "";
                     }
-                    else if (!esOperadorReservado(op)) {
+                    else if (esOperadorReservado(op)) {
                         String nombreBase = op.startsWith("lamda") ? op.replace("lamda", "lambda") : op;
                         String nombreReal = buscarNombreRealEnTabla(nombreBase);
                         String nombreASM = getNombreVariableASM(nombreReal);
@@ -414,9 +414,7 @@ public class GeneradorAssembler {
         // 3. Literales y Auxiliares por defecto (Lógica ajustada)
         // Si tiene punto, no es entero. Si es @aux (y no cayó en el if anterior), asumimos float por seguridad,
         // pero el caso OperandoTerceto arriba debería capturar todos los @aux reales.
-        if (op != null && op.toString().contains(".")) return false;
-
-        return true;
+        return op == null || !op.toString().contains(".");
     }
 
     private void generarAritmeticaFloatMixta(FileWriter writer, String op, String op1, String op2, String destino, Terceto t) throws IOException {
@@ -538,6 +536,6 @@ public class GeneradorAssembler {
     }
 
     private boolean esOperadorReservado(String op) {
-        return op.matches("[+\\-*/<>=!:]+|BI|BF|CALL|RETURN|return|PRINT|print|TRUNC|trunc|CALL_lambda|CALL_LAMBDA|REQ_PARAM");
+        return !op.matches("[+\\-*/<>=!:]+|BI|BF|CALL|RETURN|return|PRINT|print|TRUNC|trunc|CALL_lambda|CALL_LAMBDA|REQ_PARAM");
     }
 }

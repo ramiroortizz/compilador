@@ -56,7 +56,7 @@ public class ManejadorTerceto {
 
     public int getProx(){
         return tercetos.size() + 1;
-    };
+    }
 
     public void completarSalto(boolean operador,int nroTerceto, int destino){
         Terceto t = getTerceto(nroTerceto);

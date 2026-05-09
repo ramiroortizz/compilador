@@ -8,10 +8,10 @@ import java.util.Map;
 public class TablaCompatibilidad {
 
     // Estructura: Map<TipoPair (Clave), TipoResultado (Valor)>
-    private Map<TipoPair, String> tablaSuma;
-    private Map<TipoPair, String> tablamul;
-    private Map<TipoPair, String> tablaAsignacion;
-    private Map<TipoPair, String> tablaComparacion;
+    private final Map<TipoPair, String> tablaSuma;
+    private final Map<TipoPair, String> tablamul;
+    private final Map<TipoPair, String> tablaAsignacion;
+    private final Map<TipoPair, String> tablaComparacion;
 
     private static TablaCompatibilidad tabla;
 

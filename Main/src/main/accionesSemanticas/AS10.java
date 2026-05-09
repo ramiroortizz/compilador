@@ -9,7 +9,6 @@ public class AS10 extends AccionSemantica{
     @Override
     public Token run(char entrada, AtomicInteger contadorLineas, StringBuffer buffer) {
         String resultado = buffer.toString();
-        TablaSimbolo tablaSimbolo = TablaSimbolo.getInstance();
         buffer.setLength(0);
         buffer.append(entrada);
         if (resultado.length() > 20){

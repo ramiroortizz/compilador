@@ -1,6 +1,7 @@
 package main.utilidades;
 
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.*;
@@ -21,13 +22,7 @@ public class CargadorMatrices {
 
             if (is == null) throw new RuntimeException("No se encontró el archivo de matriz de estados: " + recursoCSV);
 
-            String linea;
-            while ((linea = br.readLine()) != null) {
-                List<String> valores = new ArrayList<>();
-                Matcher m = regex.matcher(linea);
-                while (m.find()) valores.add(m.group(1));
-                filas.add(valores.toArray(new String[0]));
-            }
+            leerContenidoArchivo(br, regex, filas);
 
         } catch (Exception e) {
             throw new RuntimeException("Error leyendo CSV: " + recursoCSV, e);
@@ -58,6 +53,16 @@ public class CargadorMatrices {
         return tabla;
     }
 
+    private static void leerContenidoArchivo(BufferedReader br, Pattern regex, List<String[]> filas) throws IOException {
+        String linea;
+        while ((linea = br.readLine()) != null) {
+            List<String> valores = new ArrayList<>();
+            Matcher m = regex.matcher(linea);
+            while (m.find()) valores.add(m.group(1));
+            filas.add(valores.toArray(new String[0]));
+        }
+    }
+
     public static Map<Par, AccionSemantica> cargarMatrizAcciones(String recursoCSV) {
         Map<Par, AccionSemantica> tabla = new HashMap<>();
         List<String[]> filas = new ArrayList<>();
@@ -68,13 +73,7 @@ public class CargadorMatrices {
 
             if (is == null) throw new RuntimeException("No se encontró el archivo de acciones semánticas: " + recursoCSV);
 
-            String linea;
-            while ((linea = br.readLine()) != null) {
-                List<String> valores = new ArrayList<>();
-                Matcher m = regex.matcher(linea);
-                while (m.find()) valores.add(m.group(1));
-                filas.add(valores.toArray(new String[0]));
-            }
+            leerContenidoArchivo(br, regex, filas);
 
         } catch (Exception e) {
             throw new RuntimeException("Error leyendo CSV: " + recursoCSV, e);

@@ -10,13 +10,12 @@ import main.utilidades.Par;
 
 public class AnalizadorLexico {
 
-    private final String ruta_codigo_fuente = "./Main/CodigoFuente/CodigoFuente.txt";
-    private static AtomicInteger contador_lineas = new AtomicInteger(1);
-    private StringBuffer bufferCadena = new StringBuffer();
-    private static Map<String, Integer> palabrasReservadas = new HashMap<String,Integer>();
-    private LectorCodigoFuente lectorCodigoFuente;
-    private Map<Par,Integer> matriz_transicion_estados;
-    private Map<Par,AccionSemantica> matriz_accion_semantica;
+    private static final AtomicInteger contador_lineas = new AtomicInteger(1);
+    private final StringBuffer bufferCadena = new StringBuffer();
+    private static final Map<String, Integer> palabrasReservadas = new HashMap<String,Integer>();
+    private final LectorCodigoFuente lectorCodigoFuente;
+    private final Map<Par,Integer> matriz_transicion_estados;
+    private final Map<Par,AccionSemantica> matriz_accion_semantica;
 
     private static void instanciarPalabrasReservadas(){
         palabrasReservadas.put("float",286);
@@ -43,9 +42,7 @@ public class AnalizadorLexico {
     public void yyerror(String error){
         System.out.println(error);
     }
-    public AtomicInteger getContador_lineas() {
-        return contador_lineas;
-    }
+
     //Aca en metodo de yylex, se le pasaba como parametro un buffer de caracteres "entrada", pero segun lo que entendi, el sintactico tiene que llamar a esta funcion y no le tiene que pasar una entrada, sino que lo tiene que llamar hasta que este le devuelva 0 (llego al final del archivo fuente)
 
     public int yylex() {
@@ -99,12 +96,11 @@ public class AnalizadorLexico {
             }
         }
 
+        // PREGUNTAR COMO HACER SI MUERE UN NUMERO EN 1.5 Y NO VIENE CUALQUIER COSA
         if (estado == 2 || estado == 4 || estado == 5 || estado == 7 || estado == 9 || estado == 14 || estado == 16 ) {
             Error.getError(-estado);
-            return 0;
-        }else{
-            return 0;           // PREGUNTAR COMO HACER SI MUERE UN NUMERO EN 1.5 Y NO VIENE CUALQUIER COSA
         }
+        return 0;
     }
 
     public static int getTokenPalabra(String palabra){

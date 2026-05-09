@@ -58,8 +58,7 @@ public class TablaSimbolo {
         System.out.println("==============================\n");
     }
     public Map<String, EntradaTablaSimbolos> getMapaSimbolos() {
-        Map<String, EntradaTablaSimbolos> copia = new HashMap<>();
-        copia.putAll(tablaSimbolos);
+        Map<String, EntradaTablaSimbolos> copia = new HashMap<>(tablaSimbolos);
         return copia;
     }
 }
